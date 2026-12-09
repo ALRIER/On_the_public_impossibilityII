@@ -1,0 +1,108 @@
+{
+  "schema": "N6_G2H_PUBLIC_SYNTHETIC_PRICE_WAGE_INPUT_BREAK_EVEN_V1",
+  "rows_exact": 108,
+  "cells": 9,
+  "original_test3_104_sector_claims": false,
+  "severe_io_wage_cell": {
+    "io_load": 0.65,
+    "wage": 0.51,
+    "sector_seed_observations": 12,
+    "negative_nominal_margin_sector_seeds": 12,
+    "fraction_negative_nominal_margin": 1.0,
+    "mean_unit_margin": -0.08132632029975868,
+    "max_necessary_uniform_nominal_break_even_price": 1.260422113635482
+  },
+  "all_io_wage_cells": [
+    {
+      "io_load": 0.35,
+      "wage": 0.3,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 0,
+      "fraction_negative_nominal_margin": 0.0,
+      "mean_unit_margin": 0.3923627506078222,
+      "max_necessary_uniform_nominal_break_even_price": 0.4415568661396362
+    },
+    {
+      "io_load": 0.35,
+      "wage": 0.37,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 0,
+      "fraction_negative_nominal_margin": 0.0,
+      "mean_unit_margin": 0.3223627506078223,
+      "max_necessary_uniform_nominal_break_even_price": 0.544586801572218
+    },
+    {
+      "io_load": 0.35,
+      "wage": 0.51,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 0,
+      "fraction_negative_nominal_margin": 0.0,
+      "mean_unit_margin": 0.18236275060782225,
+      "max_necessary_uniform_nominal_break_even_price": 0.7506466724373816
+    },
+    {
+      "io_load": 0.48,
+      "wage": 0.3,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 0,
+      "fraction_negative_nominal_margin": 0.0,
+      "mean_unit_margin": 0.27809748654787053,
+      "max_necessary_uniform_nominal_break_even_price": 0.53538974500204
+    },
+    {
+      "io_load": 0.48,
+      "wage": 0.37,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 0,
+      "fraction_negative_nominal_margin": 0.0,
+      "mean_unit_margin": 0.20809748654787055,
+      "max_necessary_uniform_nominal_break_even_price": 0.6603140188358494
+    },
+    {
+      "io_load": 0.48,
+      "wage": 0.51,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 0,
+      "fraction_negative_nominal_margin": 0.0,
+      "mean_unit_margin": 0.06809748654787053,
+      "max_necessary_uniform_nominal_break_even_price": 0.910162566503468
+    },
+    {
+      "io_load": 0.65,
+      "wage": 0.3,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 0,
+      "fraction_negative_nominal_margin": 0.0,
+      "mean_unit_margin": 0.12867367970024127,
+      "max_necessary_uniform_nominal_break_even_price": 0.7414247727267541
+    },
+    {
+      "io_load": 0.65,
+      "wage": 0.37,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 0,
+      "fraction_negative_nominal_margin": 0.0,
+      "mean_unit_margin": 0.05867367970024132,
+      "max_necessary_uniform_nominal_break_even_price": 0.9144238863629968
+    },
+    {
+      "io_load": 0.65,
+      "wage": 0.51,
+      "sector_seed_observations": 12,
+      "negative_nominal_margin_sector_seeds": 12,
+      "fraction_negative_nominal_margin": 1.0,
+      "mean_unit_margin": -0.08132632029975868,
+      "max_necessary_uniform_nominal_break_even_price": 1.260422113635482
+    }
+  ],
+  "required_financial_identity": "P_j >= sum_i P_i*A_ij + nominal_wage_j + loan_fees_j + operating_cost_j, per physical output unit",
+  "uniform_price_special_case": "P >= nominal_wage/(1-sum_i A_ij); only necessary, not sufficient for household spending or firm solvency",
+  "negative_margin_means": "A permanent unfunded operating deficit cannot be repaired by a finite loan stock without changed output price, technology, wage productivity or income/sector allocation.",
+  "limitations": [
+    "A matches synthetic G2f 4x4 construction only, not original 104-sector Test3 A",
+    "Does not assume price increases are harmless: changes purchasing power and nominal wage/asset distribution",
+    "Bank interest/fees and investment would further tighten break-even threshold",
+    "Sector-specific prices, real wage, credit default and household demand require joint ABM counterfactual",
+    "Do not alter the frozen original technological matrix A or historical Q1\u2013Q4 acceptance thresholds"
+  ]
+}
