@@ -1,6 +1,6 @@
 # N6 source-full 2026-12-09 — decisive no-more-loop diagnosis
 
-## Provenance and boundaries
+**Part of the larger program, not a standalone replacement:** See [single unified Test3 N1–N6 and reviewer Q1–Q4 roadmap](TEST3_UNIFIED_RESEARCH_PROGRAM_N1_N6_AND_REVIEWER_Q1_Q4.md), which integrates the earlier N5 and N6 master protocols, H0–H3 and reviewer completion obligations. G1's 54-case public factorial test and indirect payment-path proof-of-concept have now passed in [run 48389488002](https://github.com/ALRIER/On_the_public_impossibilityII/actions/runs/48389488002). Next specific implementation issue: [G2 real two-hop payment and economy-wide cash closure](https://github.com/ALRIER/On_the_public_impossibilityII/issues/1). No original source economic certification claimed.\n\n## Provenance and boundaries
 
 Full original-source experiment in canonical private `ALRIER/Complex-Agent-Based-Economic-Models`: [Actions run 48385849465](https://github.com/ALRIER/Complex-Agent-Based-Economic-Models/actions/runs/48385849465). All raw original model records, frozen economic parameters, economic inputs and full archived logs remain in the **private** branch `n6-private-source-full-48385849465` (evidence directory `results/Test3/N6_transmission_and_identifiability/source_integrated_certification/local_runs/20261209T192647Z`). The script executed and archived both smoke and full; overall scientific decision **NO**, despite GitHub Actions concluding **success** because the workflow deliberately records negative results as evidence.
 
