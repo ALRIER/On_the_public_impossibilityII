@@ -1,0 +1,47 @@
+{
+  "schema": "n6_104_original_release_exact_sha256_v1",
+  "original_tag": "n6-104sector-funded-bridge-48341502446-a1",
+  "source_repository": "ALRIER/On_the_public_impossibilityII",
+  "original_assets": [
+    {
+      "name": "n6_104sector_funded_bridge.tar.gz",
+      "bytes": 43689,
+      "sha256": "03c67b050b5022de464cb90e22bbe1149a4644da0c3a5dd9328b8ead30d3556b"
+    },
+    {
+      "name": "output_sha256.txt",
+      "bytes": 401,
+      "sha256": "7b26b80179f9f3d2414ce048a644d3489b460357c48fb406950631c742c30bb6"
+    },
+    {
+      "name": "source_commit.txt",
+      "bytes": 41,
+      "sha256": "98fb98b4c318d876bdb6804d1a288ae14eaaebac2909e9f328277393496ef89d"
+    },
+    {
+      "name": "source_sha256.txt",
+      "bytes": 423,
+      "sha256": "be099101da87a7708c7a449c7df22ffee394cd8ceb200224c03adb015fee209e"
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "runtime/tasks/n6_funded_bilateral_bridge.py",
+      "sha256": "b268afeb94ce6b3199a272b808619fb3e0d6aff9cf9f5f86c952a50c66f9290d"
+    },
+    {
+      "name": "runtime/tasks/n6_104sector_funded_bridge_validation.py",
+      "sha256": "958154b737fcea6152f759a14dd7fa1a3d85184424b0d100dd5b4028295b8c6d"
+    },
+    {
+      "name": ".github/workflows/n6-104sector-funded-bridge-gate.yml",
+      "sha256": "e1c1c69af2798bc4ec9e822e5e90835644388a36f3fd9e1af59d089813e8f911"
+    }
+  ],
+  "archive_file": "n6_104_original_public_release_and_code.tar.gz",
+  "archive_bytes": 52367,
+  "archive_sha256": "3e47bb735a2ec025f13529cd2fc8c7235393ba26e040255bd964f562d6b904d8",
+  "public_source_commit": "18e38c998ae62f0a2e069746ab2a81204efc811b",
+  "scientific_eight_anchor_source_certified": false,
+  "no_private_actions": true
+}
