@@ -71,6 +71,24 @@ class FundedSupplierBridge:
     def buyer_coverage(self)->np.ndarray:
         return self._coverage.copy()
 
+    def input_feasible_production_cap(self)->np.ndarray:
+        """Physical Leontief upper bound for next-month buyer output.
+
+        Every strictly positive frozen A[i,j] needs its own inventory I[i,j].
+        A[i,j]=0 is nonbinding. No payment graph P term appears here.
+        Production in physical units must not exceed min_i(I[i,j]/A[i,j]).
+        This check uses carried stocks BEFORE new period purchases; settled
+        receipts become available in the NEXT period.
+        """
+        ratio=np.divide(
+            self._inputs,self.A,
+            out=np.full_like(self.A,np.inf),
+            where=self.A>0.)
+        result=np.minimum(np.min(ratio,axis=0),1e15)
+        if not(np.all(np.isfinite(result)) and np.all(result>=0.)):
+            raise RuntimeError("N6 input-feasible production cap invalid")
+        return result.copy()
+
     def fingerprint(self)->dict:
         return {"periods":self._periods,
                 "total_cash":float(np.sum(self._cash)),
