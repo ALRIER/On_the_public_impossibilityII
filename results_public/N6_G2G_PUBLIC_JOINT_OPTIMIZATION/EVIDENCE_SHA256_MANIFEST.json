@@ -1,0 +1,38 @@
+{
+  "schema": "N6_G2G_JOINT_PUBLIC_SHA256_V1",
+  "original_source_not_loaded": true,
+  "github_run": "48411687834",
+  "source_git_commit": "8f1db2c82b0aabd5df6ebf75be6c56e2cdd8c56c",
+  "receipts": [
+    {
+      "path": "output/G2G_ABM_TRAINING_LABELS.csv.gz",
+      "bytes": 128920,
+      "sha256": "4c07b748d9a894002f6536aeebea483875229bceb93979869b622a49d4277027"
+    },
+    {
+      "path": "output/G2G_JOINT_OPTIMIZATION_VERDICT.json",
+      "bytes": 1548,
+      "sha256": "90f470d32751b2bcee3898f8d6448a06d97df2df984a1da743e6dfdd2e76287b"
+    },
+    {
+      "path": "output/G2G_SURROGATE_PARETO_CONFIRMED_TRAIN.csv.gz",
+      "bytes": 6699,
+      "sha256": "a72373cec63a29544c5c33c8fae33dd6c1eabaafd7a0f5c604e78046a1932922"
+    },
+    {
+      "path": "source/N6_G2F_ORTHOGONAL_1944_RUN_VERIFIED_FINDINGS.md",
+      "bytes": 8037,
+      "sha256": "e900b59fe9a0efd6c21a9117bf9b08783e20ef6c91a648b0950ee04f21649028"
+    },
+    {
+      "path": "source/n6_g2d_five_country_hybrid.py",
+      "bytes": 14690,
+      "sha256": "aaf233b3cbea1f7b672936a0a010fd58895f5f217ac13cf8d17e23ee5370942c"
+    },
+    {
+      "path": "source/n6_g2g_joint_constrained_search.py",
+      "bytes": 22054,
+      "sha256": "73ce74b0a871e18c5298a7aafe25141110f2ff1f950ead44f5b9c21117c5849b"
+    }
+  ]
+}

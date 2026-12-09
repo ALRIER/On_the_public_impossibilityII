@@ -1,0 +1,36 @@
+{
+  "schema": "N6_G2G_PUBLIC_JOINT_FINANCE_SURROGATE_NSGA2_V1",
+  "stage": "PUBLIC SYNTHETIC ONLY \u2014 original 104-sector Test3 N6 SCIENTIFIC NO",
+  "sobol_screened": 32768,
+  "initial_ABM_labels": 384,
+  "active_ABM_labels": 128,
+  "actual_ABM_training_labels": 512,
+  "surrogate": "scikit-learn RandomForestRegressor",
+  "surrogate_training_mae": [
+    0.051916218664677424,
+    0.04708872569023665,
+    0.326510471433724,
+    0.006712381793934856
+  ],
+  "nsga_ii_method": "pymoo NSGA-II constraint-dominated search",
+  "nsga_population": 112,
+  "nsga_generations": 55,
+  "search_predictive_evaluations": 6160,
+  "finalists_ABM_confirmed": 24,
+  "finalists_economic_training_pass": 0,
+  "holdout_reruns": 0,
+  "holdout_75pct_viable": 0,
+  "holdout_90pct_viable": 0,
+  "holdout_all_ledger_exact": true,
+  "best_heldout": null,
+  "label_engineering_errors": 0,
+  "scientific_limits": [
+    "NO original Test3 source, original 104-sector A/P, 146-country causal identification",
+    "NO actual original N6 economic pass or historic N1-N6/Q1-Q4 closure",
+    "Credit is central-bank-booked synthetic accounting and has no realistic bank capital/default model",
+    "All bank fees and repayment come from existing paid firm balances, not imaginary revenues",
+    "Dynamic credit collateral uses only prior-realized household final sales",
+    "Holdout separated by topology/seed/economic condition but all networks are small synthetic graphs",
+    "Identified parametric policies are candidate hypotheses, not adopted source-real mechanisms"
+  ]
+}
