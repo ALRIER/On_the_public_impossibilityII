@@ -1,0 +1,40 @@
+name: N6 source-identical funded bilateral bridge unit certification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-funded-bilateral-bridge-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3' 'scipy>=1.13,<2'
+      - name: Verify old public engine and new independently reusable ledger
+        run: |
+          python tools/validate_public_release.py
+          python -m py_compile runtime/tasks/n6_funded_bilateral_bridge.py runtime/tasks/n6_funded_bridge_tests.py
+          python -m runtime.tasks.n5_clearing_tests
+          python -m runtime.tasks.n6_funded_bridge_tests
+      - name: Preserve source and execution receipts as immutable public Release
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p archive
+          sha256sum runtime/tasks/n6_funded_bilateral_bridge.py runtime/tasks/n6_funded_bridge_tests.py runtime/tasks/n5_clearing_engine.py > archive/source_sha256.txt
+          git rev-parse HEAD > archive/source_commit.txt
+          tag="n6-fundedsupplier-bridge-test-${GITHUB_RUN_ID}-a${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" archive/source_sha256.txt archive/source_commit.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "N6 financed settlement bridge numerical invariant tests" \
+            --notes "No Test3 private source touched. Public subledger unit tests for double-entry, material receipts, credit, invalid inputs and zero-friction network placebo. Passing unit tests is NOT Test3 source economic parity."
