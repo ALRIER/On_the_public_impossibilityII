@@ -1,0 +1,110 @@
+name: N6 G2f PUBLIC 1944-case orthogonal cash and physical bottleneck diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2f-public-orthogonal-causal-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n6-g2f-public-orthogonal
+  cancel-in-progress: false
+jobs:
+  orthogonal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal public numerical library
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Run preregistered 27 cell factorial across graph, intervention, seeds and outage
+        id: analysis
+        shell: bash
+        run: |
+          set +e
+          python runtime/tasks/n6_g2f_orthogonal_failure_attribution.py
+          rc=$?
+          set -e
+          echo "result=${rc}" >> "${GITHUB_OUTPUT}"
+          echo "Original scientific Test3 N6 decision is always NO unless original private-source tests establish otherwise."
+      - name: Build compact permanent evidence, source fingerprint and per-file checksums
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='results_public/N6_G2F_20261209_ORTHOGONAL'
+          mkdir -p "${base}/output" "${base}/source"
+          cp runtime/tasks/n6_g2f_orthogonal_failure_attribution.py "${base}/source/"
+          cp runtime/tasks/n6_g2d_five_country_hybrid.py "${base}/source/"
+          cp runtime/tasks/n6_g2e_general_hybrid_stress.py "${base}/source/"
+          cp docs/N6_G2E_FAILURE_FORENSICS_18_OF_54.md "${base}/source/"
+          if [ -d outputs/n6_g2f ]; then
+            find outputs/n6_g2f -maxdepth 1 -type f -print0 | while IFS= read -r -d '' f; do
+              name="$(basename "${f}")"
+              if [[ "${name}" == *.csv ]]; then
+                gzip -n -9 -c "${f}" > "${base}/output/${name}.gz"
+              else
+                cp "${f}" "${base}/output/${name}"
+              fi
+            done
+          fi
+          export G2F_DIR="${base}"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          base=pathlib.Path(os.environ['G2F_DIR'])
+          receipts=[]
+          for p in sorted(base.rglob('*')):
+              if p.is_file():
+                  receipts.append({'file':str(p.relative_to(base)),
+                    'size_bytes':p.stat().st_size,
+                    'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+          result=base/'output/G2F_VERDICT.json'
+          science='PUBLIC_SYNTHETIC_ONLY_NOT_TEST3_CERTIFICATION'
+          verdict=json.loads(result.read_text()) if result.exists() else {'all_engineering_checks_pass':False,'reason':'experiment failed before verdict'}
+          manifest={'schema':'n6_g2f_public_permanent_pinned_original_results_v1',
+            'run_id':os.environ['GITHUB_RUN_ID'],
+            'public_source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+            'files':receipts,
+            'engineering_pass':bool(verdict.get('all_engineering_checks_pass',False)),
+            'scientific_status':science,'negative_results_preserved':True}
+          (base/'EVIDENCE_SHA256_MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print('Archive receipts:',len(receipts),'research pass:',manifest['engineering_pass'])
+          PY
+      - name: Persist G2f results and code on independent permanent PUBLIC Git branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="n6-g2f-public-permanent-${GITHUB_RUN_ID}"
+          git switch -c "${branch}"
+          git add -f results_public/N6_G2F_20261209_ORTHOGONAL
+          git commit -m "N6 G2f: permanent original 1944 public factorial results, diagnostics, source and SHA256; preserve failures [skip ci]"
+          git push origin "${branch}"
+          echo "Permanent evidence URL: https://github.com/${GITHUB_REPOSITORY}/tree/${branch}/results_public/N6_G2F_20261209_ORTHOGONAL"
+      - name: Save convenient ephemeral Actions download too
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2f-orthogonal-1944-monthly-cause-receipts
+          path: results_public/N6_G2F_20261209_ORTHOGONAL/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Fail the workflow on engineering failure, not on negative science
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.analysis.outputs.result }}" != '0' ]; then
+            echo 'Engineering or execution gate failed. Negative evidence is retained.'
+            exit 2
+          fi
+          echo 'Public synthetic mechanics passed; source-real N6 remains NOT certified.'
