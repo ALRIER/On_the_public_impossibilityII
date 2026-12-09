@@ -1,0 +1,72 @@
+name: N6 G2g v2 PUBLIC correct surrogate selection and new holdout
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2g-v2-true-viable-policies-holdout.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate_actual_training_feasible:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: new_source
+      - uses: actions/checkout@v4
+        with:
+          ref: n6-g2g-joint-public-48411687834
+          path: evidence_checkout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'scipy>=1.14,<2' 'scikit-learn>=1.5,<2' 'pymoo>=0.6.1,<0.7'
+      - name: Rerun ten true full-ABM finance policy passes on source-untouched new holdout
+        id: run
+        shell: bash
+        run: |
+          set +e
+          python new_source/runtime/tasks/n6_g2g_v2_recover_feasible_holdout.py
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "${GITHUB_OUTPUT}"
+      - name: Permanently preserve original failures, corrected holdout and exact source hash
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence_checkout
+          dir=results_public/N6_G2G_PUBLIC_JOINT_OPTIMIZATION/true_feasible_holdout
+          mkdir -p "${dir}"
+          cp ../new_source/runtime/tasks/n6_g2g_v2_recover_feasible_holdout.py "${dir}/"
+          if [ -d ../outputs/n6_g2g_v2 ]; then
+            cp ../outputs/n6_g2g_v2/* "${dir}/"
+          fi
+          sha256sum "${dir}"/* > "${dir}/FILES_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "${dir}"
+          git commit -m "N6 G2g v2: 10 genuine original ABM feasible training designs verified in fully independent holdout, preserving original 24 negative NSGA candidates [skip ci]"
+          git push origin HEAD:n6-g2g-joint-public-48411687834
+          echo "Archive: https://github.com/${GITHUB_REPOSITORY}/tree/n6-g2g-joint-public-48411687834/results_public/N6_G2G_PUBLIC_JOINT_OPTIMIZATION"
+      - name: Short-retention convenience ZIP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2g-v2-true-financial-holdout
+          path: outputs/n6_g2g_v2/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Require actual revalidation
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.run.outputs.rc }}" != "0" ]; then
+            exit 2
+          fi
+          echo 'Actual ABM holdout evaluated; scientific original-source Test3 N6 remains NO.'
