@@ -1,0 +1,31 @@
+name: N6 G2 real cashflow and routed payment accounting 72-case gate
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2-real-cashflow-tests.yml'
+      - 'runtime/tasks/n6_g2_closed_economy.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal dependencies
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Run G2 72 crossed cashflow and actual two-hop settlement cases
+        run: python runtime/tasks/n6_g2_closed_economy.py
+      - name: Preserve all cases, 3456 month receipts, and explicit gate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2-full-72-case-accounting-evidence
+          path: outputs/n6_g2/
+          retention-days: 90
+          if-no-files-found: warn
