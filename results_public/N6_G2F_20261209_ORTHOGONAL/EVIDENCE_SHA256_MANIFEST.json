@@ -1,0 +1,55 @@
+{
+  "schema": "n6_g2f_public_permanent_pinned_original_results_v1",
+  "run_id": "48407181339",
+  "public_source_commit": "e267e0d59992e82127cc52ca4228315101b32144",
+  "files": [
+    {
+      "file": "output/G2F_FULL_HYBRID_27_ECONOMIC_CELLS.csv.gz",
+      "size_bytes": 422,
+      "sha256": "0fb600bc3b14cd94921ac134354590691b7aa29b47cc64c3e2d94c06896f6eaa"
+    },
+    {
+      "file": "output/G2F_MATCHED_486_HYBRID_EFFECTS.csv.gz",
+      "size_bytes": 5392,
+      "sha256": "6acba864073587553eaedf500f3ca11a9043e67cb8ca15926a10ca326922e09e"
+    },
+    {
+      "file": "output/G2F_MONTHLY_BINDING_CAUSES_93312_ROWS.csv.gz",
+      "size_bytes": 4163746,
+      "sha256": "133fe72426c6a09bfec7619c0d15f267ff7b47dfc458a01bddd45445a69df03e"
+    },
+    {
+      "file": "output/G2F_ORTHOGONAL_ALL_1944_CASES.csv.gz",
+      "size_bytes": 91719,
+      "sha256": "f6b311be36c79033b0d2c2af77b6af1eecd98eaecfa95cf447a6e727e40b2d07"
+    },
+    {
+      "file": "output/G2F_VERDICT.json",
+      "size_bytes": 4248,
+      "sha256": "8e5f630eca6c4f38bed90b0dfd573d53c9abc73bef6c4d79da1daac2089008de"
+    },
+    {
+      "file": "source/N6_G2E_FAILURE_FORENSICS_18_OF_54.md",
+      "size_bytes": 4537,
+      "sha256": "d0b7a6831064aa43e2391c6f88faae206ee8791a549a80522376a951e5767ffd"
+    },
+    {
+      "file": "source/n6_g2d_five_country_hybrid.py",
+      "size_bytes": 14690,
+      "sha256": "aaf233b3cbea1f7b672936a0a010fd58895f5f217ac13cf8d17e23ee5370942c"
+    },
+    {
+      "file": "source/n6_g2e_general_hybrid_stress.py",
+      "size_bytes": 7241,
+      "sha256": "ffef27e616388ea16d26048aae460dacc8dc9260b5201c4b2b8cab3cb39e6814"
+    },
+    {
+      "file": "source/n6_g2f_orthogonal_failure_attribution.py",
+      "size_bytes": 13495,
+      "sha256": "8a62e0978f0000d35ec5e21356b6676dad3b17dd126fefc35916d84fe3b96e4d"
+    }
+  ],
+  "engineering_pass": true,
+  "scientific_status": "PUBLIC_SYNTHETIC_ONLY_NOT_TEST3_CERTIFICATION",
+  "negative_results_preserved": true
+}

@@ -1,0 +1,169 @@
+{
+  "schema": "N6_G2F_PUBLIC_27_CELL_ORTHOGONAL_DIAGNOSTIC_V1",
+  "source": "Only public 4-sector synthetic G2d, NO private Test3 source/A/P",
+  "expected_trajectories": 1944,
+  "completed_trajectories": 1944,
+  "monthly_cause_receipts": 93312,
+  "matched_full_vs_none_pairs": 486,
+  "all_engineering_checks_pass": true,
+  "checks": {
+    "full_independent_factorial": true,
+    "all_monthly_cause_receipts": true,
+    "paired_comparisons_exact": true,
+    "all_27_economic_cells_present": true,
+    "all_cash_material_seller_ledger_identities": true,
+    "all_money_and_material_finite": true
+  },
+  "full_hybrid_count": 486,
+  "full_hybrid_viable90": 350,
+  "full_hybrid_collapsed10": 54,
+  "hybrid_better_pairs": 440,
+  "hybrid_equal_pairs": 34,
+  "hybrid_worse_pairs": 12,
+  "factors": {
+    "io_load": {
+      "0.35": {
+        "n": 162,
+        "n_viable90": 126,
+        "n_collapsed10": 0,
+        "mean_output": 0.9404369876316084
+      },
+      "0.48": {
+        "n": 162,
+        "n_viable90": 124,
+        "n_collapsed10": 0,
+        "mean_output": 0.9197077111534564
+      },
+      "0.65": {
+        "n": 162,
+        "n_viable90": 100,
+        "n_collapsed10": 54,
+        "mean_output": 0.6573810727339898
+      }
+    },
+    "wage_cost": {
+      "0.3": {
+        "n": 162,
+        "n_viable90": 160,
+        "n_collapsed10": 0,
+        "mean_output": 0.9896469966383742
+      },
+      "0.37": {
+        "n": 162,
+        "n_viable90": 154,
+        "n_collapsed10": 0,
+        "mean_output": 0.9795066183655243
+      },
+      "0.51": {
+        "n": 162,
+        "n_viable90": 36,
+        "n_collapsed10": 54,
+        "mean_output": 0.5483721565151559
+      }
+    },
+    "initial_firm_cash": {
+      "0.2": {
+        "n": 162,
+        "n_viable90": 98,
+        "n_collapsed10": 18,
+        "mean_output": 0.7905952196019581
+      },
+      "0.35": {
+        "n": 162,
+        "n_viable90": 108,
+        "n_collapsed10": 18,
+        "mean_output": 0.8392857342281127
+      },
+      "0.65": {
+        "n": 162,
+        "n_viable90": 144,
+        "n_collapsed10": 18,
+        "mean_output": 0.8876448176889835
+      }
+    },
+    "network": {
+      "complete": {
+        "n": 162,
+        "n_viable90": 120,
+        "n_collapsed10": 18,
+        "mean_output": 0.8533334559541975
+      },
+      "isolated": {
+        "n": 162,
+        "n_viable90": 110,
+        "n_collapsed10": 18,
+        "mean_output": 0.8078156029662286
+      },
+      "star": {
+        "n": 162,
+        "n_viable90": 120,
+        "n_collapsed10": 18,
+        "mean_output": 0.8563767125986289
+      }
+    },
+    "payment_outage": {
+      "0": {
+        "n": 243,
+        "n_viable90": 175,
+        "n_collapsed10": 27,
+        "mean_output": 0.8393478651515409
+      },
+      "1": {
+        "n": 243,
+        "n_viable90": 175,
+        "n_collapsed10": 27,
+        "mean_output": 0.8390026491944955
+      }
+    }
+  },
+  "worst_five_cells": [
+    {
+      "io_load": 0.65,
+      "wage_cost": 0.51,
+      "initial_firm_cash": 0.2,
+      "n": 18,
+      "n_viable90": 0,
+      "n_collapsed10": 18,
+      "mean_output": 0.008111134406238514
+    },
+    {
+      "io_load": 0.65,
+      "wage_cost": 0.51,
+      "initial_firm_cash": 0.35,
+      "n": 18,
+      "n_viable90": 0,
+      "n_collapsed10": 18,
+      "mean_output": 0.013537928172657148
+    },
+    {
+      "io_load": 0.65,
+      "wage_cost": 0.51,
+      "initial_firm_cash": 0.65,
+      "n": 18,
+      "n_viable90": 0,
+      "n_collapsed10": 18,
+      "mean_output": 0.015062716546000597
+    },
+    {
+      "io_load": 0.48,
+      "wage_cost": 0.51,
+      "initial_firm_cash": 0.2,
+      "n": 18,
+      "n_viable90": 0,
+      "n_collapsed10": 0,
+      "mean_output": 0.6181187191933789
+    },
+    {
+      "io_load": 0.35,
+      "wage_cost": 0.51,
+      "initial_firm_cash": 0.2,
+      "n": 18,
+      "n_viable90": 0,
+      "n_collapsed10": 0,
+      "mean_output": 0.7176768550292495
+    }
+  ],
+  "source_scientific_n6_certified": false,
+  "interpretation": "Orthogonal response surface is an experimental mechanism sensitivity, not 104-sector source cause or country causal inference.",
+  "next": "Assess independent factor effects and first binding causes, then gate Sobol structural screen and grouped held-out ML."
+}
