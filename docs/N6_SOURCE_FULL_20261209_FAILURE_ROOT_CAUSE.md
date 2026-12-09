@@ -36,6 +36,25 @@ These four mechanisms can act together. **Do not declare a unique root cause fro
 
 **Interpretation:** This experimentally reproduces a routing/physical-basket contradiction as a *sufficient* mechanism for zero production under the actual public bridge implementation. It strengthens priority **#1: audit and repair the consistency between A's indispensable suppliers and P's eligible payment routes**, retaining real A and explicit, paid, physically shipped inputs. Because the all-routes synthetic case survives without final-sales cash infusion, the missing final-sales loop is **not proven necessary** for this synthetic collapse. Still, its absence from the original economic Test3 remains a scientific accounting defect that must be repaired separately. Also, the final route-denial counter is zero when the economy has already completely shut down, so analyze route denial **over time** and count structural impossible A/P matches ex ante, not just the terminal metric.
 
+## Confirmed private canonical 104-sector A/P structural audit (no simulation)
+
+[Private Actions audit run 48387241422](https://github.com/ALRIER/Complex-Agent-Based-Economic-Models/actions/runs/48387241422) completed successfully using the actual canonical Test3 physical matrix and all **32** frozen reconstructed panels. It printed only aggregate counts:
+
+| Quantity | Inherited N1 payment graph | Reconstructed N2b (32 mean) |
+|---|---:|---:|
+| Physically indispensable nonzero A input edges | 10,465 | 10,465 |
+| Positive eligible direct P edges | 10,465 | 8,919.6875 |
+| Mandatory A edges with direct payment coverage | **100%** | **85.1967869%** |
+| Mean share of physical A input mass without direct route | **0%** | **0.14076795%** |
+| Buyers with at least one indispensable unpayable supplier | **0/104** | **103/104 in every structure** |
+| Any frozen structure fully covers mandatory A edges | **YES** | **NO** |
+
+**Decisive consequence:** A seemingly small **0.14% of physical input mass** lost by missing routes can destroy almost all output when every positive A coefficient is treated as technologically indispensable through a minimum-input bottleneck. This directly supports the reconstructed-network failure, and shows why interpreting preserved A column totals as proof of runnable material flow is insufficient.
+
+**Equally important:** The inherited network has **100% essential route support** and nevertheless produced about 0.895% of original output in the full Test3 active integration. Therefore *missing edges do not explain the inherited-network collapse*. A **second, independent** defect or economically unrealistic mechanism remains, among liquidity recycling, units/prices, endogenous supplier allotment/production-feedback timing, and missing receipts. These must be separated with diagnostics. Do not claim one route addition solves the full N6.
+
+The canonical model reports 10465 nonzero A input edges. Reconstructed graph density removes around 14.8% of these support edges, though their total physical A coefficients are small. Important: unrestricted graph completion would change the empirical payment-network structure, so we must distinguish legitimate paid indirect routes, supplier substitution with valid reallocation, and incompatible network designs; never silently insert free shipments or modify frozen A.
+
 ## Permanent exit plan — test structural falsifications, not arbitrary parameter tuning
 
 ### Gate A: expose real mechanism and material-support audit (cheap, no original rerun)
