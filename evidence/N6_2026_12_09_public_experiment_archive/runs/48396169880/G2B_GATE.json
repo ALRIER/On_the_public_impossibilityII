@@ -1,0 +1,35 @@
+{
+  "schema": "N6_G2B_PUBLIC_PAID_BANK_RAIL_AND_CIRCULAR_INCOME_V1",
+  "source": "PURELY SYNTHETIC 4 AND 104 SECTORS; no original private source inputs",
+  "case_count": 51,
+  "synthetic_months": 2376,
+  "tests": {
+    "direct_full_routes_stable": true,
+    "sparse_direct_routes_collapse": true,
+    "paid_bank_rail_reopens_unreachable_synthetic_inputs": true,
+    "paid_rail_real_receipts_and_positive_bank_fees": true,
+    "no_funded_final_sales_economy_declines": true,
+    "no_free_wages_when_no_firm_cash_and_no_credit": true,
+    "104sector_full_support_stable": true,
+    "104sector_sparse_direct_fails": true,
+    "104sector_bank_rail_preserves_paid_supply": true,
+    "all_51_cases_cash_and_goods_ledger_exact": true,
+    "no_negative_or_ghost_balance": true
+  },
+  "all_engineering_checks_pass": true,
+  "four_sector_paid_rail_output_ratio": 1.0,
+  "four_sector_unreachable_direct_output_ratio": 0.0,
+  "104_sector_paid_rail_output_ratio": 1.0,
+  "104_sector_unreachable_direct_output_ratio": 0.0,
+  "max_abs_cash_residual": 3.313175511721056e-09,
+  "max_abs_physical_residual": 0.0,
+  "research_limitations": [
+    "BANK RAIL IS A DIFFERENT DECLARED MONETARY POLICY, NOT Q2 PAYMENT-NETWORK RECONSTRUCTION",
+    "Bank rail clears only against buyer cash or explicitly capped sector credit; no free merchandise",
+    "Physical A never changed and supplier output still bounds material deliveries",
+    "104-sector matrix here is ARTIFICIAL and not original private A/P",
+    "Synthetic household wage and demand mapping is NOT original Test3 source's employment-income equation",
+    "No original macro-model compatibility, eight-anchor science, Q3/Q4 or independent validation claims"
+  ],
+  "next": "Instrument endogenous source household paychecks, stock-flow-consistent output/demand and sector-specific financial units before any new private original-source run."
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "N6_G2D_PUBLIC_FIVE_COUNTRY_HYBRID_FACTORIAL_V1",
+  "scientific_certification": "NO \u2014 synthetic public reference only",
+  "country_inspiration_not_causal_attribution": true,
+  "country_mechanism_hypotheses": {
+    "wallet_access": "Indonesia / interoperable retail payment access",
+    "instant_settlement": "Hong Kong / faster payment clearing",
+    "two_hop": "Peru / interoperability between payment providers",
+    "funded_transfers": "Ecuador / public payment rails, adapted as explicitly tax-funded transfers",
+    "bank_rail": "Mongolia / separate interbank RTGS and clearing rails"
+  },
+  "factorial_cases": 96,
+  "monthly_records": 4608,
+  "baseline_star_last12_output": 0.0,
+  "full_hybrid_star_last12_output": 1.0,
+  "baseline_isolated_last12_output": 0.0,
+  "full_hybrid_isolated_last12_output": 1.0,
+  "ablation": {
+    "wallet_access": {
+      "star_output_without_component": 1.0,
+      "isolated_output_without_component": 1.0
+    },
+    "instant_settlement": {
+      "star_output_without_component": 1.0,
+      "isolated_output_without_component": 1.0
+    },
+    "two_hop": {
+      "star_output_without_component": 1.0,
+      "isolated_output_without_component": 1.0
+    },
+    "funded_transfers": {
+      "star_output_without_component": 1.0,
+      "isolated_output_without_component": 1.0
+    },
+    "bank_rail": {
+      "star_output_without_component": 1.0,
+      "isolated_output_without_component": 0.0
+    }
+  },
+  "checks": {
+    "exact_complete_5_factorial_for_3_networks": true,
+    "strict_balanced_cash_material_and_seller_supply_all": true,
+    "payment_routes_are_genuine_not_ghosts": true,
+    "cash_funded_final_purchases_exist": true,
+    "taxes_can_pay_real_transfers": true,
+    "hybrid_no_worse_than_unmodified_star": true,
+    "hybrid_no_worse_than_unmodified_isolated": true,
+    "all_tested_mechanisms_have_explicit_leave_one_out_comparisons": true
+  },
+  "mechanism_gate": "PUBLIC_ENGINEERING_PASS",
+  "decision_rule": "A passing balance and relative output gate is a screen; no guarantee this five-component configuration is optimal. Preserve all arms and adverse effects.",
+  "limitations": [
+    "no original source, private A/P or country causal estimates",
+    "all feature sizes are explicit hypothetical exploratory controls",
+    "Ecuador payment rail is evidence of public payments, NOT a verified tax-transfer causal mechanism",
+    "Mongolia RTGS/ACH infrastructure is inspiration, NOT evidence for universal retail bank-bypass policy",
+    "no original macro wage/household/price/production scale mapped",
+    "reference frozen Q2 moments, Q3 country similarity and Q4 original failures untouched"
+  ]
+}

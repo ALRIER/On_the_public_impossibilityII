@@ -1,0 +1,81 @@
+{
+  "schema": "n6_g1_public_synthetic_factorial_v1",
+  "provenance": "SYNTHETIC 4 SECTORS ONLY: no private model, A/P, parameters or original economic data",
+  "factors": {
+    "route_support": [
+      "complete",
+      "diagonal_only"
+    ],
+    "payment_modes": [
+      "direct",
+      "two_hop",
+      "zero_frictions"
+    ],
+    "initial_cash_months": [
+      0,
+      2,
+      6
+    ],
+    "credit_months": [
+      0,
+      2,
+      6
+    ],
+    "months": 48
+  },
+  "n_cases": 54,
+  "supplemental_star_topology_direct_vs_two_hop": {
+    "direct": {
+      "month48_output": 0.0,
+      "total_denied": 1.7199999999999998,
+      "total_paid_goods": 2.171111111111111,
+      "max_cash_material_residual": 0.0
+    },
+    "two_hop": {
+      "month48_output": 1.0,
+      "total_denied": 0.0,
+      "total_paid_goods": 92.16000000000007,
+      "max_cash_material_residual": 2.5579538487363607e-13
+    }
+  },
+  "important_two_hop_limit": "Current bridge authorizes 2-hop eligibility and charges fees but does NOT post an explicit intermediary account transfer per hop; this is a mechanism preflight, not final settlement certification.",
+  "n_output_collapse_under_1pct": 20,
+  "n_sustained_over_90pct": 34,
+  "full_routes_reference_last_output": 1.0,
+  "sparse_direct_reference_last_output": 0.0,
+  "settlement_mode_summary": {
+    "direct": {
+      "n": 18,
+      "mean_month48_output": 0.4444444444444444,
+      "n_under_1pct": 10,
+      "n_above_90pct": 8
+    },
+    "two_hop": {
+      "n": 18,
+      "mean_month48_output": 0.4444444444444444,
+      "n_under_1pct": 10,
+      "n_above_90pct": 8
+    },
+    "zero_frictions": {
+      "n": 18,
+      "mean_month48_output": 1.0,
+      "n_under_1pct": 0,
+      "n_above_90pct": 18
+    }
+  },
+  "route_support_summary": {
+    "complete": {
+      "n": 27,
+      "mean_month48_output": 0.9259259259259259,
+      "n_under_1pct": 2,
+      "n_above_90pct": 25
+    },
+    "diagonal_only": {
+      "n": 27,
+      "mean_month48_output": 0.3333333333333333,
+      "n_under_1pct": 18,
+      "n_above_90pct": 9
+    }
+  },
+  "interpretation": "Factorial test separates direct support, credit, and routing in synthetic economy. No source Test3 economic certification."
+}

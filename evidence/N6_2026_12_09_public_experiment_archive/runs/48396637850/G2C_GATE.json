@@ -1,0 +1,81 @@
+{
+  "schema": "N6_G2C_PUBLIC_SOURCE_STYLE_CLAIMED_VS_FUNDED_INCOME_V1",
+  "source": "5 strictly synthetic 4-sector arms; NO private source economics",
+  "cases": 5,
+  "monthly_receipts": 240,
+  "checks": {
+    "ledger_balanced_but_income_claim_can_be_unfunded": true,
+    "past_tax_revenue_supports_real_transfers": true,
+    "explicit_funding_reduces_claim_gap": true,
+    "no_spending_prevents_tax_based_transfer_funding": true,
+    "no_initial_money_prevents_free_wages_or_benefits": true,
+    "no_source_claim_no_imaginary_transfer_shortfall": true,
+    "all_cases_balance_exactly": true,
+    "no_fictitious_income_is_booked_to_household": true
+  },
+  "all_engineering_checks_pass": true,
+  "arms": {
+    "funded_tax_with_final_sales": {
+      "first_production": 1.0,
+      "last_production": 1.0,
+      "total_claimed_income": 84.0,
+      "total_actually_funded_income": 83.85,
+      "cumulative_unfunded_claims": 0.1499999999999999,
+      "cumulative_tax_receipts": 17.569999999999997,
+      "cumulative_paid_transfers": 7.05,
+      "maximum_cash_residual": 2.1316282072803006e-14,
+      "maximum_inventory_residual": 0.0,
+      "first_month_unpaid_benefit": 1
+    },
+    "unfunded_claim_no_taxes": {
+      "first_production": 1.0,
+      "last_production": 1.0,
+      "total_claimed_income": 84.0,
+      "total_actually_funded_income": 76.80000000000001,
+      "cumulative_unfunded_claims": 7.199999999999996,
+      "cumulative_tax_receipts": 0.0,
+      "cumulative_paid_transfers": 0.0,
+      "maximum_cash_residual": 1.4210854715202004e-14,
+      "maximum_inventory_residual": 0.0,
+      "first_month_unpaid_benefit": 1
+    },
+    "no_final_sales_no_taxes": {
+      "first_production": 1.0,
+      "last_production": 0.0,
+      "total_claimed_income": 23.200000000000003,
+      "total_actually_funded_income": 16.000000000000004,
+      "cumulative_unfunded_claims": 7.199999999999999,
+      "cumulative_tax_receipts": 0.0,
+      "cumulative_paid_transfers": 0.0,
+      "maximum_cash_residual": 1.4210854715202004e-14,
+      "maximum_inventory_residual": 0.0,
+      "first_month_unpaid_benefit": 1
+    },
+    "no_initial_money_no_credit": {
+      "first_production": 0.0,
+      "last_production": 0.0,
+      "total_claimed_income": 7.199999999999999,
+      "total_actually_funded_income": 0.0,
+      "cumulative_unfunded_claims": 7.199999999999999,
+      "cumulative_tax_receipts": 0.0,
+      "cumulative_paid_transfers": 0.0,
+      "maximum_cash_residual": 0.0,
+      "maximum_inventory_residual": 0.0,
+      "first_month_unpaid_benefit": 1
+    },
+    "no_claimed_transfer": {
+      "first_production": 1.0,
+      "last_production": 1.0,
+      "total_claimed_income": 76.80000000000001,
+      "total_actually_funded_income": 76.80000000000001,
+      "cumulative_unfunded_claims": 0.0,
+      "cumulative_tax_receipts": 0.0,
+      "cumulative_paid_transfers": 0.0,
+      "maximum_cash_residual": 1.4210854715202004e-14,
+      "maximum_inventory_residual": 0.0,
+      "first_month_unpaid_benefit": 0
+    }
+  },
+  "interpretation": "Original Test3 exogenous household income cannot be assumed funded merely because a separate firm-bank ledger balances. Benefits require an explicit payer and resources.",
+  "next": "Model actual source fiscal/nonemployment transfer counterparties, reconcile authentic production/sales/payroll timing and sector prices; no new private full or smoke run yet."
+}

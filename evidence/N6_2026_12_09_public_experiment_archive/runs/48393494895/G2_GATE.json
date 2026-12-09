@@ -1,0 +1,25 @@
+{
+  "schema": "N6_G2_PUBLIC_BALANCED_CLOSED_ECONOMY_V1",
+  "source": "4-sector synthetic public source only; NOT canonical Test3 source",
+  "n_48_month_cases": 72,
+  "n_months": 3456,
+  "checks": {
+    "full_direct_with_income": true,
+    "star_direct_without_missing_route_repair_collapses": true,
+    "star_twohop_with_income_survives": true,
+    "closed_no_sales_control_collapses": true,
+    "zero_firm_cash_and_credit_disallows_free_wages": true,
+    "at_least_one_real_intermediary_transaction": true
+  },
+  "all_checks_pass": true,
+  "max_cash_residual": 2.5579538487363607e-13,
+  "max_material_residual": 0.0,
+  "scope_limits": [
+    "synthetic unit prices and physical coefficients",
+    "final sector sales are limited by seller production after intermediate allocation",
+    "loans are sector bank-credit accounting; interest/default not yet modeled",
+    "two-hop intermediary posts two balanced cash entries; no routing bandwidth limit",
+    "no canonical 104-sector price, labor or household equations integrated"
+  ],
+  "next_gate": "G3 one original-source anchor only AFTER review and credible 104-sector A/P path feasibility"
+}

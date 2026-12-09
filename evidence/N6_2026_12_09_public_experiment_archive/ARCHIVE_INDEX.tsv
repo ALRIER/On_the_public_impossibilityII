@@ -1,0 +1,8 @@
+run_id	artifact_name	science_scope
+48389488002	n6-g1-synthetic-factorial-all-cases	G1 public 54-case original-compatible synthetic support
+48393494895	n6-g2-full-72-case-accounting-evidence	G2 public 72-case real cashflow prototype
+48396169880	n6-g2b-51-public-bankrail-economic-cases	G2b public bank rail 51 cases
+48396509589	n6-g2c-source-style-income-accounting-falsification	G2c failed first attempt - preserve negative/error
+48396637850	n6-g2c-source-style-income-accounting-falsification	G2c successful re-run, 5 cases
+48401434819	n6-g2d-96-five-country-hybrid-factorial	G2d five-country-inspired hypothetical 96-case factorial
+48402530984	n6-g2e-general-hybrid-220-case-all-receipts	G2e general 220-case stress with failures

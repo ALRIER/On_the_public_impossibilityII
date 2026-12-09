@@ -1,0 +1,132 @@
+{
+  "schema": "test3_n6_public_all_actions_evidence_preservation_v1",
+  "archived_source_sha": "dbecf04f550a1ce6850314a53cacbc8c81cb7a81",
+  "runs": [
+    {
+      "run": 48389488002,
+      "files": [
+        {
+          "path": "runs/48389488002/G1_PUBLIC_FACTORIAL_DIAGNOSIS.csv",
+          "bytes": 5416,
+          "sha256": "6a16a9b39d55c2bbb593d37cd3a43d29d29c2a57d6bba2c2e20cd627301cb295"
+        },
+        {
+          "path": "runs/48389488002/G1_PUBLIC_FACTORIAL_DIAGNOSIS.json",
+          "bytes": 2202,
+          "sha256": "468c09128fc51e0ca74ea63b07e4ea11021cf15f50a13aec18eba6dfc8012150"
+        }
+      ]
+    },
+    {
+      "run": 48393494895,
+      "files": [
+        {
+          "path": "runs/48393494895/G2_FACTORIAL_CASES.csv",
+          "bytes": 10975,
+          "sha256": "f237c105400c0bdb82982e4c50f15274b5f5a5b257f7c9fc6b29cf79362f9fd1"
+        },
+        {
+          "path": "runs/48393494895/G2_FULL_MONEY_ACCOUNTS.csv",
+          "bytes": 541493,
+          "sha256": "948e97f83472a7e43e54a48ff669f77c919d7d32ff8742799aae21e7677a3a8d"
+        },
+        {
+          "path": "runs/48393494895/G2_GATE.json",
+          "bytes": 1145,
+          "sha256": "53e80233b44701a4aacbd1e3f588819251e7fc5514bd884f4fe2981cbf7113be"
+        }
+      ]
+    },
+    {
+      "run": 48396169880,
+      "files": [
+        {
+          "path": "runs/48396169880/G2B_BANK_RAIL_FACTORIAL_ALL_CASES.csv",
+          "bytes": 8098,
+          "sha256": "acea869596e8b82520e21d4881bb297a2bc3fa225637a7bb8805857e777d5a1e"
+        },
+        {
+          "path": "runs/48396169880/G2B_GATE.json",
+          "bytes": 1881,
+          "sha256": "db1ebfa6a0acf76209e233a32ea60f7d9de35fcfb299529211dfcc94572e0122"
+        }
+      ]
+    },
+    {
+      "run": 48396509589,
+      "files": [
+        {
+          "path": "runs/48396509589/G2C_MONTHLY_FUNDED_VS_CLAIMED_INCOME.csv",
+          "bytes": 51687,
+          "sha256": "e23c9897e14a04ed61b3e8649f6db559983d6de88529d66940baa52d552ad851"
+        }
+      ]
+    },
+    {
+      "run": 48396637850,
+      "files": [
+        {
+          "path": "runs/48396637850/G2C_GATE.json",
+          "bytes": 3398,
+          "sha256": "47d7e37df2a04b328faac0cf42bb3e78d6312f4470a337aeec270b6ab0226c81"
+        },
+        {
+          "path": "runs/48396637850/G2C_MONTHLY_FUNDED_VS_CLAIMED_INCOME.csv",
+          "bytes": 51687,
+          "sha256": "e23c9897e14a04ed61b3e8649f6db559983d6de88529d66940baa52d552ad851"
+        }
+      ]
+    },
+    {
+      "run": 48401434819,
+      "files": [
+        {
+          "path": "runs/48401434819/G2D_ALL_FACTORIAL_CASES.csv",
+          "bytes": 11260,
+          "sha256": "09a19bd95898a3c917c98609b6367edf6c83da522e9636278b6caf315e8256ad"
+        },
+        {
+          "path": "runs/48401434819/G2D_ALL_MONTHLY_ACCOUNTS.csv",
+          "bytes": 601828,
+          "sha256": "cafbdd807e6c0ecb0e40bc231e8582961b28298bd22a32b7ef0a8e539d27b3cd"
+        },
+        {
+          "path": "runs/48401434819/G2D_GATE.json",
+          "bytes": 2675,
+          "sha256": "e542b856c5c2cbfe3f366f411d4461511c4d40af5891bf814aa109b8aa51cecf"
+        }
+      ]
+    },
+    {
+      "run": 48402530984,
+      "files": [
+        {
+          "path": "runs/48402530984/G2E_104_SYNTHETIC_SCALING.csv",
+          "bytes": 1245,
+          "sha256": "a7677c1ac5b05da96b0f2e1d54297e8b76c99b2fe09612d6cb2ea64f35243a99"
+        },
+        {
+          "path": "runs/48402530984/G2E_MATCHED_FULL_VS_CONTROL.csv",
+          "bytes": 2790,
+          "sha256": "90bc0bb12d9fc19f7605e24b0e5d93b6180fafd57abd943a4543930bf6f15bb8"
+        },
+        {
+          "path": "runs/48402530984/G2E_PUBLIC_GENERAL_216_CASES.csv",
+          "bytes": 35993,
+          "sha256": "8573edf3585298ad17fa3cf9993c16548f908dd2f32f68f32dfd4e7b389301a4"
+        },
+        {
+          "path": "runs/48402530984/G2E_PUBLIC_GENERAL_VERDICT.json",
+          "bytes": 1098,
+          "sha256": "856741175fa9dc52adac5bccf69c19c5a7355e3c276d8dd828ae765a73a20410"
+        }
+      ]
+    }
+  ],
+  "all_expected_artifacts_present": true,
+  "scope": "PUBLIC SYNTHETIC ONLY, NOT ORIGINAL 104-SECTOR SOURCE CERTIFICATION",
+  "notes": [
+    "Never rewrite former negative results or failed first run",
+    "Original source G3 negative remains solely in private repo"
+  ]
+}
