@@ -1,0 +1,45 @@
+name: N6 G2h PUBLIC 108-sector-seed fixed-price break-even falsification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2h-public-unit-economics-boundary.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Verify fixed-price wage and frozen synthetic physical input unit costs
+        run: python runtime/tasks/n6_g2h_public_unit_economics_boundary.py
+      - name: Preserve public necessary economic-cost boundary as permanent Git evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=results_public/N6_G2H_PUBLIC_UNIT_ECONOMICS
+          mkdir -p "${base}/source" "${base}/output"
+          cp runtime/tasks/n6_g2h_public_unit_economics_boundary.py "${base}/source/"
+          if [ -d outputs/n6_g2h ]; then cp outputs/n6_g2h/* "${base}/output/"; fi
+          sha256sum "${base}/source/"* "${base}/output/"* > "${base}/FILES_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="n6-g2h-public-unit-margins-${GITHUB_RUN_ID}"
+          git switch -c "${branch}"
+          git add -f "${base}"
+          git commit -m "N6 G2h all 108 price/wage/physical input cost rows, necessary markup conditions and source SHA256 [skip ci]"
+          git push origin "${branch}"
+          echo "Archive https://github.com/${GITHUB_REPOSITORY}/tree/${branch}/${base}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2h-108-synthetic-unit-economics
+          path: outputs/n6_g2h/
+          retention-days: 90
+          if-no-files-found: warn
