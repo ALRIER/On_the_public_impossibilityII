@@ -1,0 +1,65 @@
+name: N6 opt-in essential-input payment capacity repair and baseline vitality
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-payment-capacity-repair-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n6-payment-capacity-repair-public
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical prerequisites
+        run: python -m pip install 'numpy>=1.26,<3' 'scipy>=1.13,<2'
+      - name: Public boundary and unchanged legacy regression checks
+        run: |
+          python tools/validate_public_release.py
+          python -m py_compile runtime/tasks/n5_clearing_engine.py runtime/tasks/n6_payment_capacity_repair_pilot.py
+          python -m runtime.tasks.n5_clearing_tests
+      - name: Compare legacy and requirement-matched funded payment capacity
+        run: python -m runtime.tasks.n6_payment_capacity_repair_pilot
+      - name: Reject altered target, missing case, source-dependent testing and false certification
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('outputs/n6_payment_capacity_repair/status.json').read_text())
+          assert x['original_A_unchanged'] and x['original_six_Q2_bands_unchanged']
+          assert x['full_ledger_no_shock_trajectories']==72 and x['monthly_records']==1296
+          assert x['matched_payment_policy_contrasts']==36
+          assert x['legacy_default_bit_for_bit_equal']
+          assert all(x['zero_financial_friction_topology_placebo_pass'].values())
+          assert x['max_material_money_conservation_residual']<1e-9
+          assert x['eight_source_faithful_old_economic_anchors_tested']==0
+          assert not x['source_faithful_Test3_coupling_certified']
+          assert not x['original_historical_Q4_failed_counts_changed']
+          assert not x['full_scientific_N6_3_authorized']
+          print('N6 prospective capacity repair executed; scientific source-parity still BLOCKED.')
+          PY
+      - name: Archive positive, null and adverse cases in immutable public Release
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p archive
+          sha256sum runtime/tasks/n6_payment_capacity_repair_pilot.py runtime/tasks/n5_clearing_engine.py public_bundle/n5_v1/m001.json public_bundle/n5_v1/t001.json > archive/source_sha256.txt
+          (find outputs/n6_payment_capacity_repair -type f -print0 2>/dev/null || true) | sort -z | xargs -0 -r sha256sum > archive/output_sha256.txt
+          git rev-parse HEAD > archive/source_commit.txt
+          tar -czf archive/n6_payment_capacity_repair.tar.gz -C outputs .
+          tag="n6-payment-capacity-repair-${GITHUB_RUN_ID}-a${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" archive/n6_payment_capacity_repair.tar.gz archive/source_sha256.txt archive/output_sha256.txt archive/source_commit.txt \
+            --repo "$GITHUB_REPOSITORY" --title "N6 payment capacity repair: complete 72 no-shock matched trajectories" \
+            --notes "Original defaults immutable; 36 paired alternative-policy comparisons, full negative/null cases, exact source SHA256, Q2 unchanged, actual old Test3 8-anchor source-parity NOT certified."
