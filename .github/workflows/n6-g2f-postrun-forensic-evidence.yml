@@ -1,0 +1,46 @@
+name: N6 G2f first-binding-cause postrun forensic and evidence preservation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2f-postrun-forensic-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: analysis_source
+      - uses: actions/checkout@v4
+        with:
+          ref: n6-g2f-public-permanent-48407181339
+          path: evidence_checkout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Analyze all original preserved G2f synthetic 54 failure month receipts
+        run: python analysis_source/runtime/tasks/n6_g2f_postrun_forensics.py
+      - name: Checksum new forensic outputs and preserve on same permanent Git branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence_checkout
+          dir="results_public/N6_G2F_20261209_ORTHOGONAL/forensics"
+          cp ../analysis_source/runtime/tasks/n6_g2f_postrun_forensics.py "${dir}/"
+          sha256sum "${dir}"/* > "${dir}/FORENSICS_SOURCE_AND_OUTPUT_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "${dir}"
+          git commit -m "N6 G2f: preserve exact 54 collapsed first-failure accounts and nine-cell interactions [skip ci]"
+          git push origin HEAD:n6-g2f-public-permanent-48407181339
+      - name: Preserve convenient human-readable small forensic receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2f-recovered-54-first-binding-mechanisms
+          path: evidence_checkout/results_public/N6_G2F_20261209_ORTHOGONAL/forensics
+          retention-days: 90
