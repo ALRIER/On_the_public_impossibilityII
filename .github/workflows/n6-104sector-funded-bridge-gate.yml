@@ -1,0 +1,58 @@
+name: N6 full 104-sector financed input bridge numerical gate (public only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-104sector-funded-bridge-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  full_matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3' 'scipy>=1.13,<2'
+      - name: Public boundary, historical engine and funded bridge unit regression
+        run: |
+          python tools/validate_public_release.py
+          python -m py_compile runtime/tasks/n6_104sector_funded_bridge_validation.py
+          python -m runtime.tasks.n5_clearing_tests
+          python -m runtime.tasks.n6_funded_bridge_tests
+      - name: Compute 36 frozen 104-sector financial/material regimes and 864 months of receipts
+        run: python -m runtime.tasks.n6_104sector_funded_bridge_validation
+      - name: Fail closed on source/historical target changes, leaks and false certification
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path('outputs/n6_104sector_funded_bridge/status.json').read_text())
+          assert s['original_technology_unchanged'] and s['original_Q2_bands_unchanged']
+          assert s['no_shock_financed_cases']==36 and s['monthly_cash_material_receipts']==864
+          assert s['max_closed_ledger_residual']<1e-9
+          assert s['zero_financial_friction_topology_invariance']
+          assert s['actual_original_Test3_8_anchor_economic_model_runs']==0
+          assert not s['source_model_new_coupling_certified']
+          assert not s['original_N3_Q4_historical_failures_modified']
+          print('104-sector N6 funded-bridge engineering PASS; source-economic parity BLOCKED.')
+          PY
+      - name: Preserve complete positive and null original outcomes as immutable Release
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p archive
+          sha256sum runtime/tasks/n6_funded_bilateral_bridge.py runtime/tasks/n6_104sector_funded_bridge_validation.py public_bundle/n5_v1/m001.json public_bundle/n5_v1/t001.json > archive/source_sha256.txt
+          (find outputs/n6_104sector_funded_bridge -type f -print0 2>/dev/null || true) | sort -z | xargs -0 -r sha256sum > archive/output_sha256.txt
+          git rev-parse HEAD > archive/source_commit.txt
+          tar -czf archive/n6_104sector_funded_bridge.tar.gz -C outputs .
+          tag="n6-104sector-funded-bridge-${GITHUB_RUN_ID}-a${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" archive/n6_104sector_funded_bridge.tar.gz archive/source_sha256.txt archive/output_sha256.txt archive/source_commit.txt \
+            --repo "$GITHUB_REPOSITORY" --title "N6 full-104 fixed-A financed input subledger and bank accounting" \
+            --notes "36 scenarios, 864 monthly receipts, all original six Q2 constraints and full A frozen. Public only; eight source-private economic Test3 anchors NOT run."
