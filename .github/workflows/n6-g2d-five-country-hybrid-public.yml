@@ -1,0 +1,30 @@
+name: N6 G2d PUBLIC five-country hybrid 96-case mechanism factorial
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2d-five-country-hybrid-public.yml'
+      - 'runtime/tasks/n6_g2d_five_country_hybrid.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public_hybrid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Run three networks × 32 hypothetical mechanism combinations (48 months)
+        run: python runtime/tasks/n6_g2d_five_country_hybrid.py
+      - name: Retain negative and positive arms plus evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2d-96-five-country-hybrid-factorial
+          path: outputs/n6_g2d/
+          retention-days: 90
+          if-no-files-found: warn
