@@ -1,0 +1,76 @@
+name: N6 G2g v3 PUBLIC 240-month holdout financial sustainability falsification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2g-v3-long-horizon-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  long_horizon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: new_source
+      - uses: actions/checkout@v4
+        with:
+          ref: n6-g2g-joint-public-48411687834
+          path: evidence_checkout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'scipy>=1.14,<2' 'scikit-learn>=1.5,<2' 'pymoo>=0.6.1,<0.7'
+      - name: Check 10 policies × 4 immutable holdout economies over 240 months
+        id: long_run
+        shell: bash
+        run: |
+          set +e
+          python new_source/runtime/tasks/n6_g2g_v3_long_horizon_debt_stress.py
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "${GITHUB_OUTPUT}"
+      - name: Append all 240-month receipts and full reproducibility SHA256 to permanent evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence_checkout
+          folder=results_public/N6_G2G_PUBLIC_JOINT_OPTIMIZATION/long_horizon
+          mkdir -p "${folder}"
+          cp ../new_source/runtime/tasks/n6_g2g_v3_long_horizon_debt_stress.py "${folder}/"
+          if [ -d ../outputs/n6_g2g_v3 ]; then
+            for f in ../outputs/n6_g2g_v3/*; do
+              n="$(basename "${f}")"
+              if [[ "${n}" == *.csv ]]; then
+                gzip -n -9 -c "${f}" > "${folder}/${n}.gz"
+              else cp "${f}" "${folder}/${n}"; fi
+            done
+          fi
+          sha256sum "${folder}"/* > "${folder}/FILES_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "${folder}"
+          git commit -m "N6 G2g long-horizon countercheck: 40 genuine 240-month original policy holdouts, account and loan receipts, zero false source certification [skip ci]"
+          git push origin HEAD:n6-g2g-joint-public-48411687834
+      - name: Preserve convenient short-retention downloads
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2g-long-horizon-240month-40cases
+          path: outputs/n6_g2g_v3/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Preserve failed economic outcomes and engineering gates separately
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.long_run.outputs.rc }}" != '0' ]; then
+            exit 2
+          fi
+          echo 'Public engineering gate passed; 240 month economic survival must be read from the verdict, no original scientific certification.'
