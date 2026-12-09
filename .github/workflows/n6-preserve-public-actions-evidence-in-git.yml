@@ -1,0 +1,105 @@
+name: N6 preserve experiment source and EVERY surviving Actions receipt in permanent Git
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-preserve-public-actions-evidence-in-git.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: n6-permanent-20261209-evidence
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download archived experiment outputs from Actions into evidence bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="evidence/N6_2026_12_09_public_experiment_archive"
+          mkdir -p "${base}/runs"
+          cat > "${base}/ARCHIVE_INDEX.tsv" <<'INDEX'
+          run_id	artifact_name	science_scope
+          48389488002	n6-g1-synthetic-factorial-all-cases	G1 public 54-case original-compatible synthetic support
+          48393494895	n6-g2-full-72-case-accounting-evidence	G2 public 72-case real cashflow prototype
+          48396169880	n6-g2b-51-public-bankrail-economic-cases	G2b public bank rail 51 cases
+          48396509589	n6-g2c-source-style-income-accounting-falsification	G2c failed first attempt - preserve negative/error
+          48396637850	n6-g2c-source-style-income-accounting-falsification	G2c successful re-run, 5 cases
+          48401434819	n6-g2d-96-five-country-hybrid-factorial	G2d five-country-inspired hypothetical 96-case factorial
+          48402530984	n6-g2e-general-hybrid-220-case-all-receipts	G2e general 220-case stress with failures
+          INDEX
+          tail -n +2 "${base}/ARCHIVE_INDEX.tsv" | while IFS="$(printf '\t')" read -r run artifact scope; do
+            echo "Retrieving run ${run}, artifact ${artifact}"
+            mkdir -p "${base}/runs/${run}"
+            gh run download "${run}" --repo "${GH_REPO}" --name "${artifact}" --dir "${base}/runs/${run}"
+          done
+          python - <<'PY'
+          import hashlib,json, pathlib,subprocess
+          base=pathlib.Path('evidence/N6_2026_12_09_public_experiment_archive')
+          expected=[48389488002,48393494895,48396169880,48396509589,48396637850,48401434819,48402530984]
+          receipt=[]
+          for run in expected:
+              root=base/'runs'/str(run)
+              files=sorted(p for p in root.rglob('*') if p.is_file())
+              if not files:raise RuntimeError(f'Lost Actions artifact for {run}')
+              receipt.append({'run':run,'files':[{'path':str(p.relative_to(base)),
+                  'bytes':p.stat().st_size,
+                  'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+                  for p in files]})
+          manifest={'schema':'test3_n6_public_all_actions_evidence_preservation_v1',
+              'archived_source_sha':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+              'runs':receipt,'all_expected_artifacts_present':True,
+              'scope':'PUBLIC SYNTHETIC ONLY, NOT ORIGINAL 104-SECTOR SOURCE CERTIFICATION',
+              'notes':['Never rewrite former negative results or failed first run',
+                       'Original source G3 negative remains solely in private repo']}
+          (base/'EVIDENCE_SHA256_MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print('All retained experiment runs:',len(receipt),
+                'all files:',sum(len(x['files']) for x in receipt))
+          PY
+      - name: Preserve exact program source and reports with pinned hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='evidence/N6_2026_12_09_public_experiment_archive'
+          mkdir -p "${base}/source" "${base}/reports"
+          cp runtime/tasks/n6_cashflow_deadlock_diagnostic.py "${base}/source/"
+          cp runtime/tasks/n6_public_factorial_causal_diagnostics.py "${base}/source/"
+          cp runtime/tasks/n6_g2_closed_economy.py "${base}/source/"
+          cp runtime/tasks/n6_g2b_bank_rail_and_income_falsification.py "${base}/source/"
+          cp runtime/tasks/n6_g2c_funded_income_source_style.py "${base}/source/"
+          cp runtime/tasks/n6_g2d_five_country_hybrid.py "${base}/source/"
+          cp runtime/tasks/n6_g2e_general_hybrid_stress.py "${base}/source/"
+          cp docs/N6_G2B_PUBLIC_PAID_BANK_RAIL_20261209_RESULTS.md "${base}/reports/"
+          cp docs/N6_G2C_PUBLIC_FUNDED_VS_CLAIMED_INCOME_20261209.md "${base}/reports/"
+          cp docs/N6_G2D_FIVE_COUNTRY_HYBRID_20261209_RESULTS.md "${base}/reports/"
+          cp docs/N6_G2E_GENERAL_HYBRID_STRESS_20261209.md "${base}/reports/"
+          cp docs/TEST3_UNIFIED_RESEARCH_PROGRAM_N1_N6_AND_REVIEWER_Q1_Q4.md "${base}/reports/"
+          find "${base}" -type f ! -name FILES_SHA256.txt -print0 | sort -z | xargs -0 sha256sum > "${base}/FILES_SHA256.txt"
+      - name: Commit all immutable receipts to PUBLIC standalone Git archive branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="n6-evidence-permanent-public-${GITHUB_RUN_ID}"
+          git switch -c "${branch}"
+          git add -f evidence/N6_2026_12_09_public_experiment_archive
+          git commit -m "Preserve exact N6 G1–G2e experiment scripts, negative results, all archived Actions receipts and SHA256 integrity [skip ci]"
+          git push origin "${branch}"
+          echo "Permanent PUBLIC evidence branch: ${branch}"
+          echo "PUBLIC_BACKUP_BRANCH=${branch}" >> "${GITHUB_ENV}"
+      - name: Emit backup URL and counts
+        shell: bash
+        run: |
+          echo "Permanent archive branch: https://github.com/${GITHUB_REPOSITORY}/tree/${PUBLIC_BACKUP_BRANCH}/evidence/N6_2026_12_09_public_experiment_archive"
+          echo 'This archives synthetic experiments only. Private original source and G3 evidence stay private.'
