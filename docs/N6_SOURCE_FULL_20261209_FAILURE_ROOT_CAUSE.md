@@ -26,6 +26,16 @@ This public report contains **only aggregate numeric diagnostic metrics and high
 
 These four mechanisms can act together. **Do not declare a unique root cause from aggregate results alone.**
 
+## Public synthetic control executed and passed
+
+[Public Actions run 48387081819](https://github.com/ALRIER/On_the_public_impossibilityII/actions/runs/48387081819), source `runtime/tasks/n6_cashflow_deadlock_diagnostic.py`. This is 4 synthetic sectors, 48 months, with constant reference demand and physical technology, *not* original source Test3 economic validation:
+
+- With payment routes present for **every indispensable** input, month-48 mean production = **1.0** (100% of this synthetic baseline); settled input units = **1.92**.
+- With ONLY diagonal payment routes, but all four materials mandatory per buyer, month-48 mean production = **0.0**, settled input units = **0.0**.
+- Maximum internal cash-ledger residual = **0.0** in both arms.
+
+**Interpretation:** This experimentally reproduces a routing/physical-basket contradiction as a *sufficient* mechanism for zero production under the actual public bridge implementation. It strengthens priority **#1: audit and repair the consistency between A's indispensable suppliers and P's eligible payment routes**, retaining real A and explicit, paid, physically shipped inputs. Because the all-routes synthetic case survives without final-sales cash infusion, the missing final-sales loop is **not proven necessary** for this synthetic collapse. Still, its absence from the original economic Test3 remains a scientific accounting defect that must be repaired separately. Also, the final route-denial counter is zero when the economy has already completely shut down, so analyze route denial **over time** and count structural impossible A/P matches ex ante, not just the terminal metric.
+
 ## Permanent exit plan — test structural falsifications, not arbitrary parameter tuning
 
 ### Gate A: expose real mechanism and material-support audit (cheap, no original rerun)
