@@ -1,0 +1,22 @@
+name: N6 public synthetic cashflow and missing-route deadlock diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-cashflow-deadlock-public-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal numpy-only synthetic diagnostic prerequisites
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Execute source-compatible N6 four-sector structural falsification
+        run: python runtime/tasks/n6_cashflow_deadlock_diagnostic.py
