@@ -1,0 +1,57 @@
+# N6 source-full 2026-12-09 — decisive no-more-loop diagnosis
+
+## Provenance and boundaries
+
+Full original-source experiment in canonical private `ALRIER/Complex-Agent-Based-Economic-Models`: [Actions run 48385849465](https://github.com/ALRIER/Complex-Agent-Based-Economic-Models/actions/runs/48385849465). All raw original model records, frozen economic parameters, economic inputs and full archived logs remain in the **private** branch `n6-private-source-full-48385849465` (evidence directory `results/Test3/N6_transmission_and_identifiability/source_integrated_certification/local_runs/20261209T192647Z`). The script executed and archived both smoke and full; overall scientific decision **NO**, despite GitHub Actions concluding **success** because the workflow deliberately records negative results as evidence.
+
+This public report contains **only aggregate numeric diagnostic metrics and high-level code audit**, no original input matrices, economic anchor rows, confidential source, raw case-level outputs or private ZIP.
+
+## Direct evidence (full original source)
+
+- Original model: 8 of 8 frozen economic anchors, 2 seeds each, 85 economic moments each; 32 zero/sham comparisons across original N4 vs new N6 each matched **exactly** (max |moment difference| = **0.0**).
+- Active actual Test3 run: **32** matched comparisons (8 anchors × 2 seeds × inherited/reconstructed); **all 32 FAIL** no-shock 90%-of-old-production viability.
+- Active production/baseline ratio: min **0.0075968914**; mean **0.0084207901**; max **0.0110040773**. Thus average active output **0.842%** of baseline, not 84.2%, and not 0.84% decline.
+- Average output ratio inherited vs old: **0.0089524305**; reconstructed vs old: **0.0078891497**. New reconstruction is **not** rescuing production.
+- Mean active supplier-input coverage: **0.0096350767**, approximately **0.9635%**. `N4_INPUT_SHORTFALL_MEAN`: **0.9903150650**. N6 paid settlement units mean **0.00029179393**; reconstructed arm exactly **zero** paid settlements across its 16 active cases. Material and cash conservation residual maxima across cases below **1e-12**.
+- `N6_PAYMENT_CAPACITY_SHORTFALL_MEAN` is **0.0** in every one of 32 cases, while paid units collapse. **Therefore treating this metric alone as evidence of adequate finance is misleading**. It may refer only to already-routed/allocatable invoices and miss denied routes / upstream supply absence. The source reports `route_denied_units`, `funding_shortfall_units`, `physically_allocatable_units` at individual bridge-step level but original Test3 output only aggregates a narrower subset.
+- N6 own stock input shortfall mean approximately zero **because production is hard-capped to physically held stocks**, not because supply is adequate. Near-zero unmet input units with near-zero output is not economic viability.
+- Original full run logged `RuntimeWarning: overflow encountered in exp` and `invalid value encountered in divide` in original sector price/consumption routines. The test did not fail on those warnings, but future full runs need per-anchor finite/moment diagnostics.
+
+## Code-level plausible causes, not independently confirmed causation
+
+1. **Missing circular income**: The experimental `FundedSupplierBridge` charges firms cash for intermediate invoices, credits suppliers, and issues limited bank loans, but does **not** credit firms when households purchase final goods; its ledger is expressly *not* consolidated with original household income, wages, wealth, firm cash or bank funding. Money conservation is internally exact while firms may be starved of spendable liquidity.
+2. **Mandatory material inputs disconnected from payment coverage**: all positive `A[i,j]` are indispensable under `min_i inventory[i,j]/A[i,j]`, but eligible supplier invoices require positive `P[i,j]`. If any needed physical input has no directly eligible route, that purchaser loses that essential item and must halt, even if other payments work. Critically, private results show **all 16 reconstructed cases settle zero units**. This warrants inspecting `A>0 & P==0` on authorized private compute and verifying row/column orientation and whether the reconstructed graph can cover required essential inputs. Do **not** silently overwrite `A` or invent missing physical deliveries.
+3. **Endogenous supplier shutdown loop**: deliverable inputs from a seller are bounded by that seller's current production. When firms can't produce due to one missing input, other firms cannot buy from them, magnifying failure. Payments must be backed by production, not just an accounting placeholder.
+4. **Unit mismatch to audit**: Test3 instantiates the bridge using `reference_output=np.ones(n)`, although Test3 sector production and values vary dynamically; the bridge's initial firm cash, credit limits, inventory buffers, invoice throughput, and desired demand must be calibrated to **matching monetary and physical units**. Fixed reference one is unproven as a valid scaling reference.
+
+These four mechanisms can act together. **Do not declare a unique root cause from aggregate results alone.**
+
+## Permanent exit plan — test structural falsifications, not arbitrary parameter tuning
+
+### Gate A: expose real mechanism and material-support audit (cheap, no original rerun)
+- At the source bridge boundary, instrument monthly gross payment requests, routes eligible, routes denied, physical seller allotments, invoices settled, cash/loans, household purchases, firm sales revenue, wages and bank balances.
+- For inherited and reconstructed, calculate counts and importance-weighted physical mass of `A[i,j] > 0 and P[i,j] == 0`, broken down by sector buyers. Compare reconstructed graph with mandated physical basket and invoice eligibility, using consistent orientation.
+- Test model-implied no-shock ability to maintain viable production before enabling additional shock studies.
+- Distinguish *routing denial*, *supplier production absence*, *financing denial*, *price scale*, and *material exhaustion* as distinct noninterchangeable bottlenecks. Make receipt metrics explicit.
+
+### Gate B: strict synthetic controls in the PUBLIC worker, with no old Test3 source/data
+- Build deterministic small 4-sector example with `A>0`, full payment routes and sparse routes, fixed real units and prices.
+- Test alternate settlement variants: (i) frozen current ring-fenced ledger; (ii) genuinely balanced household-final-sales + firm-wage/bank accounting implementation after it exists; (iii) lossless physically valid route expansion (if permitted by declared rules); (iv) zero-friction credit only as a **diagnostic upper bound**, not an economic model claim.
+- Require paid input deliveries, nonnegative input inventories, exact material/cash identity, no overnight fictitious physical shipments, economically positive no-shock output and explicit supplier-specific structural effects. Compare fixed seeds.
+- No assumption that simply raising cash/credit or weakening the technological constraints resolves the actual model.
+
+### Gate C: ONE private source smoke after a genuinely revised mechanism
+- Only after tests in B pass and the source-specific A/P support audit is understood.
+- One anchor, one seed, inherited + reconstructed, no-shock matched comparison. Require exact old observe-only parity; active production ratio >=0.9 at predeclared no-shock parameters; all money/material identities fully coupled to original household/firm bank flows; no overflow or invalid source moments.
+- If FAIL, stop: repair the identified mechanism, not historical acceptance bands. **No full 8×2 rerun.**
+
+### Gate D: ONE full original 8×2 validation, then independent holdout
+- Only if C passes. Preserve old H0/N3/Q1/Q4 failures as historical evidence.
+- No arbitrary new parameters to force viability. Inspect inherited vs reconstructed *on fixed matched economics*, then test economically meaningful shocks; report output, employment, consumption, concentration, shock propagation and unintended network effects with uncertainty.
+- Continue to independent macro and accounting validation before saying N6 is scientifically certified.
+
+## Work performed in public repo
+
+`runtime/tasks/n6_cashflow_deadlock_diagnostic.py` supplies a synthetic no-private-data four-sector structural falsification of sparse payment routes versus required material inputs. This isolates the hard `A/P` support contradiction; it does **not** establish or replace full cashflow integration.
+
+**Decision:** The evidence is not just a bad parameter fit. It shows a structural incompleteness in the novel economic payment/goods coupling. Stop full private runs until physical routing, income recycling, economic unit scaling and transaction timing are addressed. Q1/Q2 remain scientific obligations; Q3/Q4 network tuning resumes after a viable, independently auditable coupling.
