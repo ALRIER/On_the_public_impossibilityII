@@ -1,0 +1,45 @@
+name: N6 G2g public surrogate search negative verification audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2g-public-negative-search-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: new_source
+      - uses: actions/checkout@v4
+        with:
+          ref: n6-g2g-joint-public-48411687834
+          path: evidence_checkout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Reexamine EVERY original RF training label and 24 Pareto confirmation records
+        run: python new_source/runtime/tasks/n6_g2g_diagnose_negative_search.py
+      - name: Commit negative findings and reproducible reader to pinned public evidence branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence_checkout
+          dir="results_public/N6_G2G_PUBLIC_JOINT_OPTIMIZATION/forensics"
+          cp ../new_source/runtime/tasks/n6_g2g_diagnose_negative_search.py "${dir}/"
+          sha256sum "${dir}"/* > "${dir}/FORENSICS_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "${dir}"
+          git commit -m "Preserve original 512 RF labels and 24 NSGA failing confirmation diagnostic, no viability claims [skip ci]"
+          git push origin HEAD:n6-g2g-joint-public-48411687834
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2g-zero-viable-holdout-negative-analysis
+          path: evidence_checkout/results_public/N6_G2G_PUBLIC_JOINT_OPTIMIZATION/forensics/
+          retention-days: 90
