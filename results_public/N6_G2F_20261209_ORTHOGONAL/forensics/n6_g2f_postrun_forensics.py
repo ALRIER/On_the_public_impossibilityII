@@ -25,6 +25,9 @@ def read_file(name):
         return list(csv.DictReader(fh))
 
 cases=read_file("G2F_ORTHOGONAL_ALL_1944_CASES.csv")
+pairs=read_file("G2F_MATCHED_486_HYBRID_EFFECTS.csv")
+worse=[r for r in pairs if float(r["difference"]) < -1e-8]
+assert len(pairs)==486 and len(worse)==12
 periods=read_file("G2F_MONTHLY_BINDING_CAUSES_93312_ROWS.csv")
 full=[r for r in cases if r["design"]=="full"]
 failed=[r for r in full if int(r["collapsed10"])==1]
@@ -90,6 +93,11 @@ evidence={
     "schema":"N6_G2F_PUBLIC_FULL_HYBRID_FIRST_BINDING_CAUSE_FORENSICS_V1",
     "scope":"1944 public-only synthetic trajectories, 93312 monthly receipts; no private source",
     "full_hybrid_cases":len(full),"full_hybrid_collapses":len(failed),
+    "matched_pairs_worse_count":len(worse),
+    "worse_pairs_by_io_load":{str(v):sum(float(r["io_load"])==v for r in worse) for v in (.35,.48,.65)},
+    "worse_pairs_by_wage":{str(v):sum(float(r["wage_cost"])==v for r in worse) for v in (.30,.37,.51)},
+    "worse_pairs_by_cash":{str(v):sum(float(r["initial_firm_cash"])==v for r in worse) for v in (.20,.35,.65)},
+    "most_negative_paired_difference":float(min(float(r["difference"]) for r in worse)),
     "failed_case_io_values":sorted(set(float(r["io_load"]) for r in failed)),
     "failed_case_wage_values":sorted(set(float(r["wage_cost"]) for r in failed)),
     "failed_case_cash_values":sorted(set(float(r["initial_firm_cash"]) for r in failed)),
@@ -108,5 +116,8 @@ evidence={
 with (out/"G2F_FIRST_54_COLLAPSE_MONTHS.csv").open("w",newline="") as fh:
     wr=csv.DictWriter(fh,fieldnames=list(failure_receipts[0]))
     wr.writeheader();wr.writerows(failure_receipts)
+with (out/"G2F_MATCHED_HYBRID_WORSE_12.csv").open("w",newline="") as fh:
+    wr=csv.DictWriter(fh,fieldnames=list(worse[0]))
+    wr.writeheader();wr.writerows(worse)
 (out/"G2F_FIRST_CAUSE_FORENSICS.json").write_text(json.dumps(evidence,indent=2)+"\n")
 print(json.dumps(evidence,indent=2))

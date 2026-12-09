@@ -3,6 +3,23 @@
   "scope": "1944 public-only synthetic trajectories, 93312 monthly receipts; no private source",
   "full_hybrid_cases": 486,
   "full_hybrid_collapses": 54,
+  "matched_pairs_worse_count": 12,
+  "worse_pairs_by_io_load": {
+    "0.35": 6,
+    "0.48": 6,
+    "0.65": 0
+  },
+  "worse_pairs_by_wage": {
+    "0.3": 0,
+    "0.37": 0,
+    "0.51": 12
+  },
+  "worse_pairs_by_cash": {
+    "0.2": 6,
+    "0.35": 6,
+    "0.65": 0
+  },
+  "most_negative_paired_difference": -0.4813399860644098,
   "failed_case_io_values": [
     0.65
   ],
