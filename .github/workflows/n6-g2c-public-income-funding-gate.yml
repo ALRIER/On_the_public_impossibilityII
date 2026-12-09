@@ -1,0 +1,30 @@
+name: N6 G2c PUBLIC claimed-vs-funded household income and fiscal settlement
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2c-public-income-funding-gate.yml'
+      - 'runtime/tasks/n6_g2c_funded_income_source_style.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g2c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Execute household income claim versus actual payroll and tax-financed transfers
+        run: python runtime/tasks/n6_g2c_funded_income_source_style.py
+      - name: Archive all original public-only positive and negative outcomes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2c-source-style-income-accounting-falsification
+          path: outputs/n6_g2c/
+          retention-days: 90
+          if-no-files-found: warn
