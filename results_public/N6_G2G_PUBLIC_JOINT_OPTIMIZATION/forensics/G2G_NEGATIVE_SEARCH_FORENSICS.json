@@ -1,0 +1,39 @@
+{
+  "schema": "N6_G2G_PUBLIC_FAIL_CLOSED_SURROGATE_SEARCH_POSTRUN_V1",
+  "all_source_original_104_sector_claims": false,
+  "labels": {
+    "n": 512,
+    "max_actual_worst_output": 1.0,
+    "max_actual_mean_output": 1.0,
+    "min_max_loan": 1.1776330044306815,
+    "min_mean_fee_ratio": 1.0128493289592229e-05,
+    "n_achieve_worst_output_75": 127,
+    "n_credit_under_17": 345,
+    "n_fee_ratio_under_12pct": 511,
+    "n_all_three": 10,
+    "median_worst_output": 0.00031027802525403474,
+    "median_max_loan": 13.671231902951137,
+    "median_fee_ratio": 0.00995835593607317
+  },
+  "24_ABM_confirmed_finalists": {
+    "n": 24,
+    "max_actual_worst_output": 1.0,
+    "max_actual_mean_output": 1.0,
+    "min_max_loan": 17.6816202395519,
+    "min_mean_fee_ratio": 0.0009480210071033545,
+    "n_achieve_worst_output_75": 24,
+    "n_credit_under_17": 0,
+    "n_fee_ratio_under_12pct": 24,
+    "n_all_three": 0,
+    "median_worst_output": 0.9973661787877781,
+    "median_max_loan": 18.043725347147422,
+    "median_fee_ratio": 0.0012556501991554388
+  },
+  "loan_ceiling_for_promotion": 17.0,
+  "production_floor_for_promotion": 0.75,
+  "fee_ceiling_for_promotion": 0.12,
+  "readiness": "NO VIABLE G2G FINANCIAL POLICY CONFIRMED",
+  "important_unit_cost_warning": "At unit output price P=1, a sector with input requirement 0.65 and wage obligation 0.51 has per-unit production costs 1.16 before bank fees; if this burden holds for an actual sector, more loan principal alone cannot make steady-state gross value added positive.",
+  "rigor": "The 0.65 IO parameter in this public program scales maximum synthetic seller burden, not every buyer's exact column input cost. Per-sector true input+wage break-even must therefore be measured rather than assume all sectors lose 0.16. The actual original Test3 A remains private and untested here.",
+  "next_gate": "Measure each sector's actual physical A column sum, per-unit wage cost, and realized prices; only introduce defensible price/productivity/real-wage/retail demand dynamics in a separately identified source-compatible experiment."
+}
