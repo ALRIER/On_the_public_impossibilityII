@@ -38,6 +38,9 @@ jobs:
           assert s['no_shock_financed_cases']==36 and s['monthly_cash_material_receipts']==864
           assert s['max_closed_ledger_residual']<1e-9
           assert s['zero_financial_friction_topology_invariance']
+          assert s['strict_physical_input_capped_cases']==36
+          assert s['strict_physical_input_capped_monthly_receipts']==864
+          assert s['strict_physical_missing_input_units']<1e-9
           assert s['actual_original_Test3_8_anchor_economic_model_runs']==0
           assert not s['source_model_new_coupling_certified']
           assert not s['original_N3_Q4_historical_failures_modified']
@@ -55,4 +58,4 @@ jobs:
           tag="n6-104sector-funded-bridge-${GITHUB_RUN_ID}-a${GITHUB_RUN_ATTEMPT}"
           gh release create "$tag" archive/n6_104sector_funded_bridge.tar.gz archive/source_sha256.txt archive/output_sha256.txt archive/source_commit.txt \
             --repo "$GITHUB_REPOSITORY" --title "N6 full-104 fixed-A financed input subledger and bank accounting" \
-            --notes "36 scenarios, 864 monthly receipts, all original six Q2 constraints and full A frozen. Public only; eight source-private economic Test3 anchors NOT run."
+            --notes "36 original fixed-output financing scenarios + 36 distinct physically input-capped scenarios, 1728 monthly receipts; original six Q2 constraints and full A frozen. Public only; eight source-private economic Test3 anchors NOT run."
