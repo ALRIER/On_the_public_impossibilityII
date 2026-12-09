@@ -2,6 +2,12 @@
 
 **Status:** proposal registered for next public-only experiment; **NOT YET EXECUTED**. All permanent evidence is now in branch `n6-evidence-permanent-public-48403811608`. Original Test3 economic certification remains **NO**. The prior promising public G2d and G2e results are synthetic and exploratory.
 
+## New prerequisite extracted from recovered original G2e CSV — G2f
+
+[Post-archive G2e failure forensics](N6_G2E_FAILURE_FORENSICS_18_OF_54.md) demonstrated that **all 18** collapsed full-hybrid cases are in the same economic cell (`IO burden=0.65, wage=0.51, firm opening cash=0.20`), across complete/star/disconnected networks and both outage treatments. Favorable and intermediate bundled cells (18 apiece) achieved 100% and 98.24% mean last-12-month output; the adverse cell achieved 0.8111%. **These three economic factors were changed together, so their separate effects are not identified.** Do not invoke automated ML optimization to mask this design flaw.
+
+The **next executable public G2f** must first orthogonally cross all **27** (3×3×3) economic cells over identical network graph, fixed seeds, four mechanism variants and payment outages (e.g. **1,944** synthetic 48-month trajectories), and instrument the first month that production binds to an unpaid wage, missing delivered input, unaffordable supplier invoice, or unfulfilled final demand. Capture every adverse control and mechanism-specific fee/bank/household cost. Only after that stage is causally interpretable do the 131,072 cheap Sobol candidate checks and supervised surrogate ranking begin.
+
 ## 1. Question and outcome
 
 Can a **new, economically and physically feasible** combination of the five country-inspired modules and genuine network structural choices maintain household income, productive input delivery, and robust production under held-out economic stress, without departing from historically registered Q2 structural bands? A 54-pair G2e synthetic contrast found 48 output improvements and six ties but **18/54 full-hybrid adverse cases failed (<10% output)**. Those failures are not optional; they define the next learning target.
@@ -34,7 +40,7 @@ Do NOT tune controls by target violations or inflate budget/credit solely to for
 
 ## 4. Stop/go criteria and computational discipline
 
-1. **G2e forensic diagnostic:** classify the 18 adverse full-hybrid collapses by economy load, wages, starting deposits, disruptions and first loss of production. Implement monthly cause instrumentation before surrogate fitting.
+1. **G2e forensic analysis DONE:** read archived 216-case original CSV; all 18 failed full-hybrid arms occupy one confounded high-input/high-wage/low-cash economic cell. **G2f next:** run a matched 27-cell independent full-factorial × graph × design × seed × outage experiment with first-binding-cause receipts before surrogate fitting.
 2. **New public physical/money closure gate:** source-style synthetic wages plus explicit fiscal/household/firm/bank funding and seller IO goods accounts must remain finite, exactly conserved and economically viable under predeclared baseline conditions. Hard conservation tolerances <1e-8 in aggregate, seller/stock <1e-9, and paid source obligations reconciled rather than omitted.
 3. **Cheap 131,072-candidate screen (PUBLIC)** only once the first two gates pass and network confidentiality is addressed.
 4. **Staged ~2,048–4,096 public ABM labels plus four adaptive batches** (if costs allow) with a fixed 10–15% untouched grouped source-independent holdout. Do not conflate small-model labels with authentic Test3 economics.
