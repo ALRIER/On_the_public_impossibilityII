@@ -1,0 +1,31 @@
+name: N6 G2e PUBLIC general hybrid stress and matched economic controls
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2e-public-general-hybrid-validation.yml'
+      - 'runtime/tasks/n6_g2e_general_hybrid_stress.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install public numeric dependencies only
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: General out-of-sample hybrid stress test and 104-sector artificial scale gate
+        run: python runtime/tasks/n6_g2e_general_hybrid_stress.py
+      - name: Preserve every positive, negative, matched comparison and error
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2e-general-hybrid-220-case-all-receipts
+          path: outputs/n6_g2e/
+          retention-days: 90
+          if-no-files-found: warn
