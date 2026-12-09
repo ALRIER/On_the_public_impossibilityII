@@ -1,0 +1,83 @@
+{
+  "schema": "n6_dec09_two_original_releases_exact_backup_v1",
+  "repository": "ALRIER/On_the_public_impossibilityII",
+  "original_release_tags": [
+    "n6-payment-capacity-repair-48339698897-a1",
+    "n6-fundedsupplier-bridge-test-48340279515-a1"
+  ],
+  "original_release_manifests": [
+    {
+      "tag": "n6-payment-capacity-repair-48339698897-a1",
+      "assets": [
+        {
+          "name": "n6_payment_capacity_repair.tar.gz",
+          "size": 19753,
+          "sha256": "f5dca7ec193bb376b9c8214f0a20ae41fc849f35bc497a7f33803b4495069808"
+        },
+        {
+          "name": "output_sha256.txt",
+          "size": 523,
+          "sha256": "534c20886125d322c20b49c771a26073359f31adb55641a13d33e3c909355c5f"
+        },
+        {
+          "name": "source_commit.txt",
+          "size": 41,
+          "sha256": "1713786d17b11c6c0adcc78b041c81490a5ef0979f2341d04313ea9b5f1fea21"
+        },
+        {
+          "name": "source_sha256.txt",
+          "size": 410,
+          "sha256": "2f9b67bd7588aadaf6386bc448b58499da64971dd8566a9518d72397ef34a70b"
+        }
+      ]
+    },
+    {
+      "tag": "n6-fundedsupplier-bridge-test-48340279515-a1",
+      "assets": [
+        {
+          "name": "source_commit.txt",
+          "size": 41,
+          "sha256": "830025b53a30e4c4cbf22fb4270bdb85c0a76fffc43074ecdef2403b9802b9b8"
+        },
+        {
+          "name": "source_sha256.txt",
+          "size": 318,
+          "sha256": "7729b14c3a3b6b29093cd480d62e2e6386b6a0f7f3e0b98d575f81cdb0669435"
+        }
+      ]
+    }
+  ],
+  "source_and_workflow_snapshots": [
+    {
+      "name": "runtime/tasks/n5_clearing_engine.py",
+      "sha256": "ea91b6bcf474b7361959c964d967fff93317d1a6d943dffffddd0a74704e3a3d"
+    },
+    {
+      "name": "runtime/tasks/n6_payment_capacity_repair_pilot.py",
+      "sha256": "6764f7cced9d044fa35c49de5d8876190046e3c7b8043accb03815fc1fd3a04b"
+    },
+    {
+      "name": "runtime/tasks/n6_funded_bilateral_bridge.py",
+      "sha256": "b268afeb94ce6b3199a272b808619fb3e0d6aff9cf9f5f86c952a50c66f9290d"
+    },
+    {
+      "name": "runtime/tasks/n6_funded_bridge_tests.py",
+      "sha256": "36ee5f783b72bc085bf6d9a56ddc674799d2be8786d9b401b35f7f556dc396c7"
+    },
+    {
+      "name": ".github/workflows/n6-payment-capacity-repair-pilot.yml",
+      "sha256": "d0de6babec786a82dc76e440361d9cc8edf117934f3702ad13554747ae167066"
+    },
+    {
+      "name": ".github/workflows/n6-funded-bilateral-bridge-tests.yml",
+      "sha256": "71148b814956c62a65a295d978e12fadc9d62b5ab651c6a0b84feb48c018fb75"
+    }
+  ],
+  "archive_file": "n6_dec09_two_original_releases_and_sources.tar.gz",
+  "archive_size_bytes": 34785,
+  "archive_sha256": "f17970bb80088a445ea63956cc7a093f79d5cf491d99036e06e348a0b49cffa9",
+  "public_head_git_sha": "ae51f974f5dbdc2ef56a369e7d14993830f3cb65",
+  "private_repo_scientific_compute_ran": false,
+  "original_eight_anchor_parity_certified": false,
+  "source_economy_status": "legacy valid, new coupling experimental"
+}
