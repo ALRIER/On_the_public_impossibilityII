@@ -33,6 +33,10 @@ The canonical original manuscript remains `ALRIER/Complex-Agent-Based-Economic-M
 
 The frozen country-positioning H1 uses three macro moments on 146 economies; the final H3A05 nearest observed country is Indonesia. Five-neighbor institutional inspirations are *hypotheses*, not causal explanations of macro proximity. Original Colombia H0 FAIL, Q2 six historical structure thresholds, Q3 two distinct country universes and Q4 original development failures remain independently valid, unmodified and not closed by synthetic N6 success.
 
+## Canonical article/supplement PDFs verified after revision
+
+The original private repository's publishing workflow [48405502570](https://github.com/ALRIER/Complex-Agent-Based-Economic-Models/actions/runs/48405502570) **completed successfully** and committed refreshed `paper/main.pdf` and `paper/supplements/Supplementary_Material.pdf` at commit `15c53fbed5c3ad45f60bc24c0e9b8394f40feea6`. The automatic `paper/AEA_SUBMISSION_AUDIT.md` reports main article **13 pages**, supplement **10 pages**, conservative article word-count estimate **6,977/7,000**, and literal GitHub-handle/author PDF metadata **PASS** after a surgical, anonymized source revision. Journal requirements and blind submission still need manual review; this workflow did **not** perform original source economic experiments.
+
 ## Preservation and next step
 
 To check complete public evidence, run `sha256sum -c evidence/N6_2026_12_09_public_experiment_archive/FILES_SHA256.txt` **from the Git repository root**; the paths recorded in that file are repository-root relative. The archive also has the manifest source commit and all per-file digests. Future evidence must go into versioned public Git branches/releases with signed and bounded files, not only 90-day Actions attachments. Pending science: diagnose 18 adverse hybrid cases, implement source-compatible actual household/firm/bank closure, then a single rare source-original private check after public tests pass.
