@@ -1,0 +1,31 @@
+name: N6 G2b PUBLIC paid bank rail and cash circulation 51-case diagnostics
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2b-public-paid-bank-rail-and-income.yml'
+      - 'runtime/tasks/n6_g2b_bank_rail_and_income_falsification.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public_g2b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal neutral-public simulation package
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Execute genuine bank settlement rail and circular-income counterfactuals
+        run: python runtime/tasks/n6_g2b_bank_rail_and_income_falsification.py
+      - name: Retain every case and negative gate receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2b-51-public-bankrail-economic-cases
+          path: outputs/n6_g2b/
+          retention-days: 90
+          if-no-files-found: warn
