@@ -1,0 +1,29 @@
+name: N6 G1 public 54-case factorial route and financing diagnosis
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g1-public-factorial-54-cases.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Execute 54 synthetically controlled 48-month payment-route x financing cases
+        run: python runtime/tasks/n6_public_factorial_causal_diagnostics.py
+      - name: Retain complete synthetic data and negative outcomes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g1-synthetic-factorial-all-cases
+          path: outputs/n6_factorial/
+          if-no-files-found: warn
+          retention-days: 90
