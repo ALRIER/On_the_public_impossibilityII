@@ -98,7 +98,8 @@ class FundedSupplierBridge:
                 "input_stock":float(np.sum(self._inputs)),
                 "minimum_buyer_coverage":float(np.min(self._coverage))}
 
-    def step(self,production,prices,desired_output,*,seller_disruption=None)->dict:
+    def step(self,production,prices,desired_output,*,seller_disruption=None,
+             strict_physical_feasibility=False)->dict:
         """One monthly input-consumption and financed-settlement transition.
 
         Input receipts are physically limited by the period's *separate*
@@ -115,6 +116,11 @@ class FundedSupplierBridge:
                and np.isfinite(prices).all() and np.all(prices>0)
                and np.isfinite(desired).all() and (desired>=0).all()):
             raise ValueError("Invalid production, price or desired-output vectors")
+        if strict_physical_feasibility:
+            if np.any(q>self.input_feasible_production_cap()+1e-9):
+                raise ValueError(
+                    "N6 demanded production exceeds buyer-specific physical "
+                    "input stocks: the production stage must cap q first")
         shock=np.zeros(n) if seller_disruption is None else np.asarray(seller_disruption,dtype=float)
         if not(shock.shape==(n,) and np.isfinite(shock).all()
                and np.all((shock>=0)&(shock<=1))):
