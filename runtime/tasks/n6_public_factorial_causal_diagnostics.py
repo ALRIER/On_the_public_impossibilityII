@@ -82,6 +82,33 @@ def main():
     assert sparse["month_48_output"]<.01,sparse
     zeros=[r for r in rows if r["month_48_output"]<.01]
     active=[r for r in rows if r["month_48_output"]>.9]
+    # Supplemental topology falsification: sparse but 2-hop-connected STAR.
+    # This explicitly distinguishes two-hop financial reachability from
+    # disconnected diagonal-only P; A remains strictly positive and identical.
+    n=4
+    Astar=np.full((n,n),0.12)
+    Pstar=np.eye(n)
+    Pstar[0,:]=1.
+    Pstar[:,0]=1.
+    star_cases={}
+    for mode in ("direct","two_hop"):
+        bridge=FundedSupplierBridge(Astar,Pstar,np.ones(n),
+            initial_input_buffer_months=1.5,initial_cash_months=6.,
+            cumulative_credit_months=2.,payment_headroom=.6,
+            route_policy=mode,reserve_input_months=.5)
+        outputs=[];route_denied=0.;settled=0.;max_res=0.
+        for month in range(48):
+            q=np.minimum(np.ones(n),bridge.input_feasible_production_cap())
+            rec=bridge.step(q,np.ones(n),np.ones(n),strict_physical_feasibility=True)
+            outputs.append(float(np.mean(q)))
+            route_denied+=rec["route_denied_units"]
+            settled+=rec["settled_units"]
+            max_res=max(max_res,rec["cash_residual"],rec["material_residual"])
+        star_cases[mode]={"month48_output":outputs[-1],
+            "total_denied":route_denied,"total_paid_goods":settled,
+            "max_cash_material_residual":max_res}
+    assert star_cases["direct"]["month48_output"]<.01,star_cases
+    assert star_cases["two_hop"]["month48_output"]>.99,star_cases
     report={
         "schema":"n6_g1_public_synthetic_factorial_v1",
         "provenance":"SYNTHETIC 4 SECTORS ONLY: no private model, A/P, parameters or original economic data",
@@ -91,6 +118,8 @@ def main():
                    "credit_months":[0,2,6],
                    "months":48},
         "n_cases":len(rows),
+        "supplemental_star_topology_direct_vs_two_hop":star_cases,
+        "important_two_hop_limit":"Current bridge authorizes 2-hop eligibility and charges fees but does NOT post an explicit intermediary account transfer per hop; this is a mechanism preflight, not final settlement certification.",
         "n_output_collapse_under_1pct":len(zeros),
         "n_sustained_over_90pct":len(active),
         "full_routes_reference_last_output":baseline["month_48_output"],
