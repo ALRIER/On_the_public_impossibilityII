@@ -1,3 +1,15 @@
+## G2f public orthogonal diagnosis completed (December 9, 2026)
+
+[Public execution 48407181339](https://github.com/ALRIER/On_the_public_impossibilityII/actions/runs/48407181339), with independent [postrun first-failure forensic 48407733895](https://github.com/ALRIER/On_the_public_impossibilityII/actions/runs/48407733895). **1,944/1,944** synthetic four-sector cases × 48 months = **93,312** monthly diagnostics, *six engineering checks PASS*. Permanent original source and outputs including failed cases and SHA-256 are archived in [G2f public Git branch](https://github.com/ALRIER/On_the_public_impossibilityII/tree/n6-g2f-public-permanent-48407181339/results_public/N6_G2F_20261209_ORTHOGONAL).
+
+- 486 fully matched hybrid vs no-modules pairs: **440 better, 34 tied, 12 worse**, expanding and correcting earlier 48/6/0 G2e exploratory contrast.
+- Full hybrid viability 350/486 >=90%, **54/486 <10%**. All 54 severe collapses require both **IO burden=0.65 and wage cost=0.51**, at any original opening cash balance. This is a strong factorial *interaction* in the present synthetic financial/physical model.
+- At first production <90% (months 5–13), median available new credit was **zero**, mean loan balance **3.974/4**, mean unavailable supplier invoice delivery due to insufficient buyer cash **0.288 units**, mean minimum material cap **0.363**, and route-denied goods **zero**. Strong evidence of a *cash-credit/input feedback cascade* in the tested model; wages before production on the already input-capped plan were paid, which does NOT establish that aggregate wage cost is harmless.
+- Exactly **12 matched cases performed worse under the full hybrid**, at high wages with low or intermediate opening cash; a conditional bank facility is not necessarily free or strictly preferable. Report all harmful designs, costs and timing.
+- Full details, all controls and hypothesis limitations: [G2f forensic report](N6_G2F_ORTHOGONAL_1944_RUN_VERIFIED_FINDINGS.md). Original 104-sector source N6 economic certification remains NO; H0/H1/Q1–Q4 thresholds and failures unchanged.
+
+**Revised next gating work:** G2g controlled bank credit/repayment, input allocation, supplier payment timing and real household income financing; only then screen ~131,072 cheap Sobol feasibility candidates and train ML surrogates on genuine public ABM labels. No original private 8-anchor retest or new empirical country-institutional claim.
+
 ## December 9 permanent recovery and next high-volume search
 
 **Permanent reproducibility backup is COMPLETE and independently verified in Git.** Original experimental Actions artifacts are no longer the only copies: [permanent public archive branch](https://github.com/ALRIER/On_the_public_impossibilityII/tree/n6-evidence-permanent-public-48403811608/evidence/N6_2026_12_09_public_experiment_archive), [full 7-run, 17-output evidence index](N6_G1_TO_G2E_PERMANENT_EVIDENCE_AND_PAPER_TRACEABILITY.md), with SHA256 and 7 pinned test scripts, including the first unsuccessful G2c serialization. Original-source negative N6 test and G3 smoke reside on separately verified canonical private backup branches.
