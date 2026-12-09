@@ -1,0 +1,173 @@
+{
+  "schema": "N6_G2F_PUBLIC_FULL_HYBRID_FIRST_BINDING_CAUSE_FORENSICS_V1",
+  "scope": "1944 public-only synthetic trajectories, 93312 monthly receipts; no private source",
+  "full_hybrid_cases": 486,
+  "full_hybrid_collapses": 54,
+  "failed_case_io_values": [
+    0.65
+  ],
+  "failed_case_wage_values": [
+    0.51
+  ],
+  "failed_case_cash_values": [
+    0.2,
+    0.35,
+    0.65
+  ],
+  "first_loss_month": {
+    "min": 5.0,
+    "mean": 7.555555555555555,
+    "median": 7.0,
+    "max": 13.0
+  },
+  "first_loss_material_cap": {
+    "min": 0.010678207909554078,
+    "mean": 0.36259057728793836,
+    "median": 0.3938532161029046,
+    "max": 0.6318901220126253
+  },
+  "first_loss_pre_financing_wage_shortfall": {
+    "min": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "max": 0.0
+  },
+  "first_loss_route_denied": {
+    "min": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "max": 0.0
+  },
+  "first_loss_supplier_cash_denied": {
+    "min": 0.08441435629898869,
+    "mean": 0.2879360855394412,
+    "median": 0.2953608616729583,
+    "max": 0.5763938378289055
+  },
+  "first_loss_credit_headroom": {
+    "min": 0.0,
+    "mean": 0.026274600453812184,
+    "median": 0.0,
+    "max": 0.21969688912669305
+  },
+  "first_loss_credit_outstanding": {
+    "min": 3.780303110873307,
+    "mean": 3.973725399546188,
+    "median": 4.0,
+    "max": 4.0
+  },
+  "source_level_io_wage_interaction": {
+    "IO_0.35_WAGE_0.30": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 54,
+      "mean_last12_output": 0.996440491825536
+    },
+    "IO_0.35_WAGE_0.37": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 54,
+      "mean_last12_output": 0.9863361791144853
+    },
+    "IO_0.35_WAGE_0.51": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 18,
+      "mean_last12_output": 0.8385342919548039
+    },
+    "IO_0.48_WAGE_0.30": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 54,
+      "mean_last12_output": 0.9896119565331494
+    },
+    "IO_0.48_WAGE_0.37": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 52,
+      "mean_last12_output": 0.9751662590448547
+    },
+    "IO_0.48_WAGE_0.51": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 18,
+      "mean_last12_output": 0.794344917882365
+    },
+    "IO_0.65_WAGE_0.30": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 52,
+      "mean_last12_output": 0.9828885415564378
+    },
+    "IO_0.65_WAGE_0.37": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 48,
+      "mean_last12_output": 0.977017416937233
+    },
+    "IO_0.65_WAGE_0.51": {
+      "cases": 54,
+      "collapsed10": 54,
+      "viable90": 0,
+      "mean_last12_output": 0.012237259708298755
+    }
+  },
+  "wage_cash_interaction": {
+    "WAGE_0.30_CASH_0.20": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 52,
+      "mean_last12_output": 0.9736535555558764
+    },
+    "WAGE_0.30_CASH_0.35": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 54,
+      "mean_last12_output": 0.9952874343592465
+    },
+    "WAGE_0.30_CASH_0.65": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 54,
+      "mean_last12_output": 1.0
+    },
+    "WAGE_0.37_CASH_0.20": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 46,
+      "mean_last12_output": 0.9501632003737092
+    },
+    "WAGE_0.37_CASH_0.35": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 54,
+      "mean_last12_output": 0.9883998725619209
+    },
+    "WAGE_0.37_CASH_0.65": {
+      "cases": 54,
+      "collapsed10": 0,
+      "viable90": 54,
+      "mean_last12_output": 0.9999567821609426
+    },
+    "WAGE_0.51_CASH_0.20": {
+      "cases": 54,
+      "collapsed10": 18,
+      "viable90": 0,
+      "mean_last12_output": 0.44796890287628904
+    },
+    "WAGE_0.51_CASH_0.35": {
+      "cases": 54,
+      "collapsed10": 18,
+      "viable90": 0,
+      "mean_last12_output": 0.5341698957631708
+    },
+    "WAGE_0.51_CASH_0.65": {
+      "cases": 54,
+      "collapsed10": 18,
+      "viable90": 36,
+      "mean_last12_output": 0.6629776709060081
+    }
+  },
+  "source_test3_certified": false,
+  "limits": "An outcome collapse can involve joint monetary and material feedback, and first diagnostic binding alone is not causal identification. Supplier refusal and unpaid source income equations differ from authentic source Test3."
+}
