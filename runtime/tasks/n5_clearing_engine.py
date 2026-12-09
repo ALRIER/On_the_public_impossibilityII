@@ -88,7 +88,7 @@ def run(A,P,*,seed,periods=48,shock_start=12,shock_length=6,
         wage_fraction=.22,investment_fraction=0.0,
         labor_speed=.25,full_ledger=False,
         order_policy="legacy_stock_only",shock_channel="capacity",
-        trace_mechanism=False):
+        trace_mechanism=False,payment_capacity_policy="legacy_intensity"):
     A=np.asarray(A,float)
     P=np.asarray(P,float)
     n=len(A)
@@ -99,6 +99,8 @@ def run(A,P,*,seed,periods=48,shock_start=12,shock_length=6,
     check(shock_channel in ("capacity","delivery"),"Unknown shock channel")
     check(order_policy in ("legacy_stock_only","forward_input_coverage"),
           "Unknown input ordering policy")
+    check(payment_capacity_policy in ("legacy_intensity","matched_input_requirements"),
+          "Unknown N6 payment throughput policy")
     check(0<=shock_severity<=1 and 0<=shock_source<n and periods>0,"Invalid shock")
     check(not trace_mechanism or full_ledger,
           "N6 mechanism trace requires full ledger")
@@ -205,9 +207,20 @@ def run(A,P,*,seed,periods=48,shock_start=12,shock_length=6,
                     # Payment-routing capacity depends on a fixed *ex ante*
                     # financial edge, never on the output. No physical unit is
                     # minted by an indirect financial arc.
-                    limit=(payment_capacity_scale*max(x[j],1e-12)*
-                           float(P[i,j]/max(np.sum(P[:,j]),1e-12)))
-                    if P[i,j]>0:settled=min(settled,limit)
+                    if payment_capacity_policy=="legacy_intensity":
+                        # Exact original N5 behavior retained by default.
+                        limit=(payment_capacity_scale*max(x[j],1e-12)*
+                               float(P[i,j]/max(np.sum(P[:,j]),1e-12)))
+                        if P[i,j]>0:settled=min(settled,limit)
+                    else:
+                        # N6 prospective alternative: an invoice can settle
+                        # the full *essential physical monthly requirement*
+                        # A_ij*x_j, with an explicitly declared nonnegative
+                        # headroom. P still governs routing permission and
+                        # may never be substituted for the technological A.
+                        # Fees, credit and cash remain binding independently.
+                        limit=(1.0+payment_capacity_scale)*float(A[i,j])*float(x[j])
+                        settled=min(settled,max(limit,0.0))
                 if trace_mechanism:
                     n6["payment_edge_capacity_shortfall"]+=max(
                         n6_pre_capacity_settlement-settled,0.0)
