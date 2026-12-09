@@ -1,3 +1,11 @@
+## December 9 permanent recovery and next high-volume search
+
+**Permanent reproducibility backup is COMPLETE and independently verified in Git.** Original experimental Actions artifacts are no longer the only copies: [permanent public archive branch](https://github.com/ALRIER/On_the_public_impossibilityII/tree/n6-evidence-permanent-public-48403811608/evidence/N6_2026_12_09_public_experiment_archive), [full 7-run, 17-output evidence index](N6_G1_TO_G2E_PERMANENT_EVIDENCE_AND_PAPER_TRACEABILITY.md), with SHA256 and 7 pinned test scripts, including the first unsuccessful G2c serialization. Original-source negative N6 test and G3 smoke reside on separately verified canonical private backup branches.
+
+The one canonical paper and supplement have been updated in private `paper/main.tex` (Discussion post-freeze extension) and `paper/supplements/Supplementary_Material.tex` (S8 methods and evidence). Historical N2b/N3 evidence is unchanged, exploratory source G3 N6 certification remains NO. The derived PDF reading copies must be rebuilt from the paper source, not substituted with a parallel manuscript.
+
+**Next official protocol (not executed):** [N6 high-volume feasibility-first and Pareto surrogate optimization](N6_HIGH_VOLUME_FEASIBILITY_FIRST_SEARCH_PROTOCOL.md). Diagnose the **18/54** G2e hybrid stress failures first, close authentic income and material/source units as mandatory gates, then consider 131,072 low-cost Sobol feasibility candidates, 2,048–4,096 *public synthetic ABM* labels, grouped-holdout tree surrogate active learning and up to 1,000,000 *surrogate* Pareto evaluations. This is not a proposal to launch a million source-original ABM runs. Q1–Q4 and original international validation stay distinct.
+
 # Test3 unified research and publication program — N1–N6, Q1–Q4, H0–H3, and N6 repair
 
 **Status 2026-12-09:** One unified plan, not a replacement of older plans. Private scientific authority: `ALRIER/Complex-Agent-Based-Economic-Models`; public computing: `ALRIER/On_the_public_impossibilityII`. No confidential input or source moves to the public repository. Public document is a fully sanitized operational mirror.
