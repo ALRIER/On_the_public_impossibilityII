@@ -120,6 +120,9 @@ def main():
           m["actually_funded_household_income"]<=m["nominal_income_claim"]+1e-9
           for m in allmonths),
     }
+    # Enforce JSON-native boolean receipts: numpy comparisons may return
+    # np.bool_ and JSON deliberately refuses to guess their meaning.
+    checks={key:bool(value) for key,value in checks.items()}
     report={
       "schema":"N6_G2C_PUBLIC_SOURCE_STYLE_CLAIMED_VS_FUNDED_INCOME_V1",
       "source":"5 strictly synthetic 4-sector arms; NO private source economics",
