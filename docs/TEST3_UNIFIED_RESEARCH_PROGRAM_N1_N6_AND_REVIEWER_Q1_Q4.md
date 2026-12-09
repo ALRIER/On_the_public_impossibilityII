@@ -111,6 +111,14 @@ This establishes how the *source-style gap can be explicitly measured* and an ac
 
 **Decision:** incorporate the tested five-country reference and full factorial receipts in public engineering code ONLY. Minimal next candidate for the eventual private original model is conditional legal bank settlement for genuinely unreachable invoices, with auditable money, plus **separate source-authentic endogenous wage/transfer/final-sales financing and material production accounting**; do not install the five-module bundle in the private original Test3 source until that source-specific scientific gate is satisfied. Old H0/N3/Q1-Q4 historic decisions unchanged. Public compute only for all continuing exploratory work.
 
+## G2e general hybrid source-independent stress, executed and fully archived
+
+[Public Actions 48402530984](https://github.com/ALRIER/On_the_public_impossibilityII/actions/runs/48402530984) and [full G2e report](N6_G2E_GENERAL_HYBRID_STRESS_20261209.md). **216** new four-sector controlled trajectories (three graphs × four mechanism designs × three seeds × three economic configurations × normal/outage; 48 months each) plus **four independent artificial 104-sector scaling cases** (24 months), **10,464** monthly transitions, no execution errors. All double-entry money/material and seller-output constraints passed.
+
+**Exact matched source-independent comparison:** full five-feature country-inspired hybrid vs no added mechanisms, **48/54 improved**, **6/54 unchanged**, **0/54 worsened**, +**0.5541** mean normalized last-12-month production difference. However only **36/54** full-hybrid arms sustained >=90% output and **18/54 collapsed below 10%**. Thus broad public engineering *ledger* gate PASSES, while robust *viability* does **NOT** pass across adverse wage/liquidity/input-load conditions. First G2d 100% results were a favorable illustrative fixture, NOT general or original economy proof. All adverse cases are archived.
+
+**Practical next gate:** forensic decomposition of the 18 failed cases and controlled financing/production/time ordering. No additional costly private-source G3 test and no full original 8-anchor until original source economic income, wages, transfers and sector physical/price balance are genuinely closed. Keep Q1/Q2/Q3/Q4 and earlier negative science unchanged.
+
 ## Which ML models should run, and when?
 
 **NOW: no new predictive ML.** It cannot fix an algebraic routing contradiction or missing economic income identities. First use deterministic **structural reachability (graph traversal, BFS)**, essential-edge support matrices, max-flow/min-cut (for true capacitated payment paths), payment-routing feasibility and matched **factorial causal ablations** (one factor changed at a time, then controlled interactions). On numerical cases with credit/cash outcomes, use **Sobol or Morris global sensitivity** to find mechanisms—not to select a desired sign.
