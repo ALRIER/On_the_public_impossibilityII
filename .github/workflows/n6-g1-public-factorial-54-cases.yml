@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/n6-g1-public-factorial-54-cases.yml'
+      - 'runtime/tasks/n6_public_factorial_causal_diagnostics.py'
   workflow_dispatch:
 permissions:
   contents: read
