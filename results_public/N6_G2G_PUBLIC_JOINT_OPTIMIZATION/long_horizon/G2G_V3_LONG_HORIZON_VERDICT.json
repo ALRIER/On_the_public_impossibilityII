@@ -1,0 +1,120 @@
+{
+  "schema": "N6_G2G_V3_PUBLIC_LONG_HORIZON_SUSTAINABILITY_FALSIFICATION_V1",
+  "synthetic_source": true,
+  "original_test3_source_N6_certified": false,
+  "policies_prior_selected": 10,
+  "heldout_economic_contexts": 4,
+  "240_month_cases": 40,
+  "240_month_receipts": 9600,
+  "errors": [],
+  "strict_ledger_engineering_pass": true,
+  "cases_production_at_least90_at_month36": 40,
+  "cases_production_at_least90_at_month120": 20,
+  "cases_production_at_least90_at_month240": 18,
+  "policies_all_contexts_viable240": 0,
+  "policies_all_contexts_viable240_and_debt_under17": 0,
+  "policy_survival": {
+    "37": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 13.602871750497645,
+      "max_final_debt": 13.602871750497645,
+      "max_cumulative_cash_denial": 8.305356401566566
+    },
+    "45": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 16.905311612133076,
+      "max_final_debt": 14.029638331561673,
+      "max_cumulative_cash_denial": 3.029730264874109
+    },
+    "61": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 16.348333483343108,
+      "max_final_debt": 14.453452918109232,
+      "max_cumulative_cash_denial": 3.534489864654351
+    },
+    "86": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 20.403554419570064,
+      "max_final_debt": 20.295025083176167,
+      "max_cumulative_cash_denial": 7.554168646858494
+    },
+    "110": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 22.632973161931986,
+      "max_final_debt": 22.541342870194573,
+      "max_cumulative_cash_denial": 6.917982387129796
+    },
+    "164": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 16.125207727656438,
+      "max_final_debt": 12.718343689287726,
+      "max_cumulative_cash_denial": 4.533611534129361
+    },
+    "285": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 16.375151914779316,
+      "max_final_debt": 15.658294719706879,
+      "max_cumulative_cash_denial": 10.598148369434035
+    },
+    "312": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 17.08916142478607,
+      "max_final_debt": 13.813276002324603,
+      "max_cumulative_cash_denial": 3.272443343231424
+    },
+    "328": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 16.430328346808643,
+      "max_final_debt": 13.383073273129206,
+      "max_cumulative_cash_denial": 3.317033005335377
+    },
+    "366": {
+      "contexts": 4,
+      "all_month36_at_least90": true,
+      "all_month120_at_least90": false,
+      "all_month240_at_least90": false,
+      "worst_month240_output": 0.0,
+      "max_debt_across_240m": 20.212512047108493,
+      "max_final_debt": 20.10054036728824,
+      "max_cumulative_cash_denial": 5.824778173669126
+    }
+  },
+  "reason": "Long run necessary since 36-month repayment-limited credit policies can defer economic collapse without eliminating it.",
+  "no_acceptance_threshold_changes": true
+}
