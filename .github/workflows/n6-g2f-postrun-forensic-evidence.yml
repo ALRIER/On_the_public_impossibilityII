@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/n6-g2f-postrun-forensic-evidence.yml'
+      - 'runtime/tasks/n6_g2f_postrun_forensics.py'
   workflow_dispatch:
 permissions:
   contents: write
