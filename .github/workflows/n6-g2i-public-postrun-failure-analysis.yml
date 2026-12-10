@@ -19,7 +19,7 @@ jobs:
         with:
           ref: n6-g2i-public-permanent-48577393752
           path: evidence_checkout
-      - name: Read original untouched policies and holdout: no simulation retuning
+      - name: 'Read original untouched policies and holdout: no simulation retuning'
         run: python new_source/runtime/tasks/n6_g2i_postrun_diagnosis.py
       - name: Preserve conclusions, all original results and SHA256 in one Git evidence branch
         shell: bash
