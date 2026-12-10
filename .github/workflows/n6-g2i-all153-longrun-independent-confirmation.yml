@@ -1,0 +1,73 @@
+name: N6 G2i PUBLIC all 153 policy 240-month validation and fresh confirmation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2i-all153-longrun-independent-confirmation.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n6-g2i-all153-public
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: current_source
+      - uses: actions/checkout@v4
+        with:
+          ref: n6-g2i-public-permanent-48577393752
+          path: evidence_checkout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Simulate all 153 previously feasible candidates for 240 months and confirm finalists on fresh data
+        id: test
+        shell: bash
+        run: |
+          set +e
+          PYTHONPATH=current_source/runtime/tasks python current_source/runtime/tasks/n6_g2i_exhaustive_153_longrun_and_fresh_confirmation.py
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "${GITHUB_OUTPUT}"
+      - name: Preserve every 153 second-pass policy result on the original permanent public branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence_checkout
+          dest=results_public/N6_G2I_JOINT_PRICE_WAGE_REAL_DEMAND_FINANCE/all153_longrun
+          mkdir -p "${dest}"
+          cp ../current_source/runtime/tasks/n6_g2i_exhaustive_153_longrun_and_fresh_confirmation.py "${dest}/"
+          if [ -d ../outputs/n6_g2i_all153 ]; then cp ../outputs/n6_g2i_all153/* "${dest}/"; fi
+          sha256sum "${dest}"/* > "${dest}/FILES_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "${dest}"
+          git commit -m "G2i all153 full 240 month alternative economic survival, independent finalist verification, strict no-tuning gates [skip ci]"
+          git push origin HEAD:n6-g2i-public-permanent-48577393752
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n6-g2i-all153-240-month-verified
+          path: outputs/n6_g2i_all153/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Do not confuse completed compute with scientific acceptance
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.test.outputs.rc }}" != "0" ]; then
+            echo 'Engineering failed, archived error receipt remains.'
+            exit 2
+          fi
+          echo 'All source-independent long-run policies assessed. Original 104 sector scientific N6 remains NO.'
