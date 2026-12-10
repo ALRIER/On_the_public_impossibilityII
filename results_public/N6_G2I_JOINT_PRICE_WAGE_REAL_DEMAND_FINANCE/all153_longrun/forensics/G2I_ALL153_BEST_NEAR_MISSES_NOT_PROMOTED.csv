@@ -1,0 +1,13 @@
+id,pricing,credit_limit,invoice_credit,repay,wage_index,instant,bank_rail,wallet,fiscal,worst_production,worst_real_consumption,minimum_unit_margin,max_debt,total_principal_paid,gates_met,unmet_gates
+221011110,cost_plus,3.0,True,False,True,True,True,True,False,1.0,1.5371308005271158,0.034962474284508493,8.326384061606399,0.0,6,paid_real_principal
+221000111,cost_plus,3.0,True,False,False,False,True,True,True,1.0,1.5271837608434427,0.03499999999999981,8.375895197542278,0.0,6,paid_real_principal
+221001110,cost_plus,3.0,True,False,False,True,True,True,False,1.0,1.5196543396498379,0.03499999999999981,7.5113480356851365,0.0,6,paid_real_principal
+221010111,cost_plus,3.0,True,False,True,False,True,True,True,0.9522862371427004,1.5426005468881991,0.034962474284508493,9.582975864327647,0.0,6,paid_real_principal
+221000110,cost_plus,3.0,True,False,False,False,True,True,False,0.9421180137935193,1.5196543396498379,0.03499999999999981,8.999972026042387,0.0,6,paid_real_principal
+221000101,cost_plus,3.0,True,False,False,False,True,False,True,0.9329152662327841,1.5271837608434418,0.03499999999999981,10.464667624244798,0.0,6,paid_real_principal
+221010110,cost_plus,3.0,True,False,True,False,True,True,False,0.9280542326363941,1.5193940843432963,0.034962474284508493,9.919062341226384,0.0,6,paid_real_principal
+211000101,cost_plus,1.75,True,False,False,False,True,False,True,0.9216549967497739,1.5553718646656103,0.03499999999999981,10.275924701805964,0.0,6,paid_real_principal
+221010101,cost_plus,3.0,True,False,True,False,True,False,True,0.9211333763022981,1.4955056427253828,0.034962474284508493,11.839430001559895,0.0,6,paid_real_principal
+211010111,cost_plus,1.75,True,False,True,False,True,True,True,0.9191150709385912,1.5098562496439962,0.034962474284508493,9.442537415468019,0.0,6,paid_real_principal
+220000101,cost_plus,3.0,False,False,False,False,True,False,True,0.9184986507083827,1.5120593679139933,0.03499999999999981,10.262287970443406,0.0,6,paid_real_principal
+220010111,cost_plus,3.0,False,False,True,False,True,True,True,0.9183525323779351,1.5841209721820482,0.034962474284508493,9.396231052140223,0.0,6,paid_real_principal

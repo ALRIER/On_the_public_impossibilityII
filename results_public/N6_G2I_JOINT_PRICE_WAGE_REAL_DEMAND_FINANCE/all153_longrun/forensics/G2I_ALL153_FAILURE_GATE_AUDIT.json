@@ -1,0 +1,61 @@
+{
+  "schema": "N6_G2I_153_ALL_LONGRUN_REJECTION_REASONS_V1",
+  "original_private_test3_certified": false,
+  "all_153_original_longrun_policies_tested": true,
+  "evaluated_153": 153,
+  "joint_policies_fully_viable": 0,
+  "individual_gates_pass_counts": {
+    "production>=90pct": 17,
+    "real_consumption>=0.25": 59,
+    "nonnegative_nominal_unit_margin": 153,
+    "peak_debt<=24": 153,
+    "max_unit_price<=2.5": 153,
+    "paid_real_principal": 75,
+    "money_and_goods_exact": 153
+  },
+  "individual_gates_failed_counts": {
+    "production>=90pct": 136,
+    "real_consumption>=0.25": 94,
+    "nonnegative_nominal_unit_margin": 0,
+    "peak_debt<=24": 0,
+    "max_unit_price<=2.5": 0,
+    "paid_real_principal": 78,
+    "money_and_goods_exact": 0
+  },
+  "repayment_switch_outcomes": {
+    "False": {
+      "n": 78,
+      "output_pass": 17,
+      "real_consumption_pass": 47,
+      "repaid_principal": 0,
+      "all_gates": 0
+    },
+    "True": {
+      "n": 75,
+      "output_pass": 0,
+      "real_consumption_pass": 12,
+      "repaid_principal": 75,
+      "all_gates": 0
+    }
+  },
+  "best_near_miss_not_adopted": {
+    "id": "221011110",
+    "pricing": "cost_plus",
+    "credit_limit": "3.0",
+    "invoice_credit": "True",
+    "repay": "False",
+    "wage_index": "True",
+    "instant": "True",
+    "bank_rail": "True",
+    "wallet": "True",
+    "fiscal": "False",
+    "worst_production": "1.0",
+    "worst_real_consumption": "1.5371308005271158",
+    "minimum_unit_margin": "0.034962474284508493",
+    "max_debt": "8.326384061606399",
+    "total_principal_paid": "0.0",
+    "gates_met": 6,
+    "unmet_gates": "paid_real_principal"
+  },
+  "interpretation": "All 153 were genuinely simulated for 240 months in each of 4 synthetic heldout contexts. Near misses are diagnostics, not model-valid winners. No original Test3 104-sector certification."
+}
