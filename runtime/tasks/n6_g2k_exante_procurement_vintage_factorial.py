@@ -66,31 +66,33 @@ class DatedProcurementEconomy(WaterfallEconomy):
         self.procurement_booked=0.
         self.procurement_financed=0.
         self.gross_issued=0.
+        self._prefunding=False
 
     def borrow(self,j,needed,restricted=False):
         paid=super().borrow(j,needed,restricted=restricted)
         if paid>1e-12:
             # One vintage per actual draw, not a fictional annual aggregate.
             self.vintages[j].append({
-              "month":self.period+int(self.period==0),
-              "due":self.period+LOAN_MATURITY,
+              "month":self.period+int(self._prefunding),
+              "due":self.period+int(self._prefunding)+LOAN_MATURITY,
               "amount":float(paid),
               "restricted":bool(restricted)})
             self.gross_issued+=float(paid)
         return paid
 
-    def _vintage_repayment(self,j,principal):
-        rem=float(principal)
-        for entry in self.vintages[j]:
-            if rem<=1e-12:break
-            used=min(entry["amount"],rem)
-            if entry["due"]<=self.period:self.principal_by_maturity+=used
-            entry["amount"]-=used
-            rem-=used
-        if rem>1e-8:
-            raise AssertionError("Principal repaid with no corresponding dated loan")
-        self.vintages[j]=[entry for entry in self.vintages[j]
-                          if entry["amount"]>1e-10]
+    def _vintage_repayment(self,j,regular_amount,invoice_amount):
+        for restricted,principal in ((False,regular_amount),(True,invoice_amount)):
+            remaining=float(principal)
+            for entry in self.vintages[j]:
+                if remaining<=1e-12:break
+                if entry["restricted"]!=restricted:continue
+                repaid=min(entry["amount"],remaining)
+                if entry["due"]<=self.period:self.principal_by_maturity+=repaid
+                entry["amount"]-=repaid
+                remaining-=repaid
+            if remaining>1e-8:
+                raise AssertionError("Principal repaid without correct dated loan class")
+        self.vintages[j]=[v for v in self.vintages[j] if v["amount"]>1e-10]
 
     def _post_sales_waterfall(self):
         wage=self.wage0*(1.+(.35 if self.policy["wage_index"] else 0.)*
@@ -119,7 +121,7 @@ class DatedProcurementEconomy(WaterfallEconomy):
             self.loans[j]-=portion
             self.invoice_loans[j]-=principal-portion
             self.bank+=principal
-            self._vintage_repayment(j,principal)
+            self._vintage_repayment(j,portion,principal-portion)
             self.metrics["loans_repaid"]+=principal
             self.waterfall_paid+=principal
             repaid+=principal
@@ -160,11 +162,13 @@ class DatedProcurementEconomy(WaterfallEconomy):
         need=np.maximum(cost-self.firms,0.)
         self.precommit_shortfall+=float(need.sum())
         target=need*self.policy["prefinance_fraction"]
+        self._prefunding=True
         for j in range(N):
             new=self.borrow(j,float(target[j]),restricted=False)
             self.new_precredit+=new
             self.procurement_financed+=new
             self.procurement_booked+=float(cost[j])
+        self._prefunding=False
         row=super().step()
         row["precommit_cash_gap"]=float(need.sum())
         row["prefinance_credit_total"]=float(self.new_precredit)
