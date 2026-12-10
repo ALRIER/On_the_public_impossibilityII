@@ -1,0 +1,12 @@
+{
+  "scope": "public synthetic only",
+  "original_N6": false,
+  "expected": 648,
+  "completed": 648,
+  "development_contexts": 5184,
+  "strict_development": 108,
+  "fresh_completed": 108,
+  "strict_fresh": 108,
+  "errors": [],
+  "engineering": true
+}
