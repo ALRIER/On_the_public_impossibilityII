@@ -1,0 +1,163 @@
+{
+  "schema": "N6_G2I_PUBLIC_ALL_1152_JOINT_POLICIES_POSTRUN_FAILURE_FORENSICS_V1",
+  "original_test3_scientifically_certified": false,
+  "policies_in_original_grid": 1152,
+  "training_feasible": 153,
+  "original_holdout_policies": 24,
+  "original_holdout_conditions": 96,
+  "original_long_run_winners": 0,
+  "failed_holdout_policy_counts_by_independent_gate": {
+    "output": 18,
+    "real_consumption": 11,
+    "unit_margin": 0,
+    "debt": 0,
+    "price": 0,
+    "principal_paid": 19,
+    "ledger": 0
+  },
+  "training_feasibility_by_policy_feature": {
+    "pricing": {
+      "cost_plus": {
+        "count": 384,
+        "training_viable": 153
+      },
+      "fixed": {
+        "count": 384,
+        "training_viable": 0
+      },
+      "partial": {
+        "count": 384,
+        "training_viable": 0
+      }
+    },
+    "credit_limit": {
+      "0.75": {
+        "count": 384,
+        "training_viable": 33
+      },
+      "1.75": {
+        "count": 384,
+        "training_viable": 56
+      },
+      "3.0": {
+        "count": 384,
+        "training_viable": 64
+      }
+    },
+    "invoice_credit": {
+      "False": {
+        "count": 576,
+        "training_viable": 59
+      },
+      "True": {
+        "count": 576,
+        "training_viable": 94
+      }
+    },
+    "repay": {
+      "False": {
+        "count": 576,
+        "training_viable": 78
+      },
+      "True": {
+        "count": 576,
+        "training_viable": 75
+      }
+    },
+    "wage_index": {
+      "False": {
+        "count": 576,
+        "training_viable": 80
+      },
+      "True": {
+        "count": 576,
+        "training_viable": 73
+      }
+    },
+    "instant": {
+      "False": {
+        "count": 576,
+        "training_viable": 78
+      },
+      "True": {
+        "count": 576,
+        "training_viable": 75
+      }
+    },
+    "bank_rail": {
+      "False": {
+        "count": 576,
+        "training_viable": 0
+      },
+      "True": {
+        "count": 576,
+        "training_viable": 153
+      }
+    },
+    "wallet": {
+      "False": {
+        "count": 576,
+        "training_viable": 72
+      },
+      "True": {
+        "count": 576,
+        "training_viable": 81
+      }
+    },
+    "fiscal": {
+      "False": {
+        "count": 576,
+        "training_viable": 82
+      },
+      "True": {
+        "count": 576,
+        "training_viable": 71
+      }
+    }
+  },
+  "best_holdout_output_only_not_promoted": {
+    "id": "221000111",
+    "rank": "18",
+    "worst_production": "1.0",
+    "worst_real_consumption": "1.5271837608434427",
+    "minimum_unit_margin": "0.03499999999999981",
+    "max_debt": "8.375895197542278",
+    "max_final_debt": "8.375895197542278",
+    "max_price": "1.3424105382215152",
+    "total_supplier_cash_denied": "5.551115123125783e-17",
+    "total_principal_paid": "0.0",
+    "holdout_full_feasible": "0"
+  },
+  "most_real_consumption_holdout_not_promoted": {
+    "id": "220010111",
+    "rank": "12",
+    "worst_production": "0.9183525323779351",
+    "worst_real_consumption": "1.5841209721820482",
+    "minimum_unit_margin": "0.034962474284508493",
+    "max_debt": "9.396231052140223",
+    "max_final_debt": "9.396231052140223",
+    "max_price": "1.6109225886710328",
+    "total_supplier_cash_denied": "22.203793479334497",
+    "total_principal_paid": "0.0",
+    "holdout_full_feasible": "0"
+  },
+  "least_debt_holdout_not_promoted": {
+    "id": "210010111",
+    "rank": "10",
+    "worst_production": "0.0",
+    "worst_real_consumption": "0.0",
+    "minimum_unit_margin": "0.034962474284508493",
+    "max_debt": "7.0",
+    "max_final_debt": "7.0",
+    "max_price": "1.6109225886710328",
+    "total_supplier_cash_denied": "49.96658857221538",
+    "total_principal_paid": "0.0",
+    "holdout_full_feasible": "0"
+  },
+  "scientific_limitations": [
+    "Only original four-sector synthetic public study; no private 104-sector source model",
+    "Holdout was used for falsification only, not to set new acceptance criteria",
+    "There is no approved winning G2i policy under all original constraints",
+    "After looking at this original holdout, a new independently reserved validation block is required for any new finalist"
+  ]
+}
