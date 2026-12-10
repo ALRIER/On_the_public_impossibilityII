@@ -1,0 +1,92 @@
+name: N6 G2i PUBLIC full joint 1152 policy factorial + 240 month holdout
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2i-public-joint-price-household-finance.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n6-g2i-public-joint-factorial
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal scientific dependencies
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Run all 1152 matched G2i policy combinations and untouched 240-month holdout
+        id: test
+        shell: bash
+        run: |
+          set +e
+          python runtime/tasks/n6_g2i_joint_price_household_finance_factorial.py
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "${GITHUB_OUTPUT}"
+          echo 'Original private 104-sector economic certification remains NO.'
+      - name: Preserve code, all negative cases and output with file SHA256 in durable Git
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="results_public/N6_G2I_JOINT_PRICE_WAGE_REAL_DEMAND_FINANCE"
+          mkdir -p "${root}/source" "${root}/output"
+          cp runtime/tasks/n6_g2i_joint_price_household_finance_factorial.py "${root}/source/"
+          cp docs/N6_G2G_G2H_JOINT_OPTIMIZATION_AND_240_MONTHS_FINAL_VERDICT.md "${root}/source/"
+          if [ -d outputs/n6_g2i ]; then
+            find outputs/n6_g2i -maxdepth 1 -type f -print0 | while IFS= read -r -d '' f; do
+              n="$(basename "${f}")"
+              if [[ "${n}" == *.csv ]]; then gzip -n -9 -c "${f}" > "${root}/output/${n}.gz"
+              else cp "${f}" "${root}/output/${n}"; fi
+            done
+          fi
+          export ARCHIVE_ROOT="${root}"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path(os.environ['ARCHIVE_ROOT'])
+          manifest={"schema":"N6_G2I_PUBLIC_PERMANENT_SOURCE_AND_RESULT_HASHES_V1",
+                    "source_sha":subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                    "actions_run":os.environ['GITHUB_RUN_ID'],
+                    "public_synthetic_only":True,
+                    "receipts":[{"file":str(p.relative_to(root)),
+                       "bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+                       for p in sorted(root.rglob('*')) if p.is_file()]}
+          (root/"EVIDENCE_SHA256_MANIFEST.json").write_text(json.dumps(manifest,indent=2)+'\n')
+          print('G2i permanent original receipts',len(manifest['receipts']))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="n6-g2i-public-permanent-${GITHUB_RUN_ID}"
+          git switch -c "${branch}"
+          git add -f "${root}"
+          git commit -m "N6 G2i all 1152 joint price/wage/consumption/credit policies, 240 month original holdouts and SHA256, preserve failures [skip ci]"
+          git push origin "${branch}"
+          echo "ARCHIVE=https://github.com/${GITHUB_REPOSITORY}/tree/${branch}/${root}"
+      - name: Convenience download of all public receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2i-joint-exhaustive-all-1152-and-240-month-receipts
+          path: results_public/N6_G2I_JOINT_PRICE_WAGE_REAL_DEMAND_FINANCE/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Explicit engineering gate, separate from economic success
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.test.outputs.rc }}" != '0' ]; then
+            echo 'Engineering gate failed, negative original evidence archived.'
+            exit 2
+          fi
+          echo 'Public accounting and reproducibility gates checked. Original 104-sector Test3 N6 remains uncertified.'
