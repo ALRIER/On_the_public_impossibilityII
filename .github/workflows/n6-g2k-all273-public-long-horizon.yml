@@ -1,0 +1,70 @@
+name: N6 G2k PUBLIC all 273 prequalified dated-loan policy 240-month validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2k-all273-public-long-horizon.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  full_validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: new_source
+      - uses: actions/checkout@v4
+        with:
+          ref: n6-g2k-public-evidence-48604710437
+          path: evidence_checkout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Run all 273 initially feasible joint G2k configurations across four 240-month stresses
+        id: run
+        shell: bash
+        run: |
+          set +e
+          PYTHONPATH=new_source/runtime/tasks python new_source/runtime/tasks/n6_g2k_all273_longrun_exhaustive.py
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "${GITHUB_OUTPUT}"
+      - name: Save all 273 long-horizon outcomes and exact source SHA256 permanently in original evidence branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence_checkout
+          root=results_public/N6_G2K_PUBLIC_EXANTE_PROCUREMENT/all273_longrun
+          mkdir -p "${root}"
+          cp ../new_source/runtime/tasks/n6_g2k_all273_longrun_exhaustive.py "${root}/"
+          if [ -d ../outputs/n6_g2k_all273 ]; then cp ../outputs/n6_g2k_all273/* "${root}/"; fi
+          sha256sum "${root}"/* > "${root}/FILES_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "${root}"
+          git commit -m "G2k all 273 true 240-month economic and loan-vintage trials, complete fail-closed receipts and SHA256 [skip ci]"
+          git push origin HEAD:n6-g2k-public-evidence-48604710437
+          echo "Permanent evidence https://github.com/${GITHUB_REPOSITORY}/tree/n6-g2k-public-evidence-48604710437/results_public/N6_G2K_PUBLIC_EXANTE_PROCUREMENT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n6-g2k-all273-240month-strict-gates
+          path: outputs/n6_g2k_all273/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Preserve accurate engineering state
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.run.outputs.rc }}" != '0' ]; then
+            exit 2
+          fi
+          echo 'Original Test3 source NO, economic gate per archived JSON.'
