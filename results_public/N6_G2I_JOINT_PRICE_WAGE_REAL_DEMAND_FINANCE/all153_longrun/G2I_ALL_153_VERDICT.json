@@ -1,0 +1,26 @@
+{
+  "schema": "N6_G2I_ALL_153_240_MONTH_POLICY_AND_NEW_HOLDOUT_V1",
+  "first_original_grid": 1152,
+  "original_training_feasible": 153,
+  "second_pass_240_month_cases": 612,
+  "second_pass_240_month_transitions": 146880,
+  "second_pass_execution_errors": [],
+  "all_153_longrun_economic_pass": 0,
+  "new_untouched_confirmation_policies": 0,
+  "new_confirmation_conditions": 4,
+  "new_240_month_confirmation_transitions": 0,
+  "new_confirmation_execution_errors": [],
+  "independent_confirmed_policies": 0,
+  "preferred_policy": null,
+  "best_previously_inspected_context_policy_not_independent": null,
+  "source_original_test3_certified": false,
+  "interpretation": "Full all-153 source-independent synthetic validation; keep original scientific N6 NO; fresh four-context confirmation only for preregistered previously-inspected survivors.",
+  "gates_unmodified": {
+    "production": 0.9,
+    "real_consumption": 0.25,
+    "nominal_margin": 0.0,
+    "max_debt": 24.0,
+    "max_price": 2.5,
+    "repayment_required": true
+  }
+}
