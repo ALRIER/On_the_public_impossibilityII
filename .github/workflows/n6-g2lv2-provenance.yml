@@ -1,0 +1,64 @@
+name: N6 G2l-v2 PUBLIC cash provenance and bounded refinancing
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g2lv2-provenance.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bfcd7e4d250b1e90f8e16311d006568ba7f4ee65
+          path: evidence_checkout
+      - uses: actions/checkout@v4
+        with:
+          ref: 470f7cffa4e4fab781fabdc5f17011bcc544be1b
+          path: g2l_evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3'
+      - name: Execute 324 prespecified configurations and fresh holdout
+        run: PYTHONPATH=runtime/tasks python runtime/tasks/n6_g2lv2_provenance_refinance.py
+      - name: Preserve all outputs and pinned source
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest=$(mktemp -d)
+          cp runtime/tasks/n6_g2{i,j,k,l}*.py "$dest/"
+          if [ -d outputs/n6_g2lv2 ]; then
+            for f in outputs/n6_g2lv2/*; do
+              if [ "$(stat -c%s "$f")" -gt 20000000 ]; then
+                sha256sum "$f" | awk '{print $1}' > "$dest/$(basename "$f").original.sha256"
+                split -b 20m -d -a 4 "$f" "$dest/$(basename "$f").part-"
+              else
+                cp "$f" "$dest/"
+              fi
+            done
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "n6-g2lv2-evidence-${GITHUB_RUN_ID}"
+          mkdir -p results_public/N6_G2LV2
+          cp "$dest/"* results_public/N6_G2LV2/
+          (cd results_public/N6_G2LV2 && sha256sum * > SHA256SUMS.txt)
+          git add -f results_public/N6_G2LV2
+          git commit -m 'Archive G2l-v2 complete public evidence [skip ci]'
+          git push origin HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n6-g2lv2-public-evidence
+          path: outputs/n6_g2lv2/
+          retention-days: 90
