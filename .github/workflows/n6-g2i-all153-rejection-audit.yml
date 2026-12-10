@@ -1,0 +1,36 @@
+name: N6 G2i PUBLIC 153 long-run rejected policies gate audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2i-all153-rejection-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: new_source
+      - uses: actions/checkout@v4
+        with:
+          ref: n6-g2i-public-permanent-48577393752
+          path: evidence_checkout
+      - name: Attribute all 153 G2i negative cases using exact prior economic gates
+        run: python new_source/runtime/tasks/n6_g2i_all153_final_rejection_audit.py
+      - name: Back up original 153-case rejection analysis and SHA256
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence_checkout
+          dest=results_public/N6_G2I_JOINT_PRICE_WAGE_REAL_DEMAND_FINANCE/all153_longrun/forensics
+          cp ../new_source/runtime/tasks/n6_g2i_all153_final_rejection_audit.py "${dest}/"
+          sha256sum "${dest}"/* > "${dest}/FILES_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "${dest}"
+          git commit -m "N6 G2i independently reproduce all 153 240-month failure gates, no lowered constraints [skip ci]"
+          git push origin HEAD:n6-g2i-public-permanent-48577393752
