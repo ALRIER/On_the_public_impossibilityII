@@ -1,0 +1,71 @@
+name: N6 G2j PUBLIC all 222 waterfall finance policies 240-month test
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2j-all222-240-month-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: current_source
+      - uses: actions/checkout@v4
+        with:
+          ref: n6-g2j-public-evidence-48586843247
+          path: evidence_checkout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Evaluate every one of 222 early-feasible G2j policies across 4 economic contexts for 240 months
+        id: simulation
+        shell: bash
+        run: |
+          set +e
+          PYTHONPATH=current_source/runtime/tasks python current_source/runtime/tasks/n6_g2j_all222_longrun_forensics.py
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "${GITHUB_OUTPUT}"
+      - name: Preserve original 222 policy receipts, exclusions and SHA256 on same permanent public Git branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence_checkout
+          dest=results_public/N6_G2J_PUBLIC_JOINT_WATERFALL/all222_longrun
+          mkdir -p "${dest}"
+          cp ../current_source/runtime/tasks/n6_g2j_all222_longrun_forensics.py "${dest}/"
+          if [ -d ../outputs/n6_g2j_all222 ]; then cp ../outputs/n6_g2j_all222/* "${dest}/"; fi
+          sha256sum "${dest}"/* > "${dest}/FILES_SHA256.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "${dest}"
+          git commit -m "G2j ALL 222 genuine early feasible waterfall policies × 240 months × 4 contexts; original failures and all exact gates backed up [skip ci]"
+          git push origin HEAD:n6-g2j-public-evidence-48586843247
+      - name: Convenience ephemeral downloadable audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2j-all222-240month-financial-viability
+          path: outputs/n6_g2j_all222/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Distinguish scientific economic NO from engineering errors
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.simulation.outputs.rc }}" != '0' ]; then
+            echo 'G2j engine errors; receipts preserved.'
+            exit 2
+          fi
+          echo 'This is a public synthetic test, never original private Test3 scientific certification.'
