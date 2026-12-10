@@ -1,0 +1,48 @@
+{
+  "schema": "N6_G2J_PUBLIC_INDEPENDENT_EVIDENCE_V1",
+  "original_104_sector_source_present": false,
+  "run_id": "48586843247",
+  "source_commit_sha": "504f334c392fd3bd8fdca55a16745a1c0862fac4",
+  "files": [
+    {
+      "path": "output/G2J_240_MONTH_HOLDOUT_EVERY_CASE.csv.gz",
+      "sha256": "0f698486a659f32dd30a6b9a14fed409f67fc42fea5209f81c2e73773b743e40",
+      "size": 7907
+    },
+    {
+      "path": "output/G2J_240_MONTH_HOLDOUT_EVERY_MONTH.csv.gz",
+      "sha256": "63b2ed864be156782fad759b5a61a68372a895c1aa5726ee606cd63e65e9fe02",
+      "size": 1171349
+    },
+    {
+      "path": "output/G2J_ALL_2592_JOINT_TRAIN_POLICY_RECORDS.csv.gz",
+      "sha256": "961f6222e63f042cb715e66ccfa9ce8fe32a084dfaf85b454cb2ec3dede4f367",
+      "size": 88613
+    },
+    {
+      "path": "output/G2J_HOLDOUT_POLICY_RANKING.csv.gz",
+      "sha256": "778a8f384e4a2e2a03400afefa03e4e8f576379a6231a36b87d01b49d1185c65",
+      "size": 2241
+    },
+    {
+      "path": "output/G2J_WATERFALL_FACTORIAL_VERDICT.json",
+      "sha256": "3562cf01accea9940d420945ad1a316a504201dba7b3f1c658a620c896c99da5",
+      "size": 1598
+    },
+    {
+      "path": "source/N6_G2I_20261210_EXHAUSTIVE_PUBLIC_JOINT_PRICE_WAGE_HOUSEHOLD_FINANCE.md",
+      "sha256": "7ef5365af283bfacd940b18eea7b0e0b104d76843f667d79e130ba70aee9741c",
+      "size": 9810
+    },
+    {
+      "path": "source/n6_g2i_joint_price_household_finance_factorial.py",
+      "sha256": "f7f6c3bd1dcceebe22e1340d4041e4820f7414c6cc13b62d6335f0de47f04330",
+      "size": 20875
+    },
+    {
+      "path": "source/n6_g2j_joint_cashflow_waterfall_factorial.py",
+      "sha256": "c43ccafbdba6c162b8deaa4b6e53c69fbf670ba4dce8a6f85470aba249de05a7",
+      "size": 14554
+    }
+  ]
+}

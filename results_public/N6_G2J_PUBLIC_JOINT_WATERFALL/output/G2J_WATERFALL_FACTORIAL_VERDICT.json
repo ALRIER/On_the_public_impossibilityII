@@ -1,0 +1,35 @@
+{
+  "schema": "N6_G2J_PUBLIC_JOINT_AFTER_SALES_WATERFALL_FACTORIAL_V1",
+  "scope": "PUBLIC 4-sector SYNTHETIC; original 104-sector Test3 N6 remains scientific NO",
+  "joint_policies_predeclared": 2592,
+  "joint_policies_executed": 2592,
+  "execution_failures": 0,
+  "training_contexts": 3,
+  "training_months": 373248,
+  "joint_train_feasible": 222,
+  "prespecified_finalists_24_max": 24,
+  "holdout_240_month_economic_cases": 96,
+  "holdout_monthly_receipts": 23040,
+  "holdout_exceptions": 0,
+  "holdout_full_economic_pass_count": 0,
+  "best_candidate_not_source_certified": null,
+  "engineering_gate": true,
+  "frozen_g2i_economic_gates": {
+    "minimum_normalized_worst_production": 0.9,
+    "minimum_worst_monthly_real_household_consumption": 0.25,
+    "nonnegative_sector_unit_margin": true,
+    "max_total_bank_loan_exposure": 24.0,
+    "max_unit_output_price": 2.5,
+    "actual_loan_principal_paid": true,
+    "all_cash_residual_lt": 1e-08,
+    "all_material_and_seller_residual_lt": 1e-09
+  },
+  "scientific_unresolved": [
+    "No actual original source 104-sector A/P, country panel, H3 model or input economic data",
+    "A cash balance after paying wages/supplier costs is not a realistic bank capital stress test",
+    "No explicit borrower bankruptcy or bank loan write-down implemented",
+    "All predeclared 2592 discrete design policies are tested, not the infinite parameter continuum",
+    "Holdout success requires a new separately unseen group confirmation before policy adoption",
+    "Historical Test3/Q1-Q4 results and source-original N6 economic NO remain unchanged"
+  ]
+}
