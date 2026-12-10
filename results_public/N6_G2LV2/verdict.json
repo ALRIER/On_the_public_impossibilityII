@@ -1,0 +1,824 @@
+{
+  "expected": 324,
+  "development": 162,
+  "development_pass": 162,
+  "fresh_completed": 162,
+  "fresh_pass": 162,
+  "fresh_no_refinance_pass": 162,
+  "fresh_no_draw_month_pass": 0,
+  "errors": [
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-4.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-8.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110101-16.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-4.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-8.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2110111-16.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-4.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-8.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111101-16.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-4.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-8.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2111111-16.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-4.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-8.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112101-16.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-4.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-8.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.08-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.08-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.08-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.2-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.2-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.2-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.4-0-r0.0-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.4-0-r0.25-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    },
+    {
+      "stage": "development",
+      "id": "2112111-16.0-1.0-0.4-0-r0.5-n1",
+      "error": "TypeError('Object of type int64 is not JSON serializable')"
+    }
+  ],
+  "original_N6": false,
+  "promotion": "requires independent audit",
+  "engineering": false
+}
