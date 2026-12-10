@@ -1,0 +1,43 @@
+{
+  "schema": "N6_G2I_PUBLIC_PERMANENT_SOURCE_AND_RESULT_HASHES_V1",
+  "source_sha": "f4fc3053eb1f55e27054a90f7fe5c4959cc13f18",
+  "actions_run": "48577393752",
+  "public_synthetic_only": true,
+  "receipts": [
+    {
+      "file": "output/G2I_ALL_1152_JOINT_POLICIES.csv.gz",
+      "bytes": 34541,
+      "sha256": "2f59f18265d373099f682df52e125763eefc584fbcaf02a44d3a2104c0ad2843"
+    },
+    {
+      "file": "output/G2I_HOLDOUT_240_MONTHS_EVERY_POLICY_CONTEXT.csv.gz",
+      "bytes": 5977,
+      "sha256": "b4d46607027ee6eb66d088c1f523e2df7ee47ca0463bd9dc4d2643586bc31b93"
+    },
+    {
+      "file": "output/G2I_HOLDOUT_ALL_MONTHS.csv.gz",
+      "bytes": 705242,
+      "sha256": "a36e4136317f25fb5580f9075d07be19a66c0889cf0addb96a8844536f42d278"
+    },
+    {
+      "file": "output/G2I_HOLDOUT_JOINT_POLICY_RANKING.csv.gz",
+      "bytes": 2123,
+      "sha256": "85a92c308cb22625a12912709de72aaed895f2311d656f82402e7d39ac28e645"
+    },
+    {
+      "file": "output/G2I_JOINT_FACTORIAL_VERDICT.json",
+      "bytes": 1582,
+      "sha256": "85ebb6a952c6832518196a24c8a0eac3db988891c7d56079c36c38be0fc0f6a9"
+    },
+    {
+      "file": "source/N6_G2G_G2H_JOINT_OPTIMIZATION_AND_240_MONTHS_FINAL_VERDICT.md",
+      "bytes": 9773,
+      "sha256": "7c69d85866c31a6363bf576dfbedb000ec3dd1f6289031152f3215650b478056"
+    },
+    {
+      "file": "source/n6_g2i_joint_price_household_finance_factorial.py",
+      "bytes": 20875,
+      "sha256": "f7f6c3bd1dcceebe22e1340d4041e4820f7414c6cc13b62d6335f0de47f04330"
+    }
+  ]
+}

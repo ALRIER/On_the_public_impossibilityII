@@ -1,0 +1,36 @@
+{
+  "schema": "N6_G2I_PUBLIC_JOINT_PRICE_QUANTITY_WAGE_HOUSEHOLD_FINANCE_V1",
+  "scope": "PUBLIC SYNTHETIC 4 SECTORS ONLY; original Test3 N6 remains NO",
+  "policy_count": 1152,
+  "train_contexts": 3,
+  "training_trajectories": 3456,
+  "training_months": 165888,
+  "execution_errors": 0,
+  "training_feasible_policies": 153,
+  "holdout_candidate_count": 24,
+  "holdout_240_month_cases": 96,
+  "holdout_monthly_receipts": 23040,
+  "holdout_execution_errors": 0,
+  "holdout_policies_pass_all_four_contexts": 0,
+  "chosen_winner": null,
+  "engineering_gate": true,
+  "scientific_gate_original_test3": false,
+  "frozen_thresholds": {
+    "min_worst_last12_production": 0.9,
+    "min_worst_last12_real_household_goods_per_month": 0.25,
+    "min_nominal_unit_margin": 0.0,
+    "maximum_peak_debt": 24.0,
+    "max_price": 2.5,
+    "cash_residual_tolerance": 1e-08,
+    "goods_and_seller_residual_tolerance": 1e-09,
+    "long_run_requires_actual_loan_principal_repayment": true
+  },
+  "limitations": [
+    "Grid enumerates all 1152 predeclared combinations, not all mathematical combinations of continuous parameter values",
+    "Fixed four-sector synthetic A; no original 104-sector source private A/P or original country panel",
+    "No actual bank capital, default bankruptcy or labor productivity estimate",
+    "Cost-plus prices are explicitly constrained and change the household REAL goods affordable",
+    "Household demand and wages are actually paid, not copied from exogenous original economic model",
+    "Long-run original N6 and Q1/Q2/Q3/Q4 scientific claims unchanged"
+  ]
+}
