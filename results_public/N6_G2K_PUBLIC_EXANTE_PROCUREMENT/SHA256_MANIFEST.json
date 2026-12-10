@@ -1,0 +1,48 @@
+{
+  "schema": "N6_G2K_PUBLIC_SOURCE_AND_RESULTS_PROVENANCE_V1",
+  "original_private_test3_data_included": false,
+  "run_id": "48604710437",
+  "source_git_sha": "5f0b3c499c6268dec1ae9d70153074a608e12a32",
+  "files": [
+    {
+      "path": "output/G2K_ALL_648_TRAIN_POLICIES.csv.gz",
+      "sha256": "bc0533ee9ea9854f377e209e3d7d3454c1cb88c3b65c584849df619c8d56a3b9",
+      "bytes": 24280
+    },
+    {
+      "path": "output/G2K_GATE.json",
+      "sha256": "4732155580b3d0370ec5e33122d17ebe78caf68aadd6c8166fccb28d3f5849d4",
+      "bytes": 1368
+    },
+    {
+      "path": "output/G2K_HOLDOUT_ALL_240_MONTH_CASES.csv.gz",
+      "sha256": "afba75c031c399dd742d0ffe981e80e4eee3cfe02842e3cf0a0a7feef574b9b4",
+      "bytes": 10266
+    },
+    {
+      "path": "output/G2K_HOLDOUT_ALL_MONTHLY_RECEIPTS.csv.gz",
+      "sha256": "ab6827d45065ab408152613d2e66e7765803ffff530e6bee3f4982569faf3502",
+      "bytes": 1528269
+    },
+    {
+      "path": "output/G2K_HOLDOUT_RANKING.csv.gz",
+      "sha256": "1707d63a7059dcef03484a07065ff5b7a00ef807a0f9a313813a12a39d276dc6",
+      "bytes": 3372
+    },
+    {
+      "path": "source/n6_g2i_joint_price_household_finance_factorial.py",
+      "sha256": "f7f6c3bd1dcceebe22e1340d4041e4820f7414c6cc13b62d6335f0de47f04330",
+      "bytes": 20875
+    },
+    {
+      "path": "source/n6_g2j_joint_cashflow_waterfall_factorial.py",
+      "sha256": "c43ccafbdba6c162b8deaa4b6e53c69fbf670ba4dce8a6f85470aba249de05a7",
+      "bytes": 14554
+    },
+    {
+      "path": "source/n6_g2k_exante_procurement_vintage_factorial.py",
+      "sha256": "fc82d3bb4f39f1e06a112926a3f647a3ba6a829231d211ac9d5b816c2c404e86",
+      "bytes": 15341
+    }
+  ]
+}

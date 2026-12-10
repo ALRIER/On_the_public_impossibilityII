@@ -1,0 +1,25 @@
+{
+  "schema": "N6_G2K_PUBLIC_EXANTE_FINANCE_DATED_LOANS_V1",
+  "scope": "PUBLIC SYNTHETIC four-sector only, original Test3 N6 NO",
+  "predeclared_joint_policies": 648,
+  "completed_train_policy_cases": 648,
+  "train_errors": [],
+  "training_economic_pass_count": 273,
+  "holdout_finalists": 24,
+  "holdout_240month_cases": 96,
+  "holdout_monthly_receipts": 23040,
+  "holdout_errors": [],
+  "holdout_g2j_unchanged_gate_pass_count": 0,
+  "holdout_overdue_free_winners": 0,
+  "best_policy_only_candidate_not_original_certification": null,
+  "engineering_gate": true,
+  "historical_acceptance_gates": "G2i/G2j 0.90 production, 0.25 real goods, nonnegative margins, debt<=24, price<=2.5, principal repaid, strict double entry",
+  "new_unrevised_loan_age_diagnostic": "Per-issued dated loan outstanding after 24 periods, never aggregate outstanding mislabeled as default",
+  "not_claimed": [
+    "No original private 104-sector technological A/P or Test3 economics",
+    "No regulator-calibrated bank capital/default loss model",
+    "This ex ante prefunding rule is a finite-credit planning proxy, not a production-scheduling LP optimum",
+    "Cost-plus and bank fallback are explicitly fixed ON as earlier viable preconditions; not all finance systems tested",
+    "Holdout policy cannot be promoted to original 104-sector model without new independent replication"
+  ]
+}
