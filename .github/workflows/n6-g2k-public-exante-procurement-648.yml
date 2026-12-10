@@ -1,0 +1,93 @@
+name: N6 G2k PUBLIC 648 joint pre-production cash and vintage debt policy tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/n6-g2k-public-exante-procurement-648.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n6-g2k-public-exante
+  cancel-in-progress: false
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install public numeric library
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3'
+      - name: Run G2k full joint 648 case ex-ante financed procurement and 240-month holdouts
+        id: test
+        shell: bash
+        run: |
+          set +e
+          python runtime/tasks/n6_g2k_exante_procurement_vintage_factorial.py
+          rc=$?
+          set -e
+          echo "rc=${rc}" >> "${GITHUB_OUTPUT}"
+      - name: Archive ALL original positive and negative receipts plus source and SHA256 in permanent Git branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G2K_PUBLIC_EXANTE_PROCUREMENT
+          mkdir -p "${root}/source" "${root}/output"
+          cp runtime/tasks/n6_g2k_exante_procurement_vintage_factorial.py "${root}/source/"
+          cp runtime/tasks/n6_g2j_joint_cashflow_waterfall_factorial.py "${root}/source/"
+          cp runtime/tasks/n6_g2i_joint_price_household_finance_factorial.py "${root}/source/"
+          if [ -d outputs/n6_g2k ]; then
+            find outputs/n6_g2k -maxdepth 1 -type f -print0 | while IFS= read -r -d '' f; do
+              n="$(basename "${f}")"
+              if [[ "${n}" == *.csv ]]; then gzip -n -9 -c "${f}" > "${root}/output/${n}.gz"
+              else cp "${f}" "${root}/output/${n}"; fi
+            done
+          fi
+          export EVIDENCE_ROOT="${root}"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          base=pathlib.Path(os.environ['EVIDENCE_ROOT'])
+          manifest={'schema':'N6_G2K_PUBLIC_SOURCE_AND_RESULTS_PROVENANCE_V1',
+             'original_private_test3_data_included':False,
+             'run_id':os.environ['GITHUB_RUN_ID'],
+             'source_git_sha':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+             'files':[{'path':str(p.relative_to(base)),
+                       'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),
+                       'bytes':p.stat().st_size}
+                      for p in sorted(base.rglob('*')) if p.is_file()]}
+          (base/'SHA256_MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print('Permanent G2k archived files',len(manifest['files']))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="n6-g2k-public-evidence-${GITHUB_RUN_ID}"
+          git switch -c "${branch}"
+          git add -f "${root}"
+          git commit -m "G2k complete joint 648 ex-ante cash procurement and dated loan vintage 240-month study, all negative outcomes and SHA256 [skip ci]"
+          git push origin "${branch}"
+          echo "Permanent backup https://github.com/${GITHUB_REPOSITORY}/tree/${branch}/${root}"
+      - name: Convenient temporary artifact download
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n6-g2k-all-joint-exante-cash-debt-vintage-evidence
+          path: results_public/N6_G2K_PUBLIC_EXANTE_PROCUREMENT/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Separate engineering success from scientific feasibility
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.test.outputs.rc }}" != '0' ]; then
+            echo 'Engineering simulation failed, full negative evidence archived'
+            exit 2
+          fi
+          echo 'Synthetic run concluded; original private 104 sector Test3 N6 scientific certification remains NO'
