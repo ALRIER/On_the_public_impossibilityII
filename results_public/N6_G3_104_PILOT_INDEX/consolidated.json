@@ -1,0 +1,16 @@
+{
+  "expected_trajectories": 108,
+  "completed": 0,
+  "matched_pairs": 0,
+  "shards": 0,
+  "engineering": false,
+  "source_original_certified": false,
+  "errors": [
+    "results_public/N6_G3_104_PILOT_INDEX/reconstructed_31_1.json",
+    "results_public/N6_G3_104_PILOT_INDEX/inherited_0.json",
+    "results_public/N6_G3_104_PILOT_INDEX/reconstructed_00_1.json",
+    "results_public/N6_G3_104_PILOT_INDEX/reconstructed_00_0.json",
+    "results_public/N6_G3_104_PILOT_INDEX/reconstructed_31_0.json",
+    "results_public/N6_G3_104_PILOT_INDEX/inherited_1.json"
+  ]
+}
