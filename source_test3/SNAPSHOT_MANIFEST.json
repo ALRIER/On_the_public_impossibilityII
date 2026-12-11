@@ -1,0 +1,154 @@
+{
+  "source_snapshot": "5648207c4f6cc116174e28e231e7add543fd809c",
+  "scope": "Executable Test3 source snapshot and processed aggregate research inputs authorized by user. No private repository history, raw data, secrets, or unrelated files. Frozen historical external lockboxes are not used for tuning.",
+  "files": [
+    {
+      "path": "code/engine/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "code/engine/firms.py",
+      "sha": "2e0985e3be86a3b6c89350abcc636672927e74db"
+    },
+    {
+      "path": "code/engine/goods.py",
+      "sha": "341784e871099a899f9e445f47ecece501385a53"
+    },
+    {
+      "path": "code/engine/households.py",
+      "sha": "fe331794267a794a82809f752183acb1f32f95ac"
+    },
+    {
+      "path": "code/engine/labor.py",
+      "sha": "86c4c54469720da568fb7effb59e8d46e94463e1"
+    },
+    {
+      "path": "code/stages/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "code/stages/Test3/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "code/stages/Test3/test3_model.py",
+      "sha": "63acdce9c8367d6ef48366a8925ab12df7a61421"
+    },
+    {
+      "path": "code/stages/Test3/test3_model_g5_experimental.py",
+      "sha": "371c4dffeadb35323fc38f8d25914f5e86ef941d"
+    },
+    {
+      "path": "code/stages/Test3/test3_data.py",
+      "sha": "b48cafa04cdc9f0abe16528f2209c8d98a3936d3"
+    },
+    {
+      "path": "code/stages/Test3/n6_funded_bilateral_bridge.py",
+      "sha": "bbe158832583949999aa779c41395bf3da34ed92"
+    },
+    {
+      "path": "code/stages/Test3/n6_g2_source_cashflow_bridge.py",
+      "sha": "1f676dcda1e127f15e9874c8c99908e4450fcab5"
+    },
+    {
+      "path": "code/stages/Test3/n6_g4_enhanced_source_bridge.py",
+      "sha": "e8ae4ed26e4a354e0a363dfa80a81bd5e87e0e80"
+    },
+    {
+      "path": "code/stages/Test3/n4_coupled_payment.py",
+      "sha": "b7d4b3dd975852f854fe2a11f9fcccf3a115840f"
+    },
+    {
+      "path": "code/stages/Test3/network_structural_closure.py",
+      "sha": "3cb53e91b5108408d01953617f3a761e379c895f"
+    },
+    {
+      "path": "code/stages/Test3/network_structural_closure_n1b.py",
+      "sha": "d78233e89294c6828bdc56ef8dacdd0cc553b411"
+    },
+    {
+      "path": "code/stages/Test3/run_test3.py",
+      "sha": "cc8a9070fb54314d0054cf3fb701c9a0e0f9a0a8"
+    },
+    {
+      "path": "code/stages/Test3/calibration.py",
+      "sha": "8d1f1ec9ca72029e571c99cb9173cadfebbf89cb"
+    },
+    {
+      "path": "code/stages/Test3/validation.py",
+      "sha": "bbff92e91185b3ae0565e0eeace5a7d1de9910c7"
+    },
+    {
+      "path": "code/stages/Test3/adjudication.py",
+      "sha": "d77c9cd7116bf3b5788ae37c80a42bb06f8db08e"
+    },
+    {
+      "path": "code/stages/Test3/requirements.txt",
+      "sha": "9e1cc11ee93e3f2d483113d9f23ad4cdd9697489"
+    },
+    {
+      "path": "code/stages/Test3/config/test3.yaml",
+      "sha": "048c459363797415998ae9518596f5ef5e450647"
+    },
+    {
+      "path": "code/stages/Test3/remediation_cycle_14/config_override.yaml",
+      "sha": "f2ffc28600f6900e859f714ae05006ea886d0e09"
+    },
+    {
+      "path": "apendixes/data/processed/test3_firm_profiles.csv",
+      "sha": "3840c2df0a40ea71104d2e9f250710fb13293c79"
+    },
+    {
+      "path": "apendixes/data/processed/test3_household_profiles.csv",
+      "sha": "b9d4837edc34595d099014ed6db7d3be4d6332d1"
+    },
+    {
+      "path": "apendixes/data/processed/test3_labor_profiles.csv",
+      "sha": "215df3856deed56e4345a23e43cb82c0e8f718cd"
+    },
+    {
+      "path": "apendixes/data/processed/test3_macro_context.csv",
+      "sha": "22781498aabad4260704115c745b933444fbb04a"
+    },
+    {
+      "path": "apendixes/data/processed/test3_parameter_registry.csv",
+      "sha": "4407014aa450bd1e29d9207aa1d9eccfe2e7d5a0"
+    },
+    {
+      "path": "apendixes/data/processed/test3_shock_series.csv",
+      "sha": "34f13b8d6c178bd40809c1009eb7e8f9b53fdefb"
+    },
+    {
+      "path": "apendixes/data/processed/test3_taste_weights.csv",
+      "sha": "242ed73d43d4d13eb2f04fd9dbeffd783e0a6420"
+    },
+    {
+      "path": "apendixes/data/processed/test3_temporal_profile.csv",
+      "sha": "bd584ff909d10661c6f1a6964b1f885c924a97f0"
+    },
+    {
+      "path": "apendixes/data/processed/test3_wealth_template.csv",
+      "sha": "2c9cbe6a8cc84363a89379539f5ec05c151f5f0b"
+    },
+    {
+      "path": "apendixes/data/processed/test3_network_coefficients.csv",
+      "sha": "c13a1797b667eaef0ec2fccbd89892c2a7565c87"
+    },
+    {
+      "path": "apendixes/data/processed/test3_global_target_registry.csv",
+      "sha": "85196d5934dc6c8998b6fd1110ec7bb12a7fc058"
+    },
+    {
+      "path": "results/Test3/global_exploration/wave_07_final_confirmation/confirmed_candidates.csv",
+      "sha": "15fe97acd4827b41539b76c805e1b0baac4d87cb"
+    },
+    {
+      "path": "results/Test3/network_closure_n1/N1_GLOBAL_SUMMARY.csv",
+      "sha": "f91a054461346a8c1ae682b9ede3f1a0f7a82ad5"
+    },
+    {
+      "path": "results/Test3/network_closure_n2b/N2B_FROZEN_NETWORK_PANEL.csv",
+      "sha": "6870a3610015af0cd3eaa13817a466116fb02a06"
+    }
+  ]
+}

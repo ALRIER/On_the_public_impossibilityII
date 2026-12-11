@@ -1,0 +1,76 @@
+cycle_version: 14
+cycle_id: remediation_cycle_14
+baseline_cycle: remediation_cycle_09A
+
+# C14 follows directly from C13 evidence. All candidates remain descriptive/
+# decentralized or exogenous. No held-out value is used to set a mechanism.
+simulation:
+  shock_block_months: 12
+  labor_stationary_separation: true
+  stochastic_worker_flows: true
+  effective_annual_hours: true
+  household_low_income_markov: true
+  low_income_shock_multiplier: 0.50
+  capital_replacement_plus_nonhousehold_investment: true
+  capital_replacement_plus_net_saving: false
+  capital_geometric_blend_investment: false
+  capital_calibration_weighted_blend: false
+  capital_financing_share_blend: false
+  price_expectation_observes_current_signal: true
+  annual_inventory_flow_measurement: true
+  inventory_decentralized_partial_adjustment: false
+  inventory_adjustment_cap_ratio: null
+  network_io_derived_proxy: true
+  network_total_requirements_proxy: false
+  network_calibration_significance_proxy: false
+  network_unthresholded_indirect_proxy: false
+  network_supported_indirect_proxy: false
+  network_tail_concentration_proxy: false
+  network_mass_constrained_proxy: false
+  network_buyer_heterogeneity_proxy: false
+  expected_demand_signal_persistence: 0.10
+  shock_covariance_recolor: false
+  latent_factor_shocks: false
+  regime_block_sampling: false
+  productivity_regime_only: false
+  productivity_regime_moment_preserving: false
+  bics_dispersion_regime_only: false
+
+candidate_overrides:
+  A:
+    label: capital_financing_share_blend
+    simulation:
+      capital_replacement_plus_nonhousehold_investment: false
+      capital_financing_share_blend: true
+  B:
+    label: capital_financing_share_blend_plus_monthly_inventory
+    simulation:
+      capital_replacement_plus_nonhousehold_investment: false
+      capital_financing_share_blend: true
+      annual_inventory_flow_measurement: false
+  C:
+    label: joint_mass_topology_buyer_weights
+    simulation:
+      network_io_derived_proxy: false
+      network_mass_constrained_proxy: true
+      network_buyer_heterogeneity_proxy: true
+  D:
+    label: joint_supported_indirect_buyer_weights
+    simulation:
+      network_io_derived_proxy: false
+      network_supported_indirect_proxy: true
+      network_buyer_heterogeneity_proxy: true
+  E:
+    label: productivity_regime_moment_preserving
+    simulation:
+      productivity_regime_moment_preserving: true
+  F:
+    label: productivity_regime_plus_capital_financing_blend
+    simulation:
+      capital_replacement_plus_nonhousehold_investment: false
+      capital_financing_share_blend: true
+      productivity_regime_moment_preserving: true
+  G:
+    label: c09a_plus_c11c_inventory_control
+    simulation:
+      annual_inventory_flow_measurement: false

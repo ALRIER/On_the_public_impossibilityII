@@ -1,0 +1,101 @@
+variable_id,income_group,category_code,category,beta_weight,source_id,period
+V083,eighth,1,Food & non-alcoholic drinks,0.12345679012345678,EI-044,FYE2025
+V083,eighth,2,"Alcoholic drinks, tobacco & narcotics",0.012345679012345678,EI-044,FYE2025
+V083,eighth,3,Clothing & footwear,0.037037037037037035,EI-044,FYE2025
+V083,eighth,4,"Housing(net)³, fuel & power",0.18518518518518517,EI-044,FYE2025
+V083,eighth,5,Household goods & services,0.07407407407407407,EI-044,FYE2025
+V083,eighth,7,Transport,0.19753086419753085,EI-044,FYE2025
+V083,eighth,8,Communication,0.037037037037037035,EI-044,FYE2025
+V083,eighth,9,Recreation & culture,0.16049382716049382,EI-044,FYE2025
+V083,eighth,11,Restaurants & hotels,0.08641975308641976,EI-044,FYE2025
+V083,eighth,12,Miscellaneous goods & services,0.08641975308641976,EI-044,FYE2025
+V083,fifth,1,Food & non-alcoholic drinks,0.13953488372093023,EI-044,FYE2025
+V083,fifth,2,"Alcoholic drinks, tobacco & narcotics",0.023255813953488372,EI-044,FYE2025
+V083,fifth,3,Clothing & footwear,0.03488372093023256,EI-044,FYE2025
+V083,fifth,4,"Housing(net)³, fuel & power",0.2441860465116279,EI-044,FYE2025
+V083,fifth,5,Household goods & services,0.058139534883720936,EI-044,FYE2025
+V083,fifth,7,Transport,0.16279069767441862,EI-044,FYE2025
+V083,fifth,8,Communication,0.046511627906976744,EI-044,FYE2025
+V083,fifth,9,Recreation & culture,0.12790697674418605,EI-044,FYE2025
+V083,fifth,11,Restaurants & hotels,0.08139534883720931,EI-044,FYE2025
+V083,fifth,12,Miscellaneous goods & services,0.08139534883720931,EI-044,FYE2025
+V083,fourth,1,Food & non-alcoholic drinks,0.1411764705882353,EI-044,FYE2025
+V083,fourth,2,"Alcoholic drinks, tobacco & narcotics",0.023529411764705882,EI-044,FYE2025
+V083,fourth,3,Clothing & footwear,0.03529411764705882,EI-044,FYE2025
+V083,fourth,4,"Housing(net)³, fuel & power",0.23529411764705885,EI-044,FYE2025
+V083,fourth,5,Household goods & services,0.07058823529411765,EI-044,FYE2025
+V083,fourth,7,Transport,0.15294117647058825,EI-044,FYE2025
+V083,fourth,8,Communication,0.047058823529411764,EI-044,FYE2025
+V083,fourth,9,Recreation & culture,0.1411764705882353,EI-044,FYE2025
+V083,fourth,11,Restaurants & hotels,0.07058823529411765,EI-044,FYE2025
+V083,fourth,12,Miscellaneous goods & services,0.0823529411764706,EI-044,FYE2025
+V083,highest,1,Food & non-alcoholic drinks,0.10126582278481013,EI-044,FYE2025
+V083,highest,2,"Alcoholic drinks, tobacco & narcotics",0.012658227848101266,EI-044,FYE2025
+V083,highest,3,Clothing & footwear,0.03797468354430379,EI-044,FYE2025
+V083,highest,4,"Housing(net)³, fuel & power",0.13924050632911392,EI-044,FYE2025
+V083,highest,5,Household goods & services,0.08860759493670886,EI-044,FYE2025
+V083,highest,7,Transport,0.21518987341772153,EI-044,FYE2025
+V083,highest,8,Communication,0.02531645569620253,EI-044,FYE2025
+V083,highest,9,Recreation & culture,0.16455696202531644,EI-044,FYE2025
+V083,highest,11,Restaurants & hotels,0.11392405063291139,EI-044,FYE2025
+V083,highest,12,Miscellaneous goods & services,0.10126582278481013,EI-044,FYE2025
+V083,lowest,1,Food & non-alcoholic drinks,0.16470588235294117,EI-044,FYE2025
+V083,lowest,2,"Alcoholic drinks, tobacco & narcotics",0.023529411764705882,EI-044,FYE2025
+V083,lowest,3,Clothing & footwear,0.023529411764705882,EI-044,FYE2025
+V083,lowest,4,"Housing(net)³, fuel & power",0.30588235294117644,EI-044,FYE2025
+V083,lowest,5,Household goods & services,0.07058823529411763,EI-044,FYE2025
+V083,lowest,7,Transport,0.09411764705882353,EI-044,FYE2025
+V083,lowest,8,Communication,0.047058823529411764,EI-044,FYE2025
+V083,lowest,9,Recreation & culture,0.11764705882352941,EI-044,FYE2025
+V083,lowest,11,Restaurants & hotels,0.058823529411764705,EI-044,FYE2025
+V083,lowest,12,Miscellaneous goods & services,0.09411764705882353,EI-044,FYE2025
+V083,ninth,1,Food & non-alcoholic drinks,0.12048192771084339,EI-044,FYE2025
+V083,ninth,2,"Alcoholic drinks, tobacco & narcotics",0.024096385542168676,EI-044,FYE2025
+V083,ninth,3,Clothing & footwear,0.03614457831325301,EI-044,FYE2025
+V083,ninth,4,"Housing(net)³, fuel & power",0.14457831325301204,EI-044,FYE2025
+V083,ninth,5,Household goods & services,0.08433734939759037,EI-044,FYE2025
+V083,ninth,7,Transport,0.18072289156626506,EI-044,FYE2025
+V083,ninth,8,Communication,0.03614457831325301,EI-044,FYE2025
+V083,ninth,9,Recreation & culture,0.18072289156626506,EI-044,FYE2025
+V083,ninth,11,Restaurants & hotels,0.0963855421686747,EI-044,FYE2025
+V083,ninth,12,Miscellaneous goods & services,0.0963855421686747,EI-044,FYE2025
+V083,second,1,Food & non-alcoholic drinks,0.15730337078651688,EI-044,FYE2025
+V083,second,2,"Alcoholic drinks, tobacco & narcotics",0.02247191011235955,EI-044,FYE2025
+V083,second,3,Clothing & footwear,0.033707865168539325,EI-044,FYE2025
+V083,second,4,"Housing(net)³, fuel & power",0.30337078651685395,EI-044,FYE2025
+V083,second,5,Household goods & services,0.06741573033707865,EI-044,FYE2025
+V083,second,7,Transport,0.11235955056179776,EI-044,FYE2025
+V083,second,8,Communication,0.0449438202247191,EI-044,FYE2025
+V083,second,9,Recreation & culture,0.11235955056179776,EI-044,FYE2025
+V083,second,11,Restaurants & hotels,0.05617977528089888,EI-044,FYE2025
+V083,second,12,Miscellaneous goods & services,0.0898876404494382,EI-044,FYE2025
+V083,seventh,1,Food & non-alcoholic drinks,0.14285714285714285,EI-044,FYE2025
+V083,seventh,2,"Alcoholic drinks, tobacco & narcotics",0.02380952380952381,EI-044,FYE2025
+V083,seventh,3,Clothing & footwear,0.03571428571428571,EI-044,FYE2025
+V083,seventh,4,"Housing(net)³, fuel & power",0.21428571428571427,EI-044,FYE2025
+V083,seventh,5,Household goods & services,0.05952380952380953,EI-044,FYE2025
+V083,seventh,7,Transport,0.17857142857142858,EI-044,FYE2025
+V083,seventh,8,Communication,0.03571428571428571,EI-044,FYE2025
+V083,seventh,9,Recreation & culture,0.13095238095238096,EI-044,FYE2025
+V083,seventh,11,Restaurants & hotels,0.09523809523809525,EI-044,FYE2025
+V083,seventh,12,Miscellaneous goods & services,0.08333333333333334,EI-044,FYE2025
+V083,sixth,1,Food & non-alcoholic drinks,0.13953488372093023,EI-044,FYE2025
+V083,sixth,2,"Alcoholic drinks, tobacco & narcotics",0.023255813953488372,EI-044,FYE2025
+V083,sixth,3,Clothing & footwear,0.03488372093023256,EI-044,FYE2025
+V083,sixth,4,"Housing(net)³, fuel & power",0.23255813953488375,EI-044,FYE2025
+V083,sixth,5,Household goods & services,0.058139534883720936,EI-044,FYE2025
+V083,sixth,7,Transport,0.15116279069767444,EI-044,FYE2025
+V083,sixth,8,Communication,0.046511627906976744,EI-044,FYE2025
+V083,sixth,9,Recreation & culture,0.13953488372093023,EI-044,FYE2025
+V083,sixth,11,Restaurants & hotels,0.09302325581395349,EI-044,FYE2025
+V083,sixth,12,Miscellaneous goods & services,0.08139534883720931,EI-044,FYE2025
+V083,third,1,Food & non-alcoholic drinks,0.13793103448275862,EI-044,FYE2025
+V083,third,2,"Alcoholic drinks, tobacco & narcotics",0.022988505747126436,EI-044,FYE2025
+V083,third,3,Clothing & footwear,0.034482758620689655,EI-044,FYE2025
+V083,third,4,"Housing(net)³, fuel & power",0.27586206896551724,EI-044,FYE2025
+V083,third,5,Household goods & services,0.06896551724137931,EI-044,FYE2025
+V083,third,7,Transport,0.12643678160919541,EI-044,FYE2025
+V083,third,8,Communication,0.04597701149425287,EI-044,FYE2025
+V083,third,9,Recreation & culture,0.12643678160919541,EI-044,FYE2025
+V083,third,11,Restaurants & hotels,0.06896551724137931,EI-044,FYE2025
+V083,third,12,Miscellaneous goods & services,0.09195402298850575,EI-044,FYE2025

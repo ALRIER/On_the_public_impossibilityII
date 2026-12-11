@@ -1,0 +1,145 @@
+source_id,profile,group,transition,period,value,unit,category_code,category,evidence_role,direct_parameter_fit_allowed
+EI-042,low_income_transition,all_individuals,entry,2010-2011to2011-2012,0.06,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2011-2012to2012-2013,0.06,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2012-2013to2013-2014,0.05,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2013-2014to2014-2015,0.05,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2014-2015to2015-2016,0.05,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2015-2016to2016-2017,0.06,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2016-2017to2017-2018,0.06,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2017-2018to2018-2019,0.06,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2018-2019to2019-2020,0.07,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2019-2020to2020-2021,0.07,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2020-2021to2021-2022,0.07,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2021-2022to2022-2023 [note 16],0.06,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,entry,2022-2023to2023-2024,0.08,share,,,CALIBRATION_INPUT,true
+EI-042,low_income_transition,all_individuals,exit,2010-2011to2011-2012,0.38,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2011-2012to2012-2013,0.37,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2012-2013to2013-2014,0.37,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2013-2014to2014-2015,0.38,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2014-2015to2015-2016,0.36,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2015-2016to2016-2017,0.36,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2016-2017to2017-2018,0.4,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2017-2018to2018-2019,0.38,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2018-2019to2019-2020,0.38,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2019-2020to2020-2021,0.41,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2020-2021to2021-2022,0.38,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2021-2022to2022-2023 [note 16],0.44,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-042,low_income_transition,all_individuals,exit,2022-2023to2023-2024,0.4,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-043,gross_income_source_share,employment,,2024/25,0.72,share,,,CALIBRATION_INPUT,true
+EI-043,gross_income_source_share,state_support,,2024/25,0.16,share,,,CALIBRATION_INPUT,true
+EI-043,gross_income_source_share,non_state_pensions,,2024/25,0.08,share,,,CALIBRATION_INPUT,true
+EI-043,gross_income_source_share,other_sources,,2024/25,0.04,share,,,CALIBRATION_INPUT,true
+EI-043,gross_income_source_share,non_labor_combined,,2024/25,0.28,share,,,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.14,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.14,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.12,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.12,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.12,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.12,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.12,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.1,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.1,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.08,share,1,Food & non-alcoholic drinks,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.02,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.02,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.02,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.02,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.02,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.02,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.02,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.01,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.02,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.01,share,2,"Alcoholic drinks, tobacco & narcotics",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.02,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.03,share,3,Clothing & footwear,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.26,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.27,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.24,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.2,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.21,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.2,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.18,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.15,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.12,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.11,share,4,"Housing(net)³, fuel & power",CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.06,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.06,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.06,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.06,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.05,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.05,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.05,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.06,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.07,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.07,share,5,Household goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.08,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.1,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.11,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.13,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.14,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.13,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.15,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.16,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.15,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.17,share,7,Transport,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.04,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.04,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.04,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.04,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.04,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.04,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.03,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.03,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.03,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.02,share,8,Communication,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.1,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.1,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.11,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.12,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.11,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.12,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.11,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.13,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.15,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.13,share,9,Recreation & culture,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.05,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.05,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.06,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.06,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.07,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.08,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.08,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.07,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.08,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.09,share,11,Restaurants & hotels,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,lowest,,FYE2025,0.08,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,second,,FYE2025,0.08,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,third,,FYE2025,0.08,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fourth,,FYE2025,0.07,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,fifth,,FYE2025,0.07,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,sixth,,FYE2025,0.07,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,seventh,,FYE2025,0.07,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,eighth,,FYE2025,0.07,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,ninth,,FYE2025,0.08,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-044,expenditure_share_by_disposable_income_decile,highest,,FYE2025,0.08,share,12,Miscellaneous goods & services,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p10,,2018-2020,115.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p20,,2018-2020,560.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p30,,2018-2020,1500.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p40,,2018-2020,3494.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p50,,2018-2020,7133.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p60,,2018-2020,13872.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p70,,2018-2020,26462.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p80,,2018-2020,52403.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,equivalised_liquid_financial_wealth_boundary,p90,,2018-2020,117138.0,GBP,,,CALIBRATION_INPUT,true
+EI-045,buffer_overspend_context,median_overspend,,2018-2020,5000.0,GBP,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-045,buffer_overspend_context,median_years_liquid_wealth_sustains_overspend,,2018-2020,1.5,years,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-045,buffer_overspend_context,share_sustain_less_than_one_year,,2018-2020,0.46,share,,,RESERVED_VALIDATION_EVIDENCE,false
+EI-045,buffer_overspend_context,share_sustain_at_least_one_year,,2018-2020,0.54,share,,,RESERVED_VALIDATION_EVIDENCE,false

@@ -1,0 +1,68 @@
+schema_version: "1.0"
+stage: "V3"
+test_id: "Test3"
+frequency: "monthly"
+empirical_interpretation: true
+reproducibility:
+  master_seed: 260923
+simulation:
+  periods: 120
+  warmup_periods: 24
+  household_groups: 10
+  synthetic_workers: 10000
+  firm_resolution: "one_representative_firm_per_IOAT_sector"
+  sector_resolution: 104
+  productivity_update_months: 3
+  shock_block_months: 24
+  capital_income_months: 60.0
+  capital_depreciation_monthly: 0.004
+  # Structural assumptions below are explicit, prospective and not fitted to holdout evidence.
+  network_retained_requirement_share: 0.99
+  network_intensity_exponent: 1.0
+  initial_employment_rate: 0.95
+  labor_tightness_floor: 0.25
+  labor_separation_base_monthly: 0.02
+  labor_separation_shock_sensitivity: 0.001
+  labor_separation_cap_monthly: 0.20
+  employed_income_weight: 0.72
+  nonemployment_income_floor_weight: 0.28
+  low_income_threshold_median_share: 0.60
+  production_capital_factor_floor: 0.25
+  production_factor_floor: 0.05
+  sector_capacity_floor: 0.01
+  finished_inventory_coverage_months: 1.0
+  intermediate_input_coverage_multiplier: 1.0
+calibration:
+  optimizer: "differential_evolution"
+  maxiter: 100
+  popsize: 6
+  polish: true
+  tolerance: 1.0e-5
+  objective_scale_floor: 1.0e-6
+  identification_step: 1.0e-4
+  weak_identification_condition: 1.0e8
+  parameter_bounds:
+    lambda_Y: [0.01, 0.99]
+    alpha_C: [0.10, 1.50]
+    gamma_Y: [0.00, 2.00]
+    lambda_sigma: [0.01, 0.99]
+    phi: [0.00, 36.00]
+    kappa_M: [0.00, 1.00]
+    varsigma: [0.20, 3.00]
+    lambda_p: [0.00, 1.50]
+    lambda_D: [0.01, 0.99]
+    lambda_I: [0.00, 1.50]
+validation:
+  require_no_validation_in_objective: true
+  minimum_validation_pass_share: 0.80
+  require_all_separate_source_targets: true
+  require_all_fidelity_checks: true
+  reject_on_nonfinite_state: true
+  model_interval_replicates: 24
+  smoke_model_interval_replicates: 4
+  model_interval_lower_quantile: 0.025
+  model_interval_upper_quantile: 0.975
+outputs:
+  root: "results/Test3"
+  format: "csv"
+  write_parameter_freeze: true

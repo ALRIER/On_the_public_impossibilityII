@@ -1,0 +1,3 @@
+context_id,source_id,category,value,unit,notes
+MACRO_WINDOW,EI-001-013;EI-032,period,1995-2023,years,Prospectively fixed common modern annual window; source-native historical depth remains preserved outside scored PAT-007 targets.
+PWT_OUTPUT_2023,EI-007,rgdpo,3481523.5,PWT_native,Scale context only; not a literal simulated-output target.

@@ -1,0 +1,9 @@
+numpy>=1.26,<3
+pandas>=2.2,<4
+scipy>=1.13,<2
+PyYAML>=6.0,<7
+openpyxl>=3.1,<4
+xlrd>=2.0,<3
+odfpy>=1.4,<2
+scikit-learn>=1.5,<2
+xgboost>=3.0,<4.0
