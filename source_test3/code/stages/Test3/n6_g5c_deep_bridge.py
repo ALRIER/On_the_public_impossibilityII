@@ -94,6 +94,8 @@ class DeepSourceBridge(SourceCashFlowBridge):
         before=self._inputs.copy();consumed=self.A*q[None,:]
         assert np.max(consumed-before)<1e-8
         self._inputs-=consumed
+        assert float(self._inputs.min())>=-1e-9
+        self._inputs=np.maximum(self._inputs,0.)
         wages=q*self.payroll_unit
         paid=np.zeros(n)
         for j in range(n):
@@ -104,7 +106,7 @@ class DeepSourceBridge(SourceCashFlowBridge):
         target=self.A*np.maximum(np.maximum(desired,q),self.procurement_floor*self.reference_output)[None,:]*(1+self.reserve_input_months)
         req=np.maximum(target-self._inputs,0.)
         totals=req.sum(axis=1);supply=(q+self.inventory_release*np.maximum(inventory,0.))*(1-np.asarray(shock))
-        avail=req*np.minimum(np.divide(supply,totals,out=np.ones(n),where=totals>EPS),1.)[:,None]
+        avail=req*np.minimum(np.divide(supply,totals,out=np.ones(n),where=totals>0.),1.)[:,None]
         ship=np.zeros_like(self.A);bill=np.zeros_like(self.A);fees=0.;cashgap=0.;routegap=0.
         supplygap=float(np.maximum(totals-supply,0.).sum())
         for i,j in zip(*np.nonzero(avail>0.)):
