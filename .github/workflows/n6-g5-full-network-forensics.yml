@@ -1,0 +1,117 @@
+name: G5 public full-network failure forensics
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g5-full-network-forensics.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  forensic:
+    strategy:
+      fail-fast: false
+      matrix:
+        network: [inherited, reconstructed_00, reconstructed_31]
+        shock: [0,1]
+        policy: [0,3,6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      PYTHONPATH: .:runtime/tasks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ecf5b5e5b6d1a795ace5862c55c9e730634acf4
+          path: v2_evidence
+      - uses: actions/checkout@v4
+        with:
+          ref: bfcd7e4d250b1e90f8e16311d006568ba7f4ee65
+          path: evidence_checkout
+      - uses: actions/checkout@v4
+        with:
+          ref: 470f7cffa4e4fab781fabdc5f17011bcc544be1b
+          path: g2l_evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scipy>=1.11,<2'
+      - name: Execute 32 full-network factorial arms
+        run: python runtime/tasks/n6_g5_full_network_forensics.py --network ${{ matrix.network }} --shock ${{ matrix.shock }} --policy ${{ matrix.policy }}
+      - name: Permanent public evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          label="${{ matrix.network }}_${{ matrix.shock }}_${{ matrix.policy }}"
+          root="results_public/N6_G5_FORENSICS/$label"
+          mkdir -p "$root"
+          cp runtime/tasks/n6_g5_full_network_forensics.py "$root/"
+          if [ -d "outputs/g5_forensics/$label" ]; then cp outputs/g5_forensics/"$label"/* "$root/"; fi
+          find "$root" -type f -size +40M -print0 | while IFS= read -r -d '' f; do
+            sha256sum "$f" | cut -d' ' -f1 > "$f.original.sha256"
+            split -b 20M -d -a 4 "$f" "$f.part-"
+            rm "$f"
+          done
+          (cd "$root"; sha256sum * > SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m "Archive G5 forensic $label [skip ci]"
+          git push origin "HEAD:refs/heads/n6-g5-forensics-${GITHUB_RUN_ID}-$label"
+  index:
+    needs: forensic
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consolidate factorial outcomes
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G5_FORENSICS_INDEX
+          mkdir -p "$root"
+          for net in inherited reconstructed_00 reconstructed_31; do
+            for shock in 0 1; do
+              for pol in 0 3 6; do
+                label="${net}_${shock}_${pol}"
+                ref="refs/heads/n6-g5-forensics-${GITHUB_RUN_ID}-$label"
+                if git fetch --depth=1 origin "$ref"; then
+                  sha=$(git rev-parse FETCH_HEAD)
+                  printf '%s %s %s\n' "$label" "$ref" "$sha" >> "$root/SHARDS.txt"
+                  git show "$sha:results_public/N6_G5_FORENSICS/$label/verdict.json" > "$root/$label.json" || true
+                  git show "$sha:results_public/N6_G5_FORENSICS/$label/summary.csv" > "$root/$label.csv" || true
+                fi
+              done
+            done
+          done
+          python - <<'PY'
+          import pathlib,csv,json,statistics
+          p=pathlib.Path("results_public/N6_G5_FORENSICS_INDEX")
+          rows=[];verdicts=[]
+          for f in p.glob("*.csv"):
+              if f.stat().st_size:
+                  with f.open() as h:rows.extend(csv.DictReader(h))
+          for f in p.glob("*.json"):
+              if f.stat().st_size:verdicts.append(json.loads(f.read_text()))
+          factors=["gross_plan","equilibrium_scale","funded_income","stable_price","funded_demand"]
+          effects={}
+          for k in factors:
+              pairs=[]
+              others=[x for x in factors if x!=k]
+              grouped={}
+              for r in rows:
+                  key=tuple(r[x] for x in ["network","shock","policy"]+others)
+                  grouped.setdefault(key,{})[r[k]]=r
+              for pair in grouped.values():
+                  if set(pair)=={"0","1"}:pairs.append([float(pair["1"][m])-float(pair["0"][m]) for m in ["production","consumption"]])
+              effects[k]={"matched_pairs":len(pairs),"mean_production_effect":statistics.mean(x[0] for x in pairs) if pairs else None,"mean_consumption_effect":statistics.mean(x[1] for x in pairs) if pairs else None}
+          v={"expected":576,"completed":len(rows),"engineering":len(rows)==576 and len(verdicts)==18 and all(x["engineering"] for x in verdicts),"effects":effects,"source_original_certified":False}
+          (p/"consolidated.json").write_text(json.dumps(v,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m 'Index G5 factorial forensic results [skip ci]'
+          git push origin "HEAD:refs/heads/n6-g5-forensics-index-${GITHUB_RUN_ID}"
