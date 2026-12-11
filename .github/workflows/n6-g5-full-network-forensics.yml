@@ -1,4 +1,4 @@
-name: G5 public full-network failure forensics
+name: G5 public full-network failure forensics — corrected debt ledger
 on:
   push:
     branches: [main]
@@ -39,6 +39,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'scipy>=1.11,<2'
+      - name: Compile corrected forensic implementation
+        run: python -m py_compile runtime/tasks/n6_g5_full_network_forensics.py
       - name: Execute 32 full-network factorial arms
         run: python runtime/tasks/n6_g5_full_network_forensics.py --network ${{ matrix.network }} --shock ${{ matrix.shock }} --policy ${{ matrix.policy }}
       - name: Permanent public evidence
