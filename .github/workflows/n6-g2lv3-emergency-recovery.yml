@@ -1,0 +1,63 @@
+name: N6 G2l-v3 emergency original artifact permanent recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g2lv3-emergency-recovery.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact original artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16538806250/zip" > "$RUNNER_TEMP/original.zip"
+          echo "d6019c433aecadb4410078c83c53df69d2b62c410fb6fbeaca330fdb05c3338e  $RUNNER_TEMP/original.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/original.zip"
+      - name: Store exact artifact in independent small Git commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G2LV3_RECOVERY_48808170579
+          mkdir -p "$root"
+          split -b 8m -d -a 4 "$RUNNER_TEMP/original.zip" "$root/original.zip.part-"
+          (cd "$root"; sha256sum original.zip.part-* > SHA256SUMS.txt)
+          printf '%s\n' 'd6019c433aecadb4410078c83c53df69d2b62c410fb6fbeaca330fdb05c3338e' > "$root/ORIGINAL_ZIP_SHA256.txt"
+          printf '%s\n' 'Original run 48808170579; artifact 16538806250; execution incomplete (54 errors). Exact ZIP, not a successful rerun.' > "$root/README.txt"
+          unzip -p "$RUNNER_TEMP/original.zip" verdict.json > "$root/verdict.json"
+          unzip -p "$RUNNER_TEMP/original.zip" policies.csv > "$root/policies.csv"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Separate branches per chunk avoid cumulative pack/repository push failures.
+          base=$(git rev-parse HEAD)
+          index="$RUNNER_TEMP/chunk_refs.txt"
+          : > "$index"
+          for f in "$root"/original.zip.part-*; do
+            git checkout --detach "$base"
+            git add -f "$f"
+            git commit -m "Recover $(basename "$f") [skip ci]"
+            ref="refs/heads/n6-g2lv3-recovery-${GITHUB_RUN_ID}-$(basename "$f")"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$ref"; then break; fi
+              sleep 5
+            done
+            test "$(git ls-remote origin "$ref" | cut -f1)" = "$(git rev-parse HEAD)"
+            printf '%s %s %s\n' "$(basename "$f")" "$ref" "$(git rev-parse HEAD)" >> "$index"
+          done
+          git checkout --detach "$base"
+          cp "$index" "$root/CHUNK_REFS.txt"
+          git add -f "$root"/{CHUNK_REFS.txt,SHA256SUMS.txt,ORIGINAL_ZIP_SHA256.txt,README.txt,verdict.json,policies.csv}
+          git commit -m 'Index complete exact G2l-v3 artifact recovery [skip ci]'
+          ref="refs/heads/n6-g2lv3-recovery-index-${GITHUB_RUN_ID}"
+          git push origin "HEAD:$ref"
+          test "$(git ls-remote origin "$ref" | cut -f1)" = "$(git rev-parse HEAD)"
+          cat "$root"/original.zip.part-* | sha256sum
+          test "$(cat "$root"/original.zip.part-* | sha256sum | cut -d' ' -f1)" = "$(cat "$root/ORIGINAL_ZIP_SHA256.txt")"
