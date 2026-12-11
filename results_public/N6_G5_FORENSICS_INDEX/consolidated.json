@@ -1,0 +1,33 @@
+{
+  "expected": 576,
+  "completed": 576,
+  "engineering": true,
+  "effects": {
+    "gross_plan": {
+      "matched_pairs": 288,
+      "mean_production_effect": 0.3530040173942597,
+      "mean_consumption_effect": 0.2613569748101193
+    },
+    "equilibrium_scale": {
+      "matched_pairs": 288,
+      "mean_production_effect": 0.1087701294230268,
+      "mean_consumption_effect": 0.0810722032243309
+    },
+    "funded_income": {
+      "matched_pairs": 288,
+      "mean_production_effect": 0.12188792531289971,
+      "mean_consumption_effect": 0.08357173538677115
+    },
+    "stable_price": {
+      "matched_pairs": 288,
+      "mean_production_effect": 0.35580177857912293,
+      "mean_consumption_effect": 0.2634723594254972
+    },
+    "funded_demand": {
+      "matched_pairs": 288,
+      "mean_production_effect": 0.0,
+      "mean_consumption_effect": 0.0
+    }
+  },
+  "source_original_certified": false
+}
