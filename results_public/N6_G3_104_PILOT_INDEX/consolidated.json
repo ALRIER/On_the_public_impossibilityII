@@ -1,0 +1,9 @@
+{
+  "expected_trajectories": 108,
+  "completed": 108,
+  "matched_pairs": 54,
+  "shards": 6,
+  "engineering": true,
+  "source_original_certified": false,
+  "errors": []
+}
