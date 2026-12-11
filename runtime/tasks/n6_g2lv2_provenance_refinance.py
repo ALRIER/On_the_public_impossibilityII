@@ -139,7 +139,26 @@ def judge(rs):
     a["total_refinanced"]=sum(r["refinanced"] for r in rs)
     a["strict_pass"]=int(gate(a) and all(a[k]<1e-8 for k in ("max_due_failure","max_funding_residual","max_provenance","max_debt_identity","bank_loss")) and a["min_capital_ratio"]>=.1-1e-9)
     return a
+def json_numpy(value):
+    """Convert NumPy scalar/array receipts losslessly; reject unknown objects."""
+    if isinstance(value,np.generic):
+        return value.item()
+    if isinstance(value,np.ndarray):
+        return value.tolist()
+    raise TypeError("Unsupported JSON receipt type: "+type(value).__name__)
+
+def receipt_json(value):
+    return json.dumps(value,default=json_numpy,allow_nan=False,separators=(",",":"))
+
+def serialization_selftest():
+    example={"count":np.int64(240),"float":np.float64(.25),"flag":np.bool_(True),"arr":np.array([1,2],dtype=np.int64)}
+    assert json.loads(receipt_json(example))=={"count":240,"float":.25,"flag":True,"arr":[1,2]}
+    try:receipt_json({"bad":float("nan")})
+    except ValueError:pass
+    else:raise AssertionError("Nonfinite receipts accepted")
+
 def main():
+    serialization_selftest()
     root=Path("g2l_evidence/results_public/N6_G2L")
     with (root/"fresh_policies.csv").open(newline="") as f:raw=list(csv.DictReader(f))
     assert len(raw)==108
@@ -153,7 +172,7 @@ def main():
         p.update(pricing=r["pricing"],resolve_default=False,refi_fraction=refi,no_draw_month=no_draw)
         configs.append((r["id"]+f"-r{refi}-n{int(no_draw)}",p))
     assert len(configs)==324
-    records=[];errors=[];winners=[]
+    records=[];errors=[];winners=[];receipt_counts={"development":0,"fresh":0}
     with gzip.open(OUT/"monthly_and_vintages.jsonl.gz","wt") as trace:
         for stage,contexts in (("development",HOLDOUT_CONTEXTS+CONTEXTS+FRESH),("fresh",NEW)):
             jobs=configs if stage=="development" else winners
@@ -162,7 +181,8 @@ def main():
                     rs=[]
                     for i,c in enumerate(contexts):
                         z,rows,events=run(p,c);rs.append(z)
-                        trace.write(json.dumps(dict(stage=stage,id=ident,context=i,metrics=z,months=rows,events=events))+"\n")
+                        trace.write(receipt_json(dict(stage=stage,id=ident,context=i,metrics=z,months=rows,events=events))+"\n")
+                        receipt_counts[stage]+=1
                     a=judge(rs);records.append(dict(stage=stage,id=ident,**p,**a))
                     if stage=="development" and a["strict_pass"]:winners.append((ident,p))
                 except Exception as ex:errors.append(dict(stage=stage,id=ident,error=repr(ex)))
@@ -172,7 +192,8 @@ def main():
             w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
     fresh=[r for r in records if r["stage"]=="fresh"]
     verdict=dict(expected=324,development=sum(r["stage"]=="development" for r in records),development_pass=len(winners),fresh_completed=len(fresh),fresh_pass=sum(r["strict_pass"] for r in fresh),fresh_no_refinance_pass=sum(r["strict_pass"] and r["total_refinanced"]<1e-8 for r in fresh),fresh_no_draw_month_pass=sum(r["strict_pass"] and r["no_draw_month"] for r in fresh),errors=errors,original_N6=False,promotion="requires independent audit")
-    verdict["engineering"]=verdict["development"]==324 and len(fresh)==len(winners) and not errors
-    (OUT/"verdict.json").write_text(json.dumps(verdict,indent=2));print(verdict,flush=True)
+    verdict["receipt_counts"]=receipt_counts
+    verdict["engineering"]=verdict["development"]==324 and len(fresh)==len(winners) and not errors and receipt_counts=={"development":324*12,"fresh":len(winners)*4}
+    (OUT/"verdict.json").write_text(json.dumps(verdict,indent=2,default=json_numpy,allow_nan=False));print(verdict,flush=True)
     if not verdict["engineering"]:raise SystemExit(2)
 if __name__=="__main__":main()
