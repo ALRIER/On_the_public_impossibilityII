@@ -1,0 +1,17 @@
+{
+  "expected": 324,
+  "development": 324,
+  "development_pass": 162,
+  "fresh_completed": 162,
+  "fresh_pass": 162,
+  "fresh_no_refinance_pass": 162,
+  "fresh_no_draw_month_pass": 0,
+  "errors": [],
+  "original_N6": false,
+  "promotion": "requires independent audit",
+  "receipt_counts": {
+    "development": 3888,
+    "fresh": 648
+  },
+  "engineering": true
+}
