@@ -1,0 +1,82 @@
+name: N6 G2l-v3 correction54 PUBLIC system-wide cash origin and credit pause
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g2lv3-correction54.yml', 'runtime/tasks/n6_g2lv3_correction54.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bfcd7e4d250b1e90f8e16311d006568ba7f4ee65
+          path: evidence_checkout
+      - uses: actions/checkout@v4
+        with:
+          ref: 470f7cffa4e4fab781fabdc5f17011bcc544be1b
+          path: g2l_evidence
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ecf5b5e5b6d1a795ace5862c55c9e730634acf4
+          path: v2_evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3'
+      - name: Execute 54 interrupted configurations and fresh holdout
+        run: PYTHONPATH=runtime/tasks python runtime/tasks/n6_g2lv3_correction54.py
+      - name: Preserve all outputs and pinned source
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest=$(mktemp -d)
+          cp runtime/tasks/n6_g2{i,j,k,l}*.py "$dest/"
+          if [ -d outputs/n6_g2lv3_correction ]; then
+            for f in outputs/n6_g2lv3_correction/*; do
+              if [ "$(stat -c%s "$f")" -gt 20000000 ]; then
+                sha256sum "$f" | awk '{print $1}' > "$dest/$(basename "$f").original.sha256"
+                split -b 20m -d -a 4 "$f" "$dest/$(basename "$f").part-"
+              else
+                cp "$f" "$dest/"
+              fi
+            done
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "n6-g2lv3-correction54-evidence-${GITHUB_RUN_ID}"
+          mkdir -p results_public/N6_G2LV3_CORRECTION54
+          cp "$dest/"* results_public/N6_G2LV3_CORRECTION54/
+          (cd results_public/N6_G2LV3_CORRECTION54 && sha256sum * > SHA256SUMS.txt)
+          git add -f results_public/N6_G2LV3_CORRECTION54
+          git commit -m 'Archive G2l-v3 correction54 complete public evidence [skip ci]'
+          # Push incrementally to avoid a single oversized pack; verify remote ref.
+          branch="n6-g2lv3-correction54-evidence-${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}"
+          git reset --soft HEAD^
+          git reset
+          for f in results_public/N6_G2LV3_CORRECTION54/*; do
+            git add -f "$f"
+            git commit -m "Archive G2l-v3 correction54 $(basename "$f") [skip ci]"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:refs/heads/$branch"; then break; fi
+              sleep 5
+            done
+            test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
+          done
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
+          (cd results_public/N6_G2LV3_CORRECTION54 && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n6-g2lv3-correction54-evidence
+          path: outputs/n6_g2lv3_correction/
+          retention-days: 90
