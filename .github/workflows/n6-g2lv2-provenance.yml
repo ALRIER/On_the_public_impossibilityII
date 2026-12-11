@@ -2,7 +2,7 @@ name: N6 G2l-v2 PUBLIC cash provenance and bounded refinancing
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/n6-g2lv2-provenance.yml']
+    paths: ['.github/workflows/n6-g2lv2-provenance.yml', 'runtime/tasks/n6_g2lv2_provenance_refinance.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -55,7 +55,17 @@ jobs:
           (cd results_public/N6_G2LV2 && sha256sum * > SHA256SUMS.txt)
           git add -f results_public/N6_G2LV2
           git commit -m 'Archive G2l-v2 complete public evidence [skip ci]'
-          git push origin HEAD
+          # Push incrementally to avoid a single oversized pack; verify remote ref.
+          branch="n6-g2lv2-evidence-${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}"
+          git reset --soft HEAD^
+          git reset
+          for f in results_public/N6_G2LV2/*; do
+            git add -f "$f"
+            git commit -m "Archive G2l-v2 $(basename "$f") [skip ci]"
+            git push origin "HEAD:refs/heads/$branch"
+          done
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
+          (cd results_public/N6_G2LV2 && sha256sum -c SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
