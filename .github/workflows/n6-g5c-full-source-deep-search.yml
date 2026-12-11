@@ -1,0 +1,134 @@
+name: G5c deep full-source targeted stress search
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g5c-full-source-deep-search.yml']
+  workflow_dispatch:
+    inputs:
+      start:
+        description: 'First candidate rank (nonoverlapping with prior waves)'
+        type: number
+        default: 0
+      count:
+        description: 'Full-engine candidates in this wave'
+        type: number
+        default: 1280
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      START: ${{ inputs.start || 0 }}
+      COUNT: ${{ inputs.count || 1280 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ecf5b5e5b6d1a795ace5862c55c9e730634acf4
+          path: v2_evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - name: Verify exact source snapshot and compile extensions
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path("source_test3")
+          m=json.loads((root/"SNAPSHOT_MANIFEST.json").read_text())
+          for f in m["files"]:
+              b=(root/f["path"]).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==f["sha"],f["path"]
+          print("Exact source files verified:",len(m["files"]))
+          PY
+          python -m py_compile source_test3/code/stages/Test3/{test3_model_g5c_deep,n6_g5c_deep_bridge,n6_g5c_deep_search}.py
+      - name: Execute full source 120-month candidates
+        run: |
+          python source_test3/code/stages/Test3/n6_g5c_deep_search.py --start "$START" --count "$COUNT" --shard ${{ matrix.shard }} --shards 128 --seed-policies v2_evidence/results_public/N6_G2LV2/policies.csv --out outputs/g5c/${{ matrix.shard }}
+      - name: Commit all positive and negative evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          label=${{ matrix.shard }}
+          root=results_public/N6_G5C_DEEP_SEARCH/$label
+          mkdir -p "$root"
+          if [ -d "outputs/g5c/$label" ]; then cp outputs/g5c/"$label"/* "$root/"; fi
+          if [ ! -f "$root/verdict.json" ]; then echo 'Source execution did not reach verdict' > "$root/INCOMPLETE.txt"; fi
+          find "$root" -type f -size +40M -print0 | while IFS= read -r -d '' f; do
+            sha256sum "$f" | cut -d' ' -f1 > "$f.original.sha256"
+            split -b 20M -d -a 4 "$f" "$f.part-"
+            rm "$f"
+          done
+          (cd "$root"; sha256sum * > SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m "Archive full-source candidate receipts shard $label [skip ci]"
+          ref="refs/heads/n6-g5c-source-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$label"
+          git push origin "HEAD:$ref"
+          test "$(git ls-remote origin "$ref" | cut -f1)" = "$(git rev-parse HEAD)"
+  index:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      START: ${{ inputs.start || 0 }}
+      COUNT: ${{ inputs.count || 1280 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile all results and rank candidates using development only
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G5C_DEEP_SEARCH_INDEX
+          mkdir -p "$root"
+          for label in {0..127}; do
+            ref="refs/heads/n6-g5c-source-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$label"
+            if git fetch --depth=1 origin "$ref"; then
+              sha=$(git rev-parse FETCH_HEAD)
+              printf '%s %s %s\n' "$label" "$ref" "$sha" >> "$root/SHARDS.txt"
+              git show "$sha:results_public/N6_G5C_DEEP_SEARCH/$label/verdict.json" > "$root/$label.json" || true
+              git show "$sha:results_public/N6_G5C_DEEP_SEARCH/$label/summary.csv" > "$root/$label.csv" || true
+            fi
+          done
+          python - <<'PY'
+          import csv,json,os,pathlib,collections
+          p=pathlib.Path("results_public/N6_G5C_DEEP_SEARCH_INDEX")
+          rows=[];verdicts=[]
+          for i in range(128):
+              f=p/f"{i}.csv";v=p/f"{i}.json"
+              if f.exists() and f.stat().st_size:
+                  with f.open() as h:rows.extend(csv.DictReader(h))
+              if v.exists() and v.stat().st_size:verdicts.append(json.loads(v.read_text()))
+          grouped=collections.defaultdict(list)
+          for r in rows:grouped[r["config_id"]].append(r)
+          rank=[]
+          for ident,rr in grouped.items():
+              if len(rr)!=10 or len({(r["anchor"],r["seed"],r["scenario"]) for r in rr})!=10:continue
+              f=lambda k:min(float(r[k]) for r in rr)
+              rank.append(dict(config_id=ident,rank=rr[0]["rank"],g2_policy=rr[0]["g2_policy"],worst_production=f("production_ratio"),worst_consumption=f("consumption_ratio"),worst_net_output=f("net_output_ratio"),worst_income_coverage=f("income_coverage"),worst_spending_coverage=f("spending_coverage"),worst_margin=f("min_margin"),worst_month_production=f("worst_month_production_ratio"),zero_output_months=sum(int(r["zero_output_months"]) for r in rr),worst_real_demand_coverage=f("real_demand_coverage"),max_overdue=max(float(r["max_overdue"]) for r in rr),max_accounting_residual=max(float(r["accounting_residual"]) for r in rr),strict_both=int(all(r["strict_pass"]=="1" for r in rr))))
+          rank.sort(key=lambda r:(-r["strict_both"],r["zero_output_months"],-min(r["worst_production"],r["worst_consumption"]),-r["worst_month_production"],-r["worst_income_coverage"],r["max_overdue"],r["config_id"]))
+          if rank:
+              with (p/"candidate_ranking.csv").open("w",newline="") as h:
+                  w=csv.DictWriter(h,fieldnames=list(rank[0]));w.writeheader();w.writerows(rank)
+          expected=int(os.environ["COUNT"])
+          ids=[(r["config_id"],r["anchor"],r["seed"],r["scenario"]) for r in rows]
+          engineering=len(verdicts)==128 and all(v["engineering"] for v in verdicts) and len(rank)==expected and len(rows)==10*expected and len(set(ids))==len(ids)
+          v=dict(grid_size=verdicts[0]["grid_size"] if verdicts else None,start=int(os.environ["START"]),expected_candidates=expected,completed_candidates=len(rank),expected_trajectories=10*expected,completed_trajectories=len(rows),strict_candidates=sum(r["strict_both"] for r in rank),zero_collapse_candidates=sum(r["zero_output_months"]==0 for r in rank),all_contexts_production90=sum(r["worst_production"]>=.9 for r in rank),engineering=engineering,top10=rank[:10],scientific_certification=False,holdout_confirmation_pending=True,scope="actual source engine, development contexts only")
+          (p/"consolidated.json").write_text(json.dumps(v,indent=2));print(json.dumps(v,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m 'Index full-source candidate search results [skip ci]'
+          git push origin "HEAD:refs/heads/n6-g5c-source-index-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python -c 'import json; assert json.load(open("results_public/N6_G5C_DEEP_SEARCH_INDEX/consolidated.json"))["engineering"]'
