@@ -96,9 +96,48 @@ class Forensic(Pilot):
         self.last_diag=diag
         return dict(month=self.period,production=float(q.sum()/X.sum()),real_final_consumption=float(final.sum()/F.sum()),nominal_paid_wages=float(paid.sum()),nominal_paid_final=float(final@self.price),mean_price=float(self.price.mean()),min_nominal_margin=float(margin.min()),employment=float(self.workforce.mean()),payment_hhi=float((sh**2).sum()),supplier_units=float(ships.sum()),cash_residual=cash,goods_residual=goods,seller_residual=seller,sector_output=q.tolist(),sector_consumption=final.tolist(),sector_cash=self.firms.tolist(),household_cash=self.household,physical_value_added=float(q.sum()-consumed.sum()),**diag)
     def step(self):
-        # Parent G3 waterfall uses equilibrium-sized reserve. Its prefinance
-        # calculation is retained identically across the factorial arms.
-        return super().step()
+        # Preserve all positive vintage balances, including sub-1e-10
+        # residuals. Repeated invoice-level rounding otherwise silently
+        # deletes debt balances in the parent waterfall on dense networks.
+        self.flow_by_kind={};self.supplier_matrix[:]=0.;self._inside_month=True
+        p,w=self.prices_and_wages()
+        cap=np.divide(self.stock,A,out=np.full_like(A,np.inf),where=A>0)
+        q=np.maximum(0.,np.minimum(X,np.min(cap,axis=0)))
+        if self.shock and 13<=self.period+1<=18:q[self.shock_sector]*=.6
+        need=np.maximum(q*(w+A.T@p)-self.firms,0.)
+        self._prefunding=True
+        for a in range(N):self.new_precredit+=self.borrow(a,float(need[a]*self.policy["prefinance_fraction"]))
+        self._prefunding=False
+        row=self.physical_step()
+        w=self.wage0*(1+(.35 if self.policy["wage_index"] else 0.)*max(float(self.price.mean())-1,0.))
+        reserve=X*(A.T@self.price+w)*self.policy["reserve_ratio"]
+        eligible=(1,2)
+        origin=np.zeros(2)
+        for a in range(N):
+            debt=self.loans[a]+self.invoice_loans[a]
+            available=lambda:float(sum(max(float(self.tags[a,z]),0.) for z in eligible))
+            interest=min(max(self.firms[a]-reserve[a],0.),.003*debt,available())
+            self.transfer(a,None,interest,"interest",eligible);self.metrics["interest_paid"]+=interest
+            for vintage in sorted(self.vintages[a],key=lambda v:v["due"]):
+                age=max(0,self.period-vintage["month"])
+                target=max(0.,vintage["amount"]-vintage["original"]*max(0.,1-age/24),vintage["amount"]*self.policy["surplus_repay_fraction"])
+                floor=reserve[a]*(1-self.policy["reserve_release"] if vintage["due"]<=self.period else 1.)
+                amount=max(0.,min(vintage["amount"],target,max(self.firms[a]-floor,0.),available()))
+                origin+=self.transfer(a,None,amount,"principal",eligible)
+                vintage["amount"]-=amount
+                (self.invoice_loans if vintage["restricted"] else self.loans)[a]-=amount
+                self.metrics["loans_repaid"]+=amount
+            self.vintages[a]=[v for v in self.vintages[a] if v["amount"]>0.]
+        self.paid_origin+=origin
+        overdue=sum(v["amount"] for vs in self.vintages for v in vs if v["due"]<=self.period)
+        self.highest_overdue=max(self.highest_overdue,overdue)
+        debt=float(self.loans.sum()+self.invoice_loans.sum())
+        vint=sum(v["amount"] for vs in self.vintages for v in vs)
+        r1=abs(debt-vint);r2=abs(debt-self.gross_issued+self.metrics["loans_repaid"])
+        assert max(r1,r2)<1e-8,("debt identity",self.period,r1,r2,debt,vint,self.gross_issued,self.metrics["loans_repaid"])
+        self._inside_month=False;self.check();self.events.clear()
+        row.update(debt=debt,overdue=overdue,bank_equity=self.equity(),bank_capital_ratio=self.min_ratio,opening_origin_repaid=float(origin[0]),credit_origin_repaid=float(origin[1]),origin_balances=self.tags.tolist(),retired_origins=self.retired.tolist(),origin_flow={k:v.tolist() for k,v in self.flow_by_kind.items()},tag_residual=self.max_tag_residual,origin_residual=self.max_origin_residual,funding_residual=self.max_funding_residual,debt_vintage_residual=r1,debt_flow_residual=r2,sector_cash=self.firms.tolist(),sector_debt=(self.loans+self.invoice_loans).tolist(),household_cash=self.household)
+        return row
 def main():
     pa=argparse.ArgumentParser();pa.add_argument("--network",required=True);pa.add_argument("--shock",type=int,required=True);pa.add_argument("--policy",type=int,required=True);args=pa.parse_args()
     P=network(args.network)
