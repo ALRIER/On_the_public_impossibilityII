@@ -26,10 +26,22 @@ jobs:
         with:
           ref: 0ecf5b5e5b6d1a795ace5862c55c9e730634acf4
           path: v2_evidence
+      - uses: actions/checkout@v4
+        with:
+          ref: bfcd7e4d250b1e90f8e16311d006568ba7f4ee65
+          path: evidence_checkout
+      - uses: actions/checkout@v4
+        with:
+          ref: 470f7cffa4e4fab781fabdc5f17011bcc544be1b
+          path: g2l_evidence
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install 'numpy>=1.26,<3' 'scipy>=1.11,<2'
+      - name: Verify pinned dependency and import preflight
+        run: |
+          test -s evidence_checkout/results_public/N6_G2K_PUBLIC_EXANTE_PROCUREMENT/all273_longrun/G2K_ALL_273_ACTUAL_240_MONTH_POLICIES.csv
+          python -c 'import n6_g3_104sector_matched_pilot as p; assert len(p.candidates("v2_evidence/results_public/N6_G2LV2/policies.csv")) == 9'
       - name: Run matched public source-matrix pilot
         run: python runtime/tasks/n6_g3_104sector_matched_pilot.py --network ${{ matrix.network }} --shock ${{ matrix.shock }}
       - name: Permanent Git evidence per matched shard
