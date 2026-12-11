@@ -1,0 +1,13 @@
+{
+  "grid_size": 11337408,
+  "assigned_candidates": 4,
+  "expected_trajectories": 8,
+  "completed": 8,
+  "errors": [],
+  "strict_pass": 0,
+  "engineering": true,
+  "scientific_certification": false,
+  "neutral_parity": 0.0,
+  "elapsed_seconds": 8.782886405,
+  "scope": "full source Test3 104 sectors, 120-month development contexts; original source unchanged; independent external confirmation pending"
+}
