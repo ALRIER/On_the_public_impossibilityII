@@ -1,0 +1,96 @@
+name: N6 G3 public 104-sector matched mechanism pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g3-104sector-matched-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pilot:
+    strategy:
+      fail-fast: false
+      matrix:
+        network: [inherited, reconstructed_00, reconstructed_31]
+        shock: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      PYTHONPATH: .:runtime/tasks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ecf5b5e5b6d1a795ace5862c55c9e730634acf4
+          path: v2_evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'scipy>=1.11,<2'
+      - name: Run matched public source-matrix pilot
+        run: python runtime/tasks/n6_g3_104sector_matched_pilot.py --network ${{ matrix.network }} --shock ${{ matrix.shock }}
+      - name: Permanent Git evidence per matched shard
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          label="${{ matrix.network }}_${{ matrix.shock }}"
+          src="outputs/g3_pilot/$label"
+          root="results_public/N6_G3_104_PILOT/$label"
+          mkdir -p "$root"
+          cp runtime/tasks/n6_g3_104sector_matched_pilot.py runtime/tasks/n6_g2lv3_correction54.py "$root/"
+          if [ -d "$src" ]; then cp "$src/"* "$root/"; fi
+          (cd "$root"; sha256sum * > SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m "Archive G3 pilot $label [skip ci]"
+          ref="refs/heads/n6-g3-104-pilot-${GITHUB_RUN_ID}-$label"
+          git push origin "HEAD:$ref"
+          test "$(git ls-remote origin "$ref" | cut -f1)" = "$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-pilot-${{ matrix.network }}-${{ matrix.shock }}
+          path: outputs/g3_pilot/
+          retention-days: 90
+  index:
+    needs: pilot
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consolidate permanent shard refs and results
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results_public/N6_G3_104_PILOT_INDEX
+          root=results_public/N6_G3_104_PILOT_INDEX
+          for net in inherited reconstructed_00 reconstructed_31; do
+            for shock in 0 1; do
+              label="${net}_${shock}"
+              ref="refs/heads/n6-g3-104-pilot-${GITHUB_RUN_ID}-$label"
+              git fetch --depth=1 origin "$ref"
+              sha=$(git rev-parse FETCH_HEAD)
+              printf '%s %s %s\n' "$label" "$ref" "$sha" >> "$root/SHARDS.txt"
+              git show "$sha:results_public/N6_G3_104_PILOT/$label/verdict.json" > "$root/$label.json" || true
+            done
+          done
+          python - <<'PY'
+          import pathlib,json
+          p=pathlib.Path("results_public/N6_G3_104_PILOT_INDEX")
+          rows=[];errors=[]
+          for f in p.glob("*.json"):
+              try:rows.append(json.loads(f.read_text()))
+              except Exception as e:errors.append(str(f))
+          v=dict(expected_trajectories=108,completed=sum(r["completed"] for r in rows),matched_pairs=sum(r["pairs"] for r in rows),shards=len(rows),engineering=len(rows)==6 and all(r["engineering"] for r in rows) and not errors,source_original_certified=False,errors=errors)
+          (p/"consolidated.json").write_text(json.dumps(v,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m 'Index G3 source-matrix pilot [skip ci]'
+          git push origin "HEAD:refs/heads/n6-g3-104-pilot-index-${GITHUB_RUN_ID}"
