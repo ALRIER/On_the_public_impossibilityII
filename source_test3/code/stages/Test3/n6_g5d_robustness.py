@@ -172,7 +172,7 @@ def main():
     if rows:
       with (a.out/"summary.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-    verdict=dict(grid_size=total,assigned_candidates=len(jobs),expected_trajectories=len(jobs)*len(contexts),completed=len(rows),errors=errors,strict_pass=sum(r["strict_pass"] for r in rows),engineering=len(rows)==len(jobs)*len(DEVELOPMENT) and not errors,scientific_certification=False,neutral_parity=parity,elapsed_seconds=time.monotonic()-t0,scope="full source Test3 104 sectors, 240-month independent robustness contexts; original source unchanged; independent external confirmation pending")
+    verdict=dict(grid_size=total,assigned_candidates=len(jobs),expected_trajectories=len(jobs)*len(contexts),completed=len(rows),errors=errors,strict_pass=sum(r["strict_pass"] for r in rows),engineering=len(rows)==len(jobs)*len(contexts) and not errors,scientific_certification=False,neutral_parity=parity,elapsed_seconds=time.monotonic()-t0,scope="full source Test3 104 sectors, 240-month independent robustness contexts; original source unchanged; independent external confirmation pending")
     (a.out/"verdict.json").write_text(json.dumps(verdict,indent=2,allow_nan=False));print(json.dumps(verdict,indent=2),flush=True)
     if not verdict["engineering"]:raise SystemExit(2)
 if __name__=="__main__":main()
