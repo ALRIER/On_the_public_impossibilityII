@@ -46,7 +46,7 @@ jobs:
           print("Exact source files verified:",len(m["files"]))
           PY
           python -m py_compile source_test3/code/stages/Test3/{test3_model_g5c_deep,n6_g5c_deep_bridge,n6_g5d_robustness}.py
-      - name: Execute full source 240-month candidates
+      - name: Execute corrected full source 240-month candidates
         run: |
           python source_test3/code/stages/Test3/n6_g5d_robustness.py --start "$START" --count "$COUNT" --shard ${{ matrix.shard }} --shards 20 --seed-policies v2_evidence/results_public/N6_G2LV2/policies.csv --out outputs/g5d/${{ matrix.shard }}
       - name: Commit all positive and negative evidence
@@ -116,7 +116,7 @@ jobs:
                   w=csv.DictWriter(h,fieldnames=list(rank[0]));w.writeheader();w.writerows(rank)
           expected=int(os.environ["COUNT"])
           ids=[(r["config_id"],r["anchor"],r["seed"],r["scenario"]) for r in rows]
-          engineering=len(verdicts)==20 and all(v["engineering"] for v in verdicts) and len(rank)==expected and len(rows)==20*expected and len(set(ids))==len(ids)
+          engineering=len(verdicts)==20 and all(v["engineering"] and v["completed"]==v["expected_trajectories"]==5 and not v["errors"] for v in verdicts) and len(rank)==expected and len(rows)==20*expected and len(set(ids))==len(ids)
           v=dict(grid_size=verdicts[0]["grid_size"] if verdicts else None,start=int(os.environ["START"]),expected_candidates=expected,completed_candidates=len(rank),expected_trajectories=20*expected,completed_trajectories=len(rows),strict_candidates=sum(r["strict_both"] for r in rank),zero_collapse_candidates=sum(r["zero_output_months"]==0 for r in rank),all_contexts_production90=sum(r["worst_production"]>=.9 for r in rank),engineering=engineering,top10=rank[:10],scientific_certification=False,holdout_confirmation_pending=True,scope="actual source engine, independent robustness contexts only")
           (p/"consolidated.json").write_text(json.dumps(v,indent=2));print(json.dumps(v,indent=2))
           PY
