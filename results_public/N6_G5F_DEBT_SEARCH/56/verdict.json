@@ -1,0 +1,13 @@
+{
+  "grid_size": 120795955200,
+  "assigned_candidates": 12,
+  "expected_trajectories": 24,
+  "completed": 24,
+  "errors": [],
+  "strict_pass": 2,
+  "engineering": true,
+  "scientific_certification": false,
+  "neutral_parity": 0.0,
+  "elapsed_seconds": 2543.463013773,
+  "scope": "full source Test3 104 sectors, 240-month G5f debt development contexts; original source unchanged; independent external confirmation pending"
+}
