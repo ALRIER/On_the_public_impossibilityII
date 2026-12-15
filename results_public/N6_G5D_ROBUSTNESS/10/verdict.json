@@ -1,0 +1,13 @@
+{
+  "grid_size": 2125764,
+  "assigned_candidates": 5,
+  "expected_trajectories": 5,
+  "completed": 5,
+  "errors": [],
+  "strict_pass": 0,
+  "engineering": false,
+  "scientific_certification": false,
+  "neutral_parity": 0.0,
+  "elapsed_seconds": 370.504796199,
+  "scope": "full source Test3 104 sectors, 240-month independent robustness contexts; original source unchanged; independent external confirmation pending"
+}
