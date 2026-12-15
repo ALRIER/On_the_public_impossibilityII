@@ -1,0 +1,16 @@
+{
+  "grid_size": 2125764,
+  "start": 0,
+  "expected_candidates": 5,
+  "completed_candidates": 0,
+  "expected_trajectories": 100,
+  "completed_trajectories": 55,
+  "strict_candidates": 0,
+  "zero_collapse_candidates": 0,
+  "all_contexts_production90": 0,
+  "engineering": false,
+  "top10": [],
+  "scientific_certification": false,
+  "holdout_confirmation_pending": true,
+  "scope": "actual source engine, independent robustness contexts only"
+}
