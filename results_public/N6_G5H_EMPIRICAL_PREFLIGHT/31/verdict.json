@@ -1,0 +1,10 @@
+{
+  "config_id": 587,
+  "completed": 8,
+  "expected": 8,
+  "engineering": true,
+  "holdout_opened": false,
+  "full_optimizer_executed": false,
+  "scientific_certification": false,
+  "scope": "calibration-only measurement audit; proxy objective is diagnostic, not final model selection"
+}
