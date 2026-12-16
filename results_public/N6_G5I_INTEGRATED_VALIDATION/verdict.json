@@ -1,0 +1,17 @@
+{
+  "candidate": 363,
+  "anchor": 7,
+  "canonical_adjudication": "FAIL",
+  "identification_rank": 9,
+  "identification_condition": null,
+  "validation_pass": 38,
+  "validation_total": 49,
+  "fidelity_pass": 9,
+  "fidelity_total": 9,
+  "economic_pass": 24,
+  "replicates": 24,
+  "full_optimizer_executed": false,
+  "scientific_certification": false,
+  "canonical_promotion": false,
+  "scope": "anchor-frozen diagnostic validation; original empirical thresholds; no full optimization; value-added and payments measurement equivalence still requires audit"
+}

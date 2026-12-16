@@ -1,0 +1,10 @@
+check_id,check_name,status
+T3-01,joint calibration pipeline executed,PASS
+T3-02,no independent-validation target entered fitting,PASS
+T3-03,independent-validation adapter complete,PASS
+T3-04,minimum independent-validation pass share,FAIL
+T3-05,all separate-source validation targets pass,FAIL
+T3-06,all implementation-fidelity checks pass,PASS
+T3-07,all evaluated simulation states finite,PASS
+T3-08,joint parameter system full-rank identified,FAIL
+T3-09,all frozen calibration evidence accounted for,PASS
