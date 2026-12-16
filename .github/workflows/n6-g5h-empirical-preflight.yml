@@ -1,0 +1,111 @@
+name: G5h empirical recertification calibration and measurement audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g5h-empirical-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: g5h-empirical-preflight
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ecf5b5e5b6d1a795ace5862c55c9e730634acf4
+          path: v2_evidence
+      - uses: actions/checkout@v4
+        with:
+          ref: 5337a605896fd8d9adad0c74d27a6a71e482df05
+          path: g5g_evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - name: Verify frozen source snapshot and compile audit
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path("source_test3")
+          for f in json.loads((root/"SNAPSHOT_MANIFEST.json").read_text())["files"]:
+              b=(root/f["path"]).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==f["sha"],f["path"]
+          PY
+          python -m py_compile source_test3/code/stages/Test3/{test3_model_g5h_measurement,n6_g5h_measurement_bridge,n6_g5h_empirical_preflight}.py
+      - name: Calibration-only audit, no independent validation
+        run: |
+          python source_test3/code/stages/Test3/n6_g5h_empirical_preflight.py --shard ${{ matrix.shard }} --seed-policies v2_evidence/results_public/N6_G2LV2/policies.csv --out outputs/g5h/${{ matrix.shard }}
+      - name: Archive candidate measurements
+        if: always()
+        run: |
+          set -euo pipefail
+          label=${{ matrix.shard }}
+          root=results_public/N6_G5H_EMPIRICAL_PREFLIGHT/$label
+          mkdir -p "$root"
+          if [ -d "outputs/g5h/$label" ]; then cp outputs/g5h/"$label"/* "$root/"; fi
+          if [ ! -f "$root/verdict.json" ]; then echo 'Audit incomplete' > "$root/INCOMPLETE.txt"; fi
+          (cd "$root"; sha256sum * > SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m "Archive empirical preflight shard $label [skip ci]"
+          git push origin "HEAD:refs/heads/n6-g5h-source-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$label"
+  index:
+    needs: audit
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consolidate all calibration and measurement diagnostics without using holdouts
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G5H_EMPIRICAL_PREFLIGHT_INDEX
+          mkdir -p "$root"
+          for label in {0..172}; do
+            ref="refs/heads/n6-g5h-source-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$label"
+            if git fetch --depth=1 origin "$ref"; then
+              sha=$(git rev-parse FETCH_HEAD)
+              printf '%s %s %s\n' "$label" "$ref" "$sha" >> "$root/SHARDS.txt"
+              for f in verdict.json summary.csv calibration_diagnostics.csv payment_measurement.csv; do
+                git show "$sha:results_public/N6_G5H_EMPIRICAL_PREFLIGHT/$label/$f" > "$root/$label.$f" || true
+              done
+            fi
+          done
+          python - <<'PY'
+          import csv,json,pathlib
+          p=pathlib.Path("results_public/N6_G5H_EMPIRICAL_PREFLIGHT_INDEX")
+          verdicts=[];rows=[]
+          for i in range(173):
+              v=p/f"{i}.verdict.json"; f=p/f"{i}.summary.csv"
+              if v.exists() and v.stat().st_size:verdicts.append(json.loads(v.read_text()))
+              if f.exists() and f.stat().st_size:
+                  with f.open() as h:rows.extend(csv.DictReader(h))
+          ids={(r["config_id"],r["anchor"]) for r in rows}
+          ok=len(verdicts)==173 and len(rows)==len(ids)==1384 and len({r["config_id"] for r in rows})==173 and all(v["engineering"] and v["completed"]==8 and not v["holdout_opened"] for v in verdicts)
+          if rows:
+              with (p/"all_anchor_diagnostics.csv").open("w",newline="") as h:
+                  w=csv.DictWriter(h,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          result=dict(expected_candidates=173,completed_candidates=len({v["config_id"] for v in verdicts if v["engineering"]}),expected_anchor_evaluations=1384,completed_anchor_evaluations=len(rows),engineering=ok,holdout_opened=False,full_optimizer_executed=False,scientific_certification=False,scope="calibration-only measurement audit; no selection based on independent validation")
+          (p/"consolidated.json").write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m 'Index G5h empirical measurement audit [skip ci]'
+          git push origin "HEAD:refs/heads/n6-g5h-source-index-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python -c 'import json; assert json.load(open("results_public/N6_G5H_EMPIRICAL_PREFLIGHT_INDEX/consolidated.json"))["engineering"]'
