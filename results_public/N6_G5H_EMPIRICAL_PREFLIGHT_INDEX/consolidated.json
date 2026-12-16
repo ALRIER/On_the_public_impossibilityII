@@ -1,0 +1,11 @@
+{
+  "expected_candidates": 173,
+  "completed_candidates": 173,
+  "expected_anchor_evaluations": 1384,
+  "completed_anchor_evaluations": 1384,
+  "engineering": true,
+  "holdout_opened": false,
+  "full_optimizer_executed": false,
+  "scientific_certification": false,
+  "scope": "calibration-only measurement audit; no selection based on independent validation"
+}
