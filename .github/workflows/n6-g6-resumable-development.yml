@@ -1,0 +1,99 @@
+name: G6 resumable development search
+on:
+  workflow_dispatch:
+    inputs:
+      continue_automatically:
+        description: Continue bounded development batches until certification or an engineering error
+        type: boolean
+        default: false
+      pilot_index:
+        description: Verified pilot index commit or branch
+        required: true
+        type: string
+        default: n6-g6-pilot-index-50104273795-1
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: g6-resumable-development
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+      PILOT_INDEX: ${{ inputs.pilot_index }}
+      AUTO: ${{ inputs.continue_automatically }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 5350ffd0abde8710d05a97e82c855f09ac992d8f
+          path: recovered
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - name: Restore verified state or bootstrap from real pilot
+        run: |
+          set -euo pipefail
+          mkdir -p previous
+          if git ls-remote --exit-code origin refs/heads/n6-g6-development-state >/dev/null; then
+            git fetch --depth=1 origin refs/heads/n6-g6-development-state
+            git show FETCH_HEAD:results_public/N6_G6_DEVELOPMENT/history.jsonl > previous/history.jsonl
+            git show FETCH_HEAD:results_public/N6_G6_DEVELOPMENT/confirmation.jsonl > previous/confirmation.jsonl
+            git show FETCH_HEAD:results_public/N6_G6_DEVELOPMENT/queue.json > previous/queue.json
+            git show FETCH_HEAD:results_public/N6_G6_DEVELOPMENT/verdict.json > previous/verdict.json
+            git show FETCH_HEAD:results_public/N6_G6_DEVELOPMENT/SHA256SUMS.txt > previous/SHA256SUMS.txt
+            (cd previous; sha256sum -c SHA256SUMS.txt)
+          else
+            git fetch --depth=1 origin "$PILOT_INDEX"
+            git show FETCH_HEAD:results_public/N6_G6_PRODUCTION_PILOT_INDEX/verdict.json > previous/pilot.json
+            git show FETCH_HEAD:results_public/N6_G6_PRODUCTION_PILOT_INDEX/history.json > previous/pilot_history.json
+            python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("previous")
+          assert json.loads((p/"pilot.json").read_text())["engineering"]
+          rows=json.loads((p/"pilot_history.json").read_text())
+          assert len(rows)==16 and not any("error" in r for r in rows)
+          (p/"history.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
+          (p/"confirmation.jsonl").write_text("")
+          (p/"queue.json").write_text("[]")
+          (p/"verdict.json").write_text('{"batch":0,"stop_discovery":false}')
+          PY
+          fi
+          python - <<'PY'
+          import json,os
+          v=json.load(open("previous/verdict.json"))
+          assert not v.get("stop_discovery"),"Already certified; no further search"
+          with open(os.environ["GITHUB_ENV"],"a") as f:f.write("BATCH="+str(v["batch"]+1)+"\n")
+          PY
+      - name: Bounded adaptive development
+        run: |
+          timeout --signal=TERM --kill-after=60s 210m python source_test3/code/stages/Test3/n6_g6_adaptive_search.py --registry recovered/results_public/N6_G6_HISTORICAL_RECOVERY/registry.json --previous previous --out results_public/N6_G6_DEVELOPMENT --batch "$BATCH" --count 8 --soft-seconds 12600
+      - name: Archive immutable batch and advance verified state
+        if: success()
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G6_DEVELOPMENT
+          (cd "$root"; sha256sum history.jsonl confirmation.jsonl queue.json verdict.json > SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m "Archive G6 development batch $BATCH [skip ci]"
+          git push origin "HEAD:refs/heads/n6-g6-development-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push --force-with-lease=refs/heads/n6-g6-development-state:$(git ls-remote origin refs/heads/n6-g6-development-state | cut -f1) origin HEAD:refs/heads/n6-g6-development-state
+      - name: Continue only on clean checkpoint
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,subprocess
+          v=json.load(open("results_public/N6_G6_DEVELOPMENT/verdict.json"))
+          if os.environ["AUTO"]=="true" and not v["stop_discovery"] and not v["errors"]:
+              subprocess.run(["gh","workflow","run","n6-g6-resumable-development.yml","--ref","main","-f","continue_automatically=true","-f","pilot_index="+os.environ["PILOT_INDEX"]],check=True)
+          PY
