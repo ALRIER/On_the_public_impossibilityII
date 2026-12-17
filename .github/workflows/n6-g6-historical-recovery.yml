@@ -1,0 +1,57 @@
+name: G6 historical recovery and matrix verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g6-historical-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ecf5b5e5b6d1a795ace5862c55c9e730634acf4
+          path: credit_evidence
+      - uses: actions/checkout@v4
+        with:
+          ref: a2a80f38a13c9cb40ae2cc90d9ffe81e16b2f522
+          path: production_evidence
+      - uses: actions/checkout@v4
+        with:
+          ref: 5337a605896fd8d9adad0c74d27a6a71e482df05
+          path: debt_evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - name: Recover actual historical controls and generate unique complete configurations
+        run: |
+          python source_test3/code/stages/Test3/n6_g6_historical_matrix.py --credit credit_evidence/results_public/N6_G2LV2/policies.csv --production production_evidence/results_public/N6_G5C_DEEP_SEARCH_INDEX/candidate_ranking.csv --debt debt_evidence/results_public/N6_G5G_DEBT_SEARCH_INDEX/candidate_ranking.csv --out results_public/N6_G6_HISTORICAL_RECOVERY --count 1024
+          python - <<'PY'
+          import pathlib,json
+          p=pathlib.Path("results_public/N6_G6_HISTORICAL_RECOVERY")
+          r=json.loads((p/"registry.json").read_text())
+          rows=[json.loads(x) for x in (p/"candidates.jsonl").read_text().splitlines()]
+          assert len(rows)==len({x["configuration_id"] for x in rows})==1024
+          assert all(len({c["seed"] for c in x["contexts"]})==10 for x in rows)
+          assert all(set(x["provenance"])==set(r["axes"]) for x in rows)
+          verdict=dict(registry_verified=True,dimensions=r["sizes"],total=r["total"],generated=len(rows),under_eight={k:v for k,v in r["sizes"].items() if v<8},simulations_executed=0,ml_trained=False,scientific_certification=False,limitations=r["limitations"])
+          (p/"verdict.json").write_text(json.dumps(verdict,indent=2))
+          print(json.dumps(verdict,indent=2))
+          PY
+      - name: Preserve registry and candidate manifest
+        if: always()
+        run: |
+          root=results_public/N6_G6_HISTORICAL_RECOVERY
+          mkdir -p "$root"
+          if [ ! -f "$root/verdict.json" ]; then echo 'Recovery incomplete' > "$root/INCOMPLETE.txt"; fi
+          (cd "$root"; sha256sum * > SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m 'Archive G6 historical recovery registry [skip ci]'
+          git push origin "HEAD:refs/heads/n6-g6-recovery-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
