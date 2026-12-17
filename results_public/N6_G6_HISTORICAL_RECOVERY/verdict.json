@@ -1,0 +1,34 @@
+{
+  "registry_verified": true,
+  "dimensions": {
+    "production": 8,
+    "inventory": 8,
+    "firm_cash": 3,
+    "investment": 2,
+    "credit": 8,
+    "debt": 8,
+    "prices": 8,
+    "labor": 6,
+    "household_feedback": 2,
+    "liquidity_route": 8,
+    "macro_parameters": 8,
+    "payment_network": 8
+  },
+  "total": 1207959552,
+  "generated": 1024,
+  "under_eight": {
+    "firm_cash": 3,
+    "investment": 2,
+    "labor": 6,
+    "household_feedback": 2
+  },
+  "simulations_executed": 0,
+  "ml_trained": false,
+  "scientific_certification": false,
+  "limitations": [
+    "Projected alternatives are not independently certified.",
+    "Fewer than eight distinct recovered levels in some branches; no padding.",
+    "Shock contexts are stress tests, not alternative solutions; shock-process mechanisms and earlier household alternatives still need recovery.",
+    "No full G6 certification or automatic stopping controller in this generator."
+  ]
+}
