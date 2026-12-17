@@ -1,5 +1,8 @@
 name: G6 resumable development search
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g6-resumable-development.yml']
   workflow_dispatch:
     inputs:
       continue_automatically:
@@ -26,8 +29,8 @@ jobs:
       OMP_NUM_THREADS: '1'
       PYTHONUNBUFFERED: '1'
       GH_TOKEN: ${{ github.token }}
-      PILOT_INDEX: ${{ inputs.pilot_index }}
-      AUTO: ${{ inputs.continue_automatically }}
+      PILOT_INDEX: ${{ inputs.pilot_index || 'n6-g6-pilot-index-50104273795-1' }}
+      AUTO: ${{ github.event_name == 'push' || inputs.continue_automatically }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
