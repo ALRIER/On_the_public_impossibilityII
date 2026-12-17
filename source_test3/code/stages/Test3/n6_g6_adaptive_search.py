@@ -8,6 +8,7 @@ import numpy as np
 from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.feature_extraction import DictVectorizer
 from n6_g6_historical_matrix import candidate,canon,ROOT
+from n6_g6_certification import decision as certification_decision
 from stages.Test3 import calibration as cal
 from stages.Test3.test3_model import simulate as baseline,PARAMETER_ORDER
 from stages.Test3.test3_model_g5h_measurement import simulate as engine
@@ -121,8 +122,7 @@ def main():
     def pending():return [r for r in history if r["development_pass"] and r["id"] not in {v["id"] for v in verified}]
     def successes():return sum(r["development_pass"] for r in verified)
     # No certificate adapter is installed: fail closed, never promote fresh-seed passes.
-    certified_ids=set()
-    def certified():return len(certified_ids)
+    def certified():return certification_decision(history,verified)["certified"]
     def evaluate(c,confirm=False):
         try:return assess(c,confirm,len(verified) if confirm else 0)
         except Exception as e:
