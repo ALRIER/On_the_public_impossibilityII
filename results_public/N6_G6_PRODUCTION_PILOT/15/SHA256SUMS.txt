@@ -1,0 +1,2 @@
+a686d3ab6293bf1b1679e368da6ba0f4c43f5d675e362e8ac8d22097e8b676d5  candidate.json
+f931224e7bfec8ca48dec398f321eeebbb019cc6fa76aa65a14c82c7456c5dca  result.json
