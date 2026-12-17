@@ -15,6 +15,7 @@ from stages.Test3.test3_model_g5h_measurement import simulate as engine
 from stages.Test3.test3_data import io_matrix,target_rows
 from stages.Test3.run_test3 import load_config
 from stages.Test3.validation import evaluate_validation,evaluate_fidelity
+from stages.Test3.adjudication import adjudicate
 from stages.Test3.n4_coupled_payment import read_csv,STRUCTURES_FILE,original_network,prepare_networks,scenario,settings_for
 from stages.Test3.network_structural_closure import moments_from_payment_matrix
 CFG=load_config("remediation_cycle_14","B")
@@ -61,7 +62,8 @@ def assess(c,confirm=False,seed_block=0):
         sc=("none","mild","severe","alt_source","no_labor","half_exposure")[j%6];pause=j%2==1
         z=run(c,seed,sc,pause);b=run(c,seed,sc,pause,reference=True)
         econ.append(bool(economic(z,b,pause)));stress.append(z)
-    val=evaluate_validation(ms[0],ms);fid=evaluate_fidelity(ms[0],ms)
+    qlo=float(CFG["validation"]["model_interval_lower_quantile"]);qhi=float(CFG["validation"]["model_interval_upper_quantile"])
+    val=evaluate_validation(ms[0],ms,qlo,qhi);fid=evaluate_fidelity(ms[0],ms,qlo,qhi)
     calibration={k:float(t["tolerance_lower"])<=float(np.mean([m[k] for m in ms]))<=float(t["tolerance_upper"]) for k,t in TARGETS.items()}
     separate=[r for r in val if r.get("independence_level")=="SEPARATE_SOURCE"]
     passes=sum(r["status"]=="PASS" for r in val)
@@ -74,7 +76,10 @@ def assess(c,confirm=False,seed_block=0):
     finally:cal.simulate=old
     gates=dict(economic=all(econ),calibration=all(calibration.values()),coverage=all(x["accounted"]=="true" for x in cal.calibration_coverage()),validation=len(val)==49 and passes>=40,separate=bool(separate) and all(r["status"]=="PASS" for r in separate),fidelity=len(fid)==9 and all(r["status"]=="PASS" for r in fid),identification=rank==len(PARAMETER_ORDER))
     score=(sum(econ)/n+sum(calibration.values())/len(calibration)+passes/49+sum(r["status"]=="PASS" for r in separate)/max(len(separate),1)+sum(r["status"]=="PASS" for r in fid)/9+rank/len(PARAMETER_ORDER))/6
-    return dict(candidate=c,id=identity(c),score=float(score),gates=gates,development_pass=all(gates.values()),validation_pass=passes,rank=rank,calibration=calibration,validation=val,fidelity=fid,identification=ident,economic=econ,moments=ms,stress_moments=stress,confirmation=confirm,scientific_certification=False)
+    # Inherited adjudicator is used as a diagnostic on consumed development data.
+    # T3-01/02 are not claims of a full optimizer or untouched holdout.
+    status,checks=adjudicate(CFG,[dict(target_id=k,status="PASS" if v else "FAIL") for k,v in calibration.items()],cal.calibration_coverage(),tuple(TARGETS),val,fid,rank,len(PARAMETER_ORDER),True)
+    return dict(candidate=c,id=identity(c),score=float(score),gates=gates,development_pass=bool(all(gates.values()) and status=="PASS"),canonical_adjudication=status,canonical_checks=checks,seeds=[base+104729*j for j in range(n)],validation_pass=passes,rank=rank,calibration=calibration,validation=val,fidelity=fid,identification=ident,economic=econ,moments=ms,stress_moments=stress,confirmation=confirm,scientific_certification=False)
 def features(c):
     d={**c["parameters"],"structure":str(c["network"]["structure_index"])}
     for k,v in c["spec"].items():
@@ -121,7 +126,7 @@ def main():
     persist();start=time.monotonic()
     def pending():return [r for r in history if r["development_pass"] and r["id"] not in {v["id"] for v in verified}]
     def successes():return sum(r["development_pass"] for r in verified)
-    # No certificate adapter is installed: fail closed, never promote fresh-seed passes.
+    # Stage-local confirmation only; external scientific certification remains separate.
     def certified():return certification_decision(history,verified)["certified"]
     def evaluate(c,confirm=False):
         try:return assess(c,confirm,len(verified) if confirm else 0)
@@ -141,11 +146,11 @@ def main():
             history.append(evaluate(c));persist()
         if len(pending())>=7:queue=[r["id"] for r in pending()[:7]];save_queue()
     for key in list(queue):
-        if certified()>=3 or not room():break
+        if not room():break
         if key not in {v["id"] for v in verified}:
             row=next(r for r in history if r["id"]==key)
             verified.append(evaluate(row["candidate"],True));persist()
         queue.remove(key);save_queue()
-    verdict=dict(batch=a.batch,evaluated=len(history),development_successes=sum(r["development_pass"] for r in history),pending_confirmation=len(pending()),fresh_seed_passes=successes(),certified=certified(),stop_discovery=certified()>=3,scientific_certification=False,requires_new_empirical_lockbox=True,requires_frozen_Q1_Q4_and_measurement_equivalence=True,ml_used=len(history)>=16,errors=sum("error" in r for r in history+verified),scope="joint development search and fresh-seed checks; not final certification")
+    verdict=dict(batch=a.batch,evaluated=len(history),development_successes=sum(r["development_pass"] for r in history),pending_confirmation=len(pending()),fresh_seed_passes=successes(),certified=certified(),stop_discovery=certified()>=3,scientific_certification=False,requires_new_empirical_lockbox=True,requires_frozen_Q1_Q4_and_measurement_equivalence=True,certification_scope="provisional existing gates and fresh seeds",certification=certification_decision(history,verified),ml_used=len(history)>=16,errors=sum("error" in r for r in history+verified),scope="joint development search and fresh-seed checks; not final certification")
     (a.out/"verdict.json").write_text(json.dumps(verdict,indent=2));print(json.dumps(verdict),flush=True)
 if __name__=="__main__":main()
