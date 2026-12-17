@@ -1,0 +1,42 @@
+name: G6 short engineering smoke
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g6-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 5350ffd0abde8710d05a97e82c855f09ac992d8f
+          path: recovered
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - name: Compile and exercise actual G6 engine
+        run: |
+          python -m py_compile source_test3/code/stages/Test3/n6_g6_*.py
+          python source_test3/code/stages/Test3/n6_g6_smoke.py --registry recovered/results_public/N6_G6_HISTORICAL_RECOVERY/registry.json --out results_public/N6_G6_SMOKE
+      - name: Preserve engineering evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G6_SMOKE
+          mkdir -p "$root"
+          if [ ! -f "$root/verdict.json" ]; then echo 'Smoke incomplete' > "$root/INCOMPLETE.txt"; fi
+          (cd "$root"; sha256sum * > SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m 'Archive G6 engineering smoke [skip ci]'
+          git push origin "HEAD:refs/heads/n6-g6-smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
