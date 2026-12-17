@@ -1,0 +1,93 @@
+name: G6 bounded production integration pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n6-g6-production-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: g6-production-pilot
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 5350ffd0abde8710d05a97e82c855f09ac992d8f
+          path: recovered
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - name: Full development evaluation with soft deadline
+        run: |
+          timeout --signal=TERM --kill-after=60s 210m python source_test3/code/stages/Test3/n6_g6_production_pilot.py --registry recovered/results_public/N6_G6_HISTORICAL_RECOVERY/registry.json --out results_public/N6_G6_PRODUCTION_PILOT/${{ matrix.shard }} --shard ${{ matrix.shard }}
+      - name: Preserve candidate evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G6_PRODUCTION_PILOT/${{ matrix.shard }}
+          mkdir -p "$root"
+          if [ ! -f "$root/result.json" ]; then echo 'Incomplete or timed out; retry required' > "$root/INCOMPLETE.txt"; fi
+          (cd "$root"; sha256sum * > SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m "Archive G6 production pilot shard ${{ matrix.shard }} [skip ci]"
+          git push origin "HEAD:refs/heads/n6-g6-pilot-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.shard }}"
+  consolidate:
+    needs: evaluate
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 5350ffd0abde8710d05a97e82c855f09ac992d8f
+          path: recovered
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - name: Restore real candidate checkpoints and train ML
+        run: |
+          set -euo pipefail
+          mkdir -p restored results_public/N6_G6_PRODUCTION_PILOT_INDEX
+          for i in {0..15}; do
+            ref="refs/heads/n6-g6-pilot-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$i"
+            git fetch --depth=1 origin "$ref"
+            sha=$(git rev-parse FETCH_HEAD)
+            echo "$i $sha" >> results_public/N6_G6_PRODUCTION_PILOT_INDEX/shards.txt
+            mkdir -p "restored/$i"
+            git show "$sha:results_public/N6_G6_PRODUCTION_PILOT/$i/result.json" > "restored/$i/result.json"
+            git show "$sha:results_public/N6_G6_PRODUCTION_PILOT/$i/SHA256SUMS.txt" > "restored/$i/SHA256SUMS.txt"
+            (cd "restored/$i"; grep ' result.json$' SHA256SUMS.txt | sha256sum -c -)
+          done
+          python source_test3/code/stages/Test3/n6_g6_production_pilot.py --registry recovered/results_public/N6_G6_HISTORICAL_RECOVERY/registry.json --out results_public/N6_G6_PRODUCTION_PILOT_INDEX --collect restored
+      - name: Preserve integration report
+        if: always()
+        run: |
+          set -euo pipefail
+          root=results_public/N6_G6_PRODUCTION_PILOT_INDEX
+          mkdir -p "$root"
+          if [ ! -f "$root/verdict.json" ]; then echo 'Integration incomplete' > "$root/INCOMPLETE.txt"; fi
+          (cd "$root"; sha256sum * > SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m 'Archive G6 production pilot consolidation [skip ci]'
+          git push origin "HEAD:refs/heads/n6-g6-pilot-index-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
