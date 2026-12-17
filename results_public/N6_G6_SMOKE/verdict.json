@@ -1,0 +1,23 @@
+{
+  "engine_executed": true,
+  "engine_pair_seconds": 24.65778519,
+  "economic_pass": false,
+  "ml_fixture_pass": true,
+  "checkpoint_fixture_pass": true,
+  "certification_fail_closed": true,
+  "scientific_certification": false,
+  "scope": "one real engine pair, synthetic ML/controller fixtures; not full search or Q1-Q4 certification",
+  "certification": {
+    "eligible": 16,
+    "fresh_seed_confirmed": 7,
+    "certified_ids": [],
+    "certified": 0,
+    "stop_discovery": false,
+    "certification_status": "BLOCKED",
+    "missing": [
+      "unused empirical lockbox",
+      "candidate-specific Q1-Q4 adapters",
+      "measurement equivalence audit"
+    ]
+  }
+}
