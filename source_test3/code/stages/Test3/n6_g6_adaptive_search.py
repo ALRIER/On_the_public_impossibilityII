@@ -48,9 +48,9 @@ def run(c,seed,sc,pause,periods=240,reference=False,parameters=None):
 def economic(m,b,pause):
     residual=max(m[k] for k in ("N6_CASH_DOUBLE_ENTRY_MAX_RESIDUAL","N6_MATERIAL_DOUBLE_ENTRY_MAX_RESIDUAL","N6_G2_ECONOMY_CASH_MAX_RESIDUAL","N6_G5B_MAX_VINTAGE_RESIDUAL","N6_G5B_MAX_FINISHED_GOODS_RESIDUAL"))
     return all([m["N6_G4_MAX_OVERDUE"]<1e-8,m["N6_G4_MIN_MARGIN"]>=-1e-8,m["N6_G4_MIN_CAPITAL_RATIO"]>=.1,m["N6_G2_UNPAID_SOURCE_INCOME_MEAN"]<1e-9,m["N6_G2_UNFULFILLED_HOUSEHOLD_SPENDING_MEAN"]<1e-9,residual<1e-8,m["N6_G5C_WORST_MONTH_OUTPUT"]>1e-9,m["N4_PRODUCTION_MEAN"]>=.9*b["N4_PRODUCTION_MEAN"],m["N4_CONSUMPTION_DELIVERED_MEAN"]>=.9*b["N4_CONSUMPTION_DELIVERED_MEAN"],m["N6_G5B_CREDIT_PAUSE_MONTHS"]==(12 if pause else 0)])
-def assess(c,confirm=False):
+def assess(c,confirm=False,seed_block=0):
     n=24 if confirm else 10
-    base=81000000 if confirm else 71000000
+    base=(81000000+seed_block*3000000) if confirm else 71000000
     ms=[];econ=[];stress=[]
     # Standard empirical experiment and matched 240-month stress lanes.
     for j in range(n):
@@ -107,7 +107,7 @@ def proposals(reg,history,batch,count):
     selected.extend(int(i) for i in order if i not in selected)
     return [pool[i] for i in selected[:count]]
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--registry",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--previous",type=Path);p.add_argument("--batch",type=int,default=0);p.add_argument("--count",type=int,default=8);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--registry",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--previous",type=Path);p.add_argument("--batch",type=int,default=0);p.add_argument("--count",type=int,default=8);p.add_argument("--soft-seconds",type=int,default=12600);a=p.parse_args()
     reg=json.loads(a.registry.read_text());a.out.mkdir(parents=True,exist_ok=True)
     history=[];verified=[]
     if a.previous:
@@ -120,18 +120,32 @@ def main():
     persist();start=time.monotonic()
     def pending():return [r for r in history if r["development_pass"] and r["id"] not in {v["id"] for v in verified}]
     def successes():return sum(r["development_pass"] for r in verified)
+    # No certificate adapter is installed: fail closed, never promote fresh-seed passes.
+    certified_ids=set()
+    def certified():return len(certified_ids)
     def evaluate(c,confirm=False):
-        try:return assess(c,confirm)
+        try:return assess(c,confirm,len(verified) if confirm else 0)
         except Exception as e:
             return dict(candidate=c,id=identity(c),score=0.,development_pass=False,error=repr(e),confirmation=confirm,scientific_certification=False)
-    # Resume pending confirmation batches before proposing further configurations.
-    for c in proposals(reg,history,a.batch,a.count):
-        if len(pending())>=7 or successes()>=3 or time.monotonic()-start>9000:break
-        history.append(evaluate(c));persist()
-    if len(pending())>=7 and successes()<3:
-        for row in pending()[:7]:
-            if time.monotonic()-start>9000:break
+    # Preserve an open seven-candidate confirmation round across checkpoints.
+    queue_path=a.out/"queue.json"
+    queue=json.loads((a.previous/"queue.json").read_text()) if a.previous and (a.previous/"queue.json").exists() else []
+    def save_queue():
+        tmp=queue_path.with_suffix(".tmp");tmp.write_text(canon(queue));tmp.replace(queue_path)
+    def room():return time.monotonic()-start < a.soft_seconds-3600
+    if not queue and len(pending())>=7:queue=[r["id"] for r in pending()[:7]]
+    save_queue()
+    if not queue:
+        for c in proposals(reg,history,a.batch,a.count):
+            if len(pending())>=7 or certified()>=3 or not room():break
+            history.append(evaluate(c));persist()
+        if len(pending())>=7:queue=[r["id"] for r in pending()[:7]];save_queue()
+    for key in list(queue):
+        if certified()>=3 or not room():break
+        if key not in {v["id"] for v in verified}:
+            row=next(r for r in history if r["id"]==key)
             verified.append(evaluate(row["candidate"],True));persist()
-    verdict=dict(batch=a.batch,evaluated=len(history),development_successes=sum(r["development_pass"] for r in history),pending_confirmation=len(pending()),fresh_seed_passes=successes(),certified=0,stop_discovery=successes()>=3,scientific_certification=False,requires_new_empirical_lockbox=True,requires_frozen_Q1_Q4_and_measurement_equivalence=True,ml_used=len(history)>=16,errors=sum("error" in r for r in history+verified),scope="joint development search and fresh-seed checks; not final certification")
+        queue.remove(key);save_queue()
+    verdict=dict(batch=a.batch,evaluated=len(history),development_successes=sum(r["development_pass"] for r in history),pending_confirmation=len(pending()),fresh_seed_passes=successes(),certified=certified(),stop_discovery=certified()>=3,scientific_certification=False,requires_new_empirical_lockbox=True,requires_frozen_Q1_Q4_and_measurement_equivalence=True,ml_used=len(history)>=16,errors=sum("error" in r for r in history+verified),scope="joint development search and fresh-seed checks; not final certification")
     (a.out/"verdict.json").write_text(json.dumps(verdict,indent=2));print(json.dumps(verdict),flush=True)
 if __name__=="__main__":main()
