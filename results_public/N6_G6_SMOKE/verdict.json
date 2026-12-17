@@ -1,0 +1,33 @@
+{
+  "engine_executed": true,
+  "engine_pair_seconds": 27.689123874000003,
+  "economic_pass": false,
+  "ml_fixture_pass": true,
+  "checkpoint_fixture_pass": true,
+  "certification_fail_closed": true,
+  "scientific_certification": false,
+  "scope": "one real engine pair, synthetic ML/controller fixtures; not full search or Q1-Q4 certification",
+  "certification": {
+    "eligible": 0,
+    "fresh_seed_confirmed": 0,
+    "certified_ids": [],
+    "certified": 0,
+    "stop_discovery": false,
+    "certification_status": "SEARCHING",
+    "scientific_certification": false,
+    "scope": "existing Test3 gates plus fresh-seed robustness; external lockbox and full reviewer closure deferred"
+  },
+  "real_assessment": true,
+  "canonical_adjudication": "FAIL",
+  "actual_gates": {
+    "economic": false,
+    "calibration": false,
+    "coverage": true,
+    "validation": false,
+    "separate": false,
+    "fidelity": true,
+    "identification": false
+  },
+  "three_distinct_stop_fixture": true,
+  "duplicate_rejection_fixture": true
+}
