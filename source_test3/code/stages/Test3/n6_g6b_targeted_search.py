@@ -76,3 +76,22 @@ def proposals(reg,history,batch,count=20):
     return [pool[i] for i in selected]
 def audit(history):
     return {"evaluated":len(history),"economic":sum(r.get("gates",{}).get("economic",False) for r in history),"economic_calibration":sum(r.get("gates",{}).get("economic",False) and r.get("gates",{}).get("calibration",False) for r in history),"targets":{k:{"pass":sum(any(x["target_id"]==k and x["status"]=="PASS" for x in r.get("validation",[])) for r in history),"best_gap":min((gap(x) for r in history for x in r.get("validation",[]) if x["target_id"]==k),default=None)} for k in TARGETS}}
+
+def pilot(history):
+    stable=[r for r in history if r.get("gates",{}).get("economic") and r.get("candidate",{}).get("spec",{}).get("g4_controls",{}).get("bank_rail")]
+    stable.sort(key=lambda r:(sum(r["calibration"].values()),r["validation_pass"],r["rank"]),reverse=True)
+    assert len(stable)>=2
+    tasks=[]
+    for parent in stable[:2]:
+        for arm in range(10):
+            c=copy.deepcopy(parent["candidate"])
+            if 1<=arm<=5:
+                c["spec"]["g4_controls"].update(rail_policy="restricted",rail_support_fraction=[0.,.25,.5,.75,1.][arm-1])
+            if arm==6:c["shock_controls"]={"shock_covariance_recolor":True,"latent_factor_shocks":False}
+            if arm==7:c["shock_controls"]={"productivity_regime_moment_preserving":True}
+            if arm==8:c["shock_controls"]={"bics_dispersion_regime_only":True}
+            if arm==9:
+                c["spec"]["g4_controls"].update(rail_policy="restricted",rail_support_fraction=.75)
+                c["shock_controls"]={"shock_covariance_recolor":True,"latent_factor_shocks":False,"productivity_regime_moment_preserving":True,"bics_dispersion_regime_only":True}
+            tasks.append(dict(candidate=c,id=identity(c),confirm=False,seed_block=0,parent_id=parent["id"],arm=arm))
+    return tasks
