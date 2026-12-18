@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/public-artifact-preservation.yml'
+# Stage C: incremental preservation of remaining public artifacts, including G6/G6b.
 permissions:
   contents: write
   actions: read
