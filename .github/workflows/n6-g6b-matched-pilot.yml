@@ -1,0 +1,114 @@
+name: G6b historical audit and matched pilot
+on:
+  push:
+    branches: [g6b-development]
+    paths: ['.github/workflows/n6-g6b-matched-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    outputs:
+      plan: ${{ steps.audit.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - id: audit
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 9f735eb7d2e98d2010419f7123f6fb55816500ab
+          mkdir -p frozen results_public/N6_G6B_PILOT
+          git show FETCH_HEAD:results_public/N6_G6_PARALLEL/state.json > frozen/state.json
+          git show FETCH_HEAD:results_public/N6_G6_PARALLEL/SHA256SUMS.txt > frozen/SHA256SUMS.txt
+          (cd frozen; sha256sum -c SHA256SUMS.txt)
+          PYTHONPATH=source_test3/code/stages/Test3 python - <<'PY'
+          import json,pathlib
+          from n6_g6b_targeted_search import audit,pilot
+          s=json.load(open('frozen/state.json'));h=s['history']
+          p=pathlib.Path('results_public/N6_G6B_PILOT')
+          report=audit(h)
+          report['generations']=[dict(generation=i//20+1,**audit(h[16+i:16+i+20])) for i in range(0,len(h)-16,20)]
+          report['pilot_history']=audit(h[:16])
+          (p/'audit.json').write_text(json.dumps(report,indent=2))
+          (p/'tasks.json').write_text(json.dumps(pilot(h),indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f results_public/N6_G6B_PILOT
+          git commit -m "G6b historical audit and matched plan"
+          git push origin HEAD:refs/heads/g6b-pilot-plan-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
+          echo "plan=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  simulate:
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        slot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.audit.outputs.plan }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r source_test3/code/stages/Test3/requirements.txt
+      - run: |
+          mkdir -p results_public/N6_G6B_PILOT_WORKER
+          timeout 210m python source_test3/code/stages/Test3/n6_g6_parallel.py work --state unused --tasks results_public/N6_G6B_PILOT/tasks.json --slot ${{ matrix.slot }} --out results_public/N6_G6B_PILOT_WORKER/result.json
+      - if: always()
+        run: |
+          set -euo pipefail
+          p=results_public/N6_G6B_PILOT_WORKER
+          mkdir -p "$p"
+          if [ ! -f "$p/result.json" ]; then echo incomplete > "$p/INCOMPLETE.txt"; fi
+          (cd "$p"; sha256sum * > SHA256SUMS.txt)
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$p"
+          git commit -m "G6b pilot receipt"
+          git push origin HEAD:refs/heads/g6b-pilot-worker-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-${{ matrix.slot }}
+  report:
+    needs: [audit,simulate]
+    if: always() && needs.audit.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.audit.outputs.plan }}
+      - run: |
+          mkdir -p receipts
+          for i in $(seq 0 19); do
+            if git fetch --depth=1 origin "g6b-pilot-worker-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i"; then
+              mkdir -p "receipts/$i"
+              git show FETCH_HEAD:results_public/N6_G6B_PILOT_WORKER/result.json > "receipts/$i/result.json" || rm -f "receipts/$i/result.json"
+              git show FETCH_HEAD:results_public/N6_G6B_PILOT_WORKER/SHA256SUMS.txt > "receipts/$i/SHA256SUMS.txt"
+              if [ -f "receipts/$i/result.json" ]; then (cd "receipts/$i"; sha256sum -c SHA256SUMS.txt) || exit 1; fi
+            fi
+          done
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('results_public/N6_G6B_PILOT')
+          tasks=json.loads((p/'tasks.json').read_text());rows=[]
+          for i,t in enumerate(tasks):
+              f=pathlib.Path(f'receipts/{i}/result.json')
+              if not f.exists():continue
+              r=json.loads(f.read_text());assert r['id']==t['id']
+              rows.append(dict(slot=i,parent=t['parent_id'],arm=t['arm'],gates=r['gates'],validation=r['validation'],rank=r['rank'],economic=r['economic']))
+          (p/'comparison.json').write_text(json.dumps(dict(complete=len(rows)==20,completed=len(rows),rows=rows),indent=2))
+          PY
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f results_public/N6_G6B_PILOT
+          git commit -m "G6b matched comparison"
+          git push origin HEAD:refs/heads/g6b-pilot-report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
