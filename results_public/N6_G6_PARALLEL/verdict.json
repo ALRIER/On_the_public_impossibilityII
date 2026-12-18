@@ -1,0 +1,13 @@
+{
+  "certification_status": "SEARCHING",
+  "certified": 0,
+  "certified_ids": [],
+  "eligible": 0,
+  "evaluated": 156,
+  "fresh_seed_confirmed": 0,
+  "generation": 8,
+  "retry_pending": 0,
+  "scientific_certification": false,
+  "scope": "existing Test3 gates plus fresh-seed robustness; external lockbox and full reviewer closure deferred",
+  "stop_discovery": false
+}
