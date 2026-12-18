@@ -20,6 +20,7 @@ def labels(r):
     return [sum(r["economic"])/len(r["economic"]),sum(r["calibration"].values())/len(r["calibration"]),r["rank"]/10,r["validation_pass"]/49]+[-gap(rows[k]) for k in TARGETS]
 def feat(c):
     d=features(c)
+    d.setdefault("g4_rail_policy","legacy");d.setdefault("g4_rail_support_fraction",1.)
     d.update({"shock_"+k:c.get("shock_controls",{}).get(k,CFG["simulation"].get(k,24 if k=="shock_block_months" else False)) for k in SHOCK_KEYS})
     return d
 def proposals(reg,history,batch,count=20):
@@ -44,6 +45,8 @@ def proposals(reg,history,batch,count=20):
                 k=str(rng.choice(["inventory_release","procurement_floor","wage_unit","payroll_mode","repayment_origin"]))
                 c["spec"]["g4_controls"][k]=other["spec"]["g4_controls"][k]
         else:c=candidate(reg,int(rng.integers(reg["total"])))
+        if i%2==0:
+            c["spec"]["g4_controls"].update(rail_policy="restricted",rail_support_fraction=float(rng.choice([0.,.25,.5,.75,1.])))
         c["shock_controls"]={k:bool(rng.integers(2)) for k in SHOCK_KEYS if k!="shock_block_months"}
         c["shock_controls"]["shock_block_months"]=int(rng.choice([3,6,12,24,36]))
         # Recoloring and factor projection are distinct experimental arms.
@@ -58,6 +61,7 @@ def proposals(reg,history,batch,count=20):
     pred=np.asarray([t.predict(xp) for t in ml.estimators_]);mu=pred.mean(0);sd=pred.std(0)
     selected=[]
     def take(order,n):
+        if n<=0:return
         for i in order:
             if int(i) not in selected:selected.append(int(i));n-=1
             if n==0:break
