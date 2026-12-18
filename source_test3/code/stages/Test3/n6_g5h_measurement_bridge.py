@@ -7,13 +7,23 @@ from stages.Test3.n6_g2_source_cashflow_bridge import SourceCashFlowBridge
 from stages.Test3.n6_funded_bilateral_bridge import EPS
 
 class DeepSourceBridge(SourceCashFlowBridge):
-    def __init__(self,*args,capital=208.,repay_fraction=.08,reserve_ratio=1.,prefinance_fraction=.5,pause=False,pause_month=97,pause_duration=12,reserve_release=1.,payroll_mode='source',wage_share=.8,repayment_origin='received_any',bank_rail=True,procurement_floor=1.,inventory_release=1.,wage_unit=.22,retail_share=1.,amortization_mode=0,surplus_sweep=1.,reserve_slope=0.,underwriting=0.,debt_service_fraction=1.,cashflow_window=6,credit_age_limit=24,interest_rate=.003,principal_priority=0,reserve_scale=1.,liquidity_buffer=0.,maturity_acceleration=0.,repayment_cash_mode=0,audit_warmup=24,audit_periods=120,**kwargs):
+    def __init__(self,*args,capital=208.,repay_fraction=.08,reserve_ratio=1.,prefinance_fraction=.5,pause=False,pause_month=97,pause_duration=12,reserve_release=1.,payroll_mode='source',wage_share=.8,repayment_origin='received_any',bank_rail=True,procurement_floor=1.,inventory_release=1.,wage_unit=.22,retail_share=1.,amortization_mode=0,surplus_sweep=1.,reserve_slope=0.,underwriting=0.,debt_service_fraction=1.,cashflow_window=6,credit_age_limit=24,interest_rate=.003,principal_priority=0,reserve_scale=1.,liquidity_buffer=0.,maturity_acceleration=0.,repayment_cash_mode=0,audit_warmup=24,audit_periods=120,rail_policy='legacy',rail_support_fraction=1.,**kwargs):
         super().__init__(*args,**kwargs)
         self.capital=float(capital);self.rate=repay_fraction;self.reserve_ratio=reserve_ratio
         self.prefinance_fraction=float(prefinance_fraction);self.pause=bool(pause)
         self.pause_month=int(pause_month);self.pause_duration=int(pause_duration)
         self.reserve_release=float(reserve_release);self.payroll_mode=str(payroll_mode)
         self.wage_share=float(wage_share);self.repayment_origin=str(repayment_origin);self.bank_rail=bool(bank_rail)
+        self.rail_policy=str(rail_policy);self.rail_support_fraction=float(rail_support_fraction)
+        assert self.rail_policy in ('legacy','restricted') and 0<=self.rail_support_fraction<=1
+        self.rail_allowed=self.P>0
+        if self.rail_policy=='restricted' and self.bank_rail:
+            # Fixed eligible fallback links, ranked by technological input intensity.
+            # Never substitute physical input types or conceal settled transactions.
+            for j in range(self.A.shape[1]):
+                ix=np.flatnonzero((self.A[:,j]>0)&(~self.rail_allowed[:,j]))
+                order=ix[np.argsort(-self.A[ix,j],kind='stable')]
+                self.rail_allowed[order[:int(np.ceil(len(ix)*self.rail_support_fraction))],j]=True
         self.procurement_floor=float(procurement_floor);self.inventory_release=float(inventory_release);self.wage_unit=float(wage_unit);self.retail_share=float(retail_share)
         assert 0<=self.inventory_release<=1 and 0<=self.retail_share<=1
         self.payroll_unit=np.zeros_like(self._cash);self.pause_months=0;self.credit_denied=0.
@@ -121,7 +131,7 @@ class DeepSourceBridge(SourceCashFlowBridge):
         supplygap=float(np.maximum(totals-supply,0.).sum())
         for i,j in zip(*np.nonzero(avail>0.)):
             ask=float(avail[i,j])
-            if self.P[i,j]<=0 and not self.bank_rail:routegap+=ask;continue
+            if self.P[i,j]<=0 and (not self.bank_rail or (self.rail_policy=='restricted' and not self.rail_allowed[i,j])):routegap+=ask;continue
             fee=.01 if self.P[i,j]<=0 else 0.
             due=ask*px[i]*(1+fee)
             self._book_credit(j,max(due-self._cash[j],0.))
