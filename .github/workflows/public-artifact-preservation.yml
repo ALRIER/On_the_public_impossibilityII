@@ -1,0 +1,88 @@
+name: Preserve public Actions evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/public-artifact-preservation.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: public-artifact-preservation
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | {id,name,size_in_bytes,expired,expires_at,workflow_run}' > inventory.jsonl
+          python - <<'PY'
+          import json,os
+          a=[json.loads(l) for l in open('inventory.jsonl')]
+          a.sort(key=lambda x:(x['expires_at'],x['id']))
+          open('inventory.json','w').write(json.dumps(a,indent=2))
+          groups=[[] for _ in range(20)]
+          for i,x in enumerate(a):
+              if not x['expired']: groups[i%20].append(x['id'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps([{'slot':i,'ids':','.join(map(str,g))} for i,g in enumerate(groups) if g])+'\n')
+          PY
+          git init -q
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add inventory.json
+          git commit -qm inventory
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/public-evidence-inventory-$GITHUB_RUN_ID
+  archive:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        item: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IDS: ${{ matrix.item.ids }}
+    steps:
+      - name: Preserve exact public artifact ZIP bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          remote="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          IFS=, read -ra ids <<< "$IDS"
+          failures=0
+          for id in "${ids[@]}"; do
+            branch="public-evidence-artifact-$id"
+            if git ls-remote --exit-code "$remote" "refs/heads/$branch" >/dev/null 2>&1; then
+              echo "Existing archive $id (verify separately)"
+              continue
+            fi
+            mkdir -p payload
+            if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > payload/metadata.json || ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > artifact.zip; then
+              failures=$((failures+1)); rm -rf payload artifact.zip; continue
+            fi
+            if ! unzip -tq artifact.zip >/dev/null; then
+              failures=$((failures+1)); rm -rf payload artifact.zip; continue
+            fi
+            sha256sum artifact.zip > payload/ZIP_SHA256.txt
+            split -b 40M -d -a 5 artifact.zip payload/part-
+            (cd payload && sha256sum part-* > PART_SHA256.txt)
+            rm artifact.zip
+            git checkout --orphan "archive-$id"
+            git add payload
+            git commit -qm "Preserve public artifact $id"
+            git push "$remote" HEAD:refs/heads/$branch
+            git rm -rfq payload
+            git gc --prune=now --quiet
+          done
+          test "$failures" -eq 0
