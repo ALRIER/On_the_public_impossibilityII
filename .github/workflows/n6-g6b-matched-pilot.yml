@@ -54,7 +54,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        slot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        slot: [14]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,7 +89,9 @@ jobs:
       - run: |
           mkdir -p receipts
           for i in $(seq 0 19); do
-            if git fetch --depth=1 origin "g6b-pilot-worker-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i"; then
+            ref="g6b-pilot-worker-50348218785-1-$i"
+            if [ "$i" = 14 ]; then ref="g6b-pilot-worker-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i"; fi
+            if git fetch --depth=1 origin "$ref"; then
               mkdir -p "receipts/$i"
               git show FETCH_HEAD:results_public/N6_G6B_PILOT_WORKER/result.json > "receipts/$i/result.json" || rm -f "receipts/$i/result.json"
               git show FETCH_HEAD:results_public/N6_G6B_PILOT_WORKER/SHA256SUMS.txt > "receipts/$i/SHA256SUMS.txt"

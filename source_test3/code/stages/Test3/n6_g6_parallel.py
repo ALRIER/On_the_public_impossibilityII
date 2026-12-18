@@ -46,7 +46,7 @@ def main():
         try:
             r=assess(t["candidate"],t["confirm"],t["seed_block"])
         except ValueError as exc:
-            if not str(exc).startswith("Undefined payment concentration:"): raise
+            if not (str(exc).startswith("Undefined payment concentration:") or str(exc)=="nonpositive realized value added"): raise
             r=dict(candidate=t["candidate"],id=t["id"],confirmation=t["confirm"],error=str(exc),development_pass=False,scientific_certification=False)
         assert r["id"]==t["id"]
         write(a.out,r)
