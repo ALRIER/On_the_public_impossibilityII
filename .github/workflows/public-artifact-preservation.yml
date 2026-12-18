@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 3
       matrix:
         item: ${{ fromJSON(needs.inventory.outputs.matrix) }}
     env:
@@ -81,8 +81,21 @@ jobs:
             git checkout --orphan "archive-$id"
             git add payload
             git commit -qm "Preserve public artifact $id"
-            git push "$remote" HEAD:refs/heads/$branch
-            git rm -rfq payload
+            pushed=0
+            for attempt in 1 2 3 4 5 6; do
+              if git push "$remote" "HEAD:refs/heads/$branch"; then
+                pushed=1
+                break
+              fi
+              echo "::warning::Push for artifact $id failed (attempt $attempt); retrying after cooldown"
+              sleep $((attempt * 15))
+            done
+            if [ "$pushed" -eq 0 ]; then
+              echo "::error::Archive branch push failed for artifact $id"
+              failures=$((failures+1))
+            fi
+            git rm -rfq payload || true
             git gc --prune=now --quiet
           done
+          echo "Failed artifact count: $failures"
           test "$failures" -eq 0
