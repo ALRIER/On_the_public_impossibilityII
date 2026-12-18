@@ -24,12 +24,13 @@ STRUCTURES=read_csv(STRUCTURES_FILE)
 BOUNDS=[tuple(map(float,CFG["calibration"]["parameter_bounds"][k])) for k in PARAMETER_ORDER]
 TARGETS=cal.calibratable_targets()
 def identity(c):
-    return hashlib.sha256(canon([c["parameters"],c["network"],c["spec"]]).encode()).hexdigest()
+    return hashlib.sha256(canon([c["parameters"],c["network"],c["spec"]]+([c["shock_controls"]] if c.get("shock_controls") else [])).encode()).hexdigest()
 @lru_cache(None)
 def net(i):return prepare_networks(A,STRUCTURES[i],original_network(A))["reconstructed"]
 def run(c,seed,sc,pause,periods=240,reference=False,parameters=None):
     P=net(c["network"]["structure_index"]);w=24
     st=settings_for(CFG["simulation"],P,scenario(sc,A,w))
+    if not reference:st.update(c.get("shock_controls",{}))
     p=c["parameters"] if parameters is None else parameters
     if reference:return baseline(p,periods,w,seed,st).moments
     spec=copy.deepcopy(c["spec"]);trace=[]
