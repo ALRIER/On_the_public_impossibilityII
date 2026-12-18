@@ -1,0 +1,1152 @@
+{
+  "evaluated": 616,
+  "economic": 356,
+  "economic_calibration": 149,
+  "targets": {
+    "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+      "pass": 0,
+      "best_gap": 1.085706426415957
+    },
+    "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+      "pass": 0,
+      "best_gap": 0.12553030674787918
+    },
+    "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+      "pass": 0,
+      "best_gap": 0.04238156529367763
+    },
+    "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+      "pass": 0,
+      "best_gap": 0.3893333997339748
+    },
+    "PAT009_BICS_SHORTAGE_Q90": {
+      "pass": 0,
+      "best_gap": 0.622641509433962
+    },
+    "PAT009_SECTOR_DISPERSION_Q90": {
+      "pass": 0,
+      "best_gap": 0.7500545929065534
+    },
+    "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+      "pass": 0,
+      "best_gap": 0.23786563271185124
+    }
+  },
+  "generations": [
+    {
+      "generation": 1,
+      "evaluated": 20,
+      "economic": 0,
+      "economic_calibration": 0,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.1335227389516977
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.0577993295607376
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "evaluated": 20,
+      "economic": 5,
+      "economic_calibration": 0,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13238736927422565
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.054424534521811764
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "evaluated": 20,
+      "economic": 9,
+      "economic_calibration": 1,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13663467982628347
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.06396935112617527
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 4,
+      "evaluated": 20,
+      "economic": 9,
+      "economic_calibration": 3,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.14180897835806147
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.06325198805182002
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 4,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.1332677962135237
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.04667546995743405
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 6,
+      "evaluated": 20,
+      "economic": 10,
+      "economic_calibration": 4,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13218154523284997
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.05955766101330695
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 7,
+      "evaluated": 20,
+      "economic": 12,
+      "economic_calibration": 3,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13688726293038478
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.06143288262183023
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 8,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 5,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13572266759328566
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.06325995140215114
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 9,
+      "evaluated": 20,
+      "economic": 11,
+      "economic_calibration": 3,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13058431140458446
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.06113206789364789
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 10,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 2,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13316025482896954
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.05196263265280335
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 11,
+      "evaluated": 20,
+      "economic": 9,
+      "economic_calibration": 3,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.1379766330180268
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.049321375898376
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 12,
+      "evaluated": 20,
+      "economic": 12,
+      "economic_calibration": 7,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13338752422810407
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.05843401881223502
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 13,
+      "evaluated": 20,
+      "economic": 11,
+      "economic_calibration": 3,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13341743979306925
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.057076901516566504
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 14,
+      "evaluated": 20,
+      "economic": 12,
+      "economic_calibration": 7,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.12553030674787918
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.058233073812823645
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 15,
+      "evaluated": 20,
+      "economic": 15,
+      "economic_calibration": 5,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13129028881108065
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.05899332916231081
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 16,
+      "evaluated": 20,
+      "economic": 14,
+      "economic_calibration": 3,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13501220604472622
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.06426372676478859
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 17,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 4,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.1312296963881855
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.04994348801580436
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 18,
+      "evaluated": 20,
+      "economic": 15,
+      "economic_calibration": 8,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13620434250164387
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.057596210066228906
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 19,
+      "evaluated": 20,
+      "economic": 14,
+      "economic_calibration": 2,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.1353147262602063
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.05962427196793939
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 20,
+      "evaluated": 20,
+      "economic": 12,
+      "economic_calibration": 5,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13143292459201666
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.060584686611517495
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 21,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 8,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13290010762797505
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.060221578958425656
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 22,
+      "evaluated": 20,
+      "economic": 14,
+      "economic_calibration": 9,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.14011158212920397
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.06289739647600807
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 23,
+      "evaluated": 20,
+      "economic": 14,
+      "economic_calibration": 10,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13165931151759358
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.05032704525416625
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 24,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 7,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13894055707109665
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.061275615149995424
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 25,
+      "evaluated": 20,
+      "economic": 14,
+      "economic_calibration": 8,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.1399245459768564
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.061579503024284804
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 26,
+      "evaluated": 20,
+      "economic": 11,
+      "economic_calibration": 7,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.12937875669536564
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.05647097817418301
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 27,
+      "evaluated": 20,
+      "economic": 14,
+      "economic_calibration": 8,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13297899546601916
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.057808011614082624
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 28,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 10,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.1376584101378975
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.06499488751057295
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 29,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 5,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.13159982179049853
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.04922909906639223
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    },
+    {
+      "generation": 30,
+      "evaluated": 20,
+      "economic": 13,
+      "economic_calibration": 5,
+      "targets": {
+        "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+          "pass": 0,
+          "best_gap": 1.085706426415957
+        },
+        "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+          "pass": 0,
+          "best_gap": 0.1311471638970204
+        },
+        "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+          "pass": 0,
+          "best_gap": 0.04238156529367763
+        },
+        "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+          "pass": 0,
+          "best_gap": 0.3893333997339748
+        },
+        "PAT009_BICS_SHORTAGE_Q90": {
+          "pass": 0,
+          "best_gap": 0.622641509433962
+        },
+        "PAT009_SECTOR_DISPERSION_Q90": {
+          "pass": 0,
+          "best_gap": 0.7500545929065534
+        },
+        "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+          "pass": 0,
+          "best_gap": 0.23786563271185124
+        }
+      }
+    }
+  ],
+  "pilot_history": {
+    "evaluated": 16,
+    "economic": 2,
+    "economic_calibration": 0,
+    "targets": {
+      "PAT008_PAYMENT_POSITIVE_PAIR_DENSITY": {
+        "pass": 0,
+        "best_gap": 1.085706426415957
+      },
+      "PAT008_PAYMENT_SUPPLIER_VALUE_HHI_Q90": {
+        "pass": 0,
+        "best_gap": 0.14878926159520867
+      },
+      "PAT008_PAYMENT_TOP_SUPPLIER_VALUE_SHARE_Q90": {
+        "pass": 0,
+        "best_gap": 0.07035934605494833
+      },
+      "PAT009_PRODUCTIVITY_INNOVATION_Q95": {
+        "pass": 0,
+        "best_gap": 0.3893333997339748
+      },
+      "PAT009_BICS_SHORTAGE_Q90": {
+        "pass": 0,
+        "best_gap": 0.622641509433962
+      },
+      "PAT009_SECTOR_DISPERSION_Q90": {
+        "pass": 0,
+        "best_gap": 0.7500545929065534
+      },
+      "PAT009_CORR_DEMAND__LABOR_AVAILABILITY": {
+        "pass": 0,
+        "best_gap": 0.23786563271185124
+      }
+    }
+  }
+}

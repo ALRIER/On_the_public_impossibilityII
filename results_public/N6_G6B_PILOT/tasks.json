@@ -1,0 +1,2898 @@
+[
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 0
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.0
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "4828cace99fd9c4f3c3bd38c43d617f27bb0f022eb4158e9279fdd2c497d6174",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 1
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.25
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "e5dbab78b5e925cd669ed213617a1ed234654f813dff8ed90b358a1bc9df9acc",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 2
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.5
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "1f0b12a6758ee29276a5a68f2882c6caaf6b7396f59b8839344524203dafb9dd",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 3
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.75
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "4da397839536ee6df0ed292cbf0f4116117157a595204e2fa7764fb94ff032f0",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 4
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 1.0
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "4660750ad27358eafb368b72adcb48907f80a44870f808b7eb891b957c21d2ea",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 5
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      },
+      "shock_controls": {
+        "shock_covariance_recolor": true,
+        "latent_factor_shocks": false
+      }
+    },
+    "id": "a4f8b850f00973b2534b07548ab2f68e379c394e2353829a4ef7b0339258b686",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 6
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      },
+      "shock_controls": {
+        "productivity_regime_moment_preserving": true
+      }
+    },
+    "id": "6230110cef785207ac37a88ccf195c8e256cb00d613b0766fe7ab198985d6a5f",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 7
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      },
+      "shock_controls": {
+        "bics_dispersion_regime_only": true
+      }
+    },
+    "id": "2666fb352daff5c143d2144c9b66811077e9f79cc6e294850ff4bc9513f375be",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 8
+  },
+  {
+    "candidate": {
+      "configuration_id": 990550049,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S010",
+        "structure_index": 1
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-8.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:363",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:1217726",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S010",
+        "prices": "G5b:AXES",
+        "production": "G5c:1088296"
+      },
+      "rank": 467522988,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.25,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 208.0,
+          "cashflow_window": 6,
+          "credit_age_limit": 12,
+          "debt_service_fraction": 0.8,
+          "interest_rate": 0.003,
+          "inventory_release": 0.75,
+          "liquidity_buffer": 0.25,
+          "maturity_acceleration": 0.75,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 0,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.25,
+          "reserve_slope": 0.9,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.5,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.75
+        },
+        "gross_weight": 1.0,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 2.5,
+        "price_mode": "bounded",
+        "reference_blend": 1.0,
+        "reserve_input_months": 0.5,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      },
+      "shock_controls": {
+        "shock_covariance_recolor": true,
+        "latent_factor_shocks": false,
+        "productivity_regime_moment_preserving": true,
+        "bics_dispersion_regime_only": true
+      }
+    },
+    "id": "c68940bbc5d9a88f58cad993d9447b8e4e132aa6091b5b21a4926196c7b02361",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "bac99192a10011b97ba959e5bf5f462f56b15e49170d8c40fb1dd86c38cf2dc8",
+    "arm": 9
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 0
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.0
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "90b56ea82e63c3da698ff85dcf795f0c63035f5b3c95673c5fbaca828c3ae7a1",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 1
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.25
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "a6c0e0bb48f7f8a1c4831bdf3b19b5883b93592b9c7ef4a01e2796dd2f1a84de",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 2
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.5
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "eedde6378155978aaa00ddd1da2e0148e565e52606c1e34e23fc7bf0d41c6877",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 3
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.75
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "ccbdececdce62acebb1e103142214c34a5ebdf92cfe78717d050bbd8f62aba03",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 4
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 1.0
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      }
+    },
+    "id": "a0a5dad190916ae029f694c5f7d3d917f8a9972bcbc5768dcbfd4151d028d684",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 5
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      },
+      "shock_controls": {
+        "shock_covariance_recolor": true,
+        "latent_factor_shocks": false
+      }
+    },
+    "id": "4bcc9e612dccd039fc97de071772f30a232b2c6995f72c6795591d4d96522939",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 6
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      },
+      "shock_controls": {
+        "productivity_regime_moment_preserving": true
+      }
+    },
+    "id": "773f11e9a32d9ee346423be8fdf7f670925885d19bd92a2860f1f7778dadea00",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 7
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      },
+      "shock_controls": {
+        "bics_dispersion_regime_only": true
+      }
+    },
+    "id": "197d47dc9a94946c57063dcee2605b9de54d8431c04a4b78ef39c5f1d44f486a",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 8
+  },
+  {
+    "candidate": {
+      "configuration_id": 706439461,
+      "contexts": [
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60000000
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60104729
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60209458
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60314187
+        },
+        {
+          "credit_pause": false,
+          "scenario": "no_labor",
+          "seed": 60418916
+        },
+        {
+          "credit_pause": true,
+          "scenario": "half_exposure",
+          "seed": 60523645
+        },
+        {
+          "credit_pause": false,
+          "scenario": "none",
+          "seed": 60628374
+        },
+        {
+          "credit_pause": true,
+          "scenario": "mild",
+          "seed": 60733103
+        },
+        {
+          "credit_pause": false,
+          "scenario": "severe",
+          "seed": 60837832
+        },
+        {
+          "credit_pause": true,
+          "scenario": "alt_source",
+          "seed": 60942561
+        }
+      ],
+      "network": {
+        "structure_id": "N2S041",
+        "structure_index": 5
+      },
+      "parameters": {
+        "alpha_C": 0.5580009502768517,
+        "gamma_Y": 1.99634765625,
+        "kappa_M": 0.07888846207410091,
+        "lambda_D": 0.8296104091905058,
+        "lambda_I": 0.17551625624299047,
+        "lambda_Y": 0.6542378821447491,
+        "lambda_p": 0.8120216728001833,
+        "lambda_sigma": 0.8117044355139136,
+        "phi": 29.404459626227617,
+        "varsigma": 0.20363671875
+      },
+      "provenance": {
+        "credit": "G2lv2:2110111-4.0-1.0-0.2-0-r0.0-n0",
+        "debt": "G5g:403",
+        "firm_cash": "G5c:275165",
+        "household_feedback": "G5b:AXES",
+        "inventory": "G5c:997091",
+        "investment": "G5c:1625465",
+        "labor": "G5c/G5b:AXES",
+        "liquidity_route": "G5b:AXES",
+        "macro_parameters": "Wave07:F14084",
+        "payment_network": "N2b:N2S041",
+        "prices": "G5b:AXES",
+        "production": "G5c:997091"
+      },
+      "rank": 398269264,
+      "spec": {
+        "capacity_alignment": 1.0,
+        "capacity_multiplier": 1.5,
+        "cumulative_credit_months": 3.0,
+        "funded_investment": true,
+        "funded_wealth_feedback": true,
+        "g4_controls": {
+          "amortization_mode": 4,
+          "bank_rail": true,
+          "capital": 104.0,
+          "cashflow_window": 24,
+          "credit_age_limit": 15,
+          "debt_service_fraction": 0.5,
+          "interest_rate": 0.001,
+          "inventory_release": 1.0,
+          "liquidity_buffer": 0.0,
+          "maturity_acceleration": 0.25,
+          "pause": false,
+          "pause_duration": 12,
+          "pause_month": 217,
+          "payroll_mode": "unit",
+          "prefinance_fraction": 0.5,
+          "principal_priority": 0,
+          "procurement_floor": 1.0,
+          "repay_fraction": 0.2,
+          "repayment_cash_mode": 2,
+          "repayment_origin": "received_any",
+          "reserve_ratio": 1.0,
+          "reserve_release": 1.0,
+          "reserve_scale": 0.0,
+          "reserve_slope": 0.75,
+          "surplus_sweep": 1.0,
+          "underwriting": 0.1,
+          "wage_unit": 0.32,
+          "rail_policy": "restricted",
+          "rail_support_fraction": 0.75
+        },
+        "gross_weight": 0.75,
+        "initial_cash_months": 6.0,
+        "initial_household_cash": 12.0,
+        "initial_input_buffer_months": 3.0,
+        "integration_mode": "active",
+        "payment_headroom": 0.6,
+        "planning_floor": 1.0,
+        "price_cap": 1.5,
+        "price_mode": "partial",
+        "reference_blend": 1.0,
+        "reserve_input_months": 1.0,
+        "route_policy": "direct",
+        "source_cashflow_mode": "g4_enhanced"
+      },
+      "shock_controls": {
+        "shock_covariance_recolor": true,
+        "latent_factor_shocks": false,
+        "productivity_regime_moment_preserving": true,
+        "bics_dispersion_regime_only": true
+      }
+    },
+    "id": "bb36d9d03c2881ae1d2dd5d60706b4d5e417a76260ea1ec3df7e671306cea64a",
+    "confirm": false,
+    "seed_block": 0,
+    "parent_id": "8bfb3d133d24b9efe276a658a0d15093f994155cfafd000dd17e0e2864ee164b",
+    "arm": 9
+  }
+]
