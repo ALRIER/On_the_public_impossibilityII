@@ -5,7 +5,7 @@ No external scientific certification is implied by a development stop.
 import hashlib,json
 GATES={"economic","calibration","coverage","validation","separate","fidelity","identification"}
 def fingerprint(c):
-    return hashlib.sha256(json.dumps([c["parameters"],c["network"],c["spec"]],sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([c["parameters"],c["network"],c["spec"]]+([c["shock_controls"]] if c.get("shock_controls") else []),sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
 def valid(r,n,confirmation):
     try:
         return (r.get("confirmation") is confirmation and r.get("development_pass") is True
