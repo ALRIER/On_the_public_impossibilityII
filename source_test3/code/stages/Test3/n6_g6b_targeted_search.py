@@ -73,6 +73,7 @@ def proposals(reg,history,batch,count=20):
     take(np.argsort(-(mu[:,0]+.5*mu[:,1]+.25*mu[:,2])),3)
     worst=np.min(mu[:,4:],axis=1)
     take(np.argsort(-(worst+.25*mu[:,0]+.1*mu[:,3]+.25*sd[:,4:].mean(1))),count-len(selected))
+    assert len(selected)==count and len({identity(pool[i]) for i in selected})==count
     return [pool[i] for i in selected]
 def audit(history):
     return {"evaluated":len(history),"economic":sum(r.get("gates",{}).get("economic",False) for r in history),"economic_calibration":sum(r.get("gates",{}).get("economic",False) and r.get("gates",{}).get("calibration",False) for r in history),"targets":{k:{"pass":sum(any(x["target_id"]==k and x["status"]=="PASS" for x in r.get("validation",[])) for r in history),"best_gap":min((gap(x) for r in history for x in r.get("validation",[]) if x["target_id"]==k),default=None)} for k in TARGETS}}

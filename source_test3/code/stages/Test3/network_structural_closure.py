@@ -112,6 +112,8 @@ def moments_from_payment_matrix(P):
         p=col/s
         supplier_hhi.append(float(np.sum(p*p)))
         top.append(float(np.max(p)))
+    if not supplier_hhi:
+        raise ValueError('Undefined payment concentration: no positive settled buyer flows')
     return {
         TARGETS[0]:float(np.mean(pos)),
         TARGETS[1]:pair_hhi,

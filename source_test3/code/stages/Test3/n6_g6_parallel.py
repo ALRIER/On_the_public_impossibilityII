@@ -1,7 +1,8 @@
 """Parallel G6 generation coordinator. No new acceptance thresholds."""
 import argparse,json,sys
 from pathlib import Path
-from n6_g6_adaptive_search import proposals,identity,assess,canon
+from n6_g6_adaptive_search import identity,assess,canon
+from n6_g6b_targeted_search import proposals
 from n6_g6_certification import decision,valid
 def read(p):return json.loads(p.read_text())
 def write(p,x):
@@ -42,7 +43,11 @@ def main():
         print(json.dumps(list(range(len(tasks)))))
     elif a.mode=="work":
         t=read(a.tasks)[a.slot]
-        r=assess(t["candidate"],t["confirm"],t["seed_block"])
+        try:
+            r=assess(t["candidate"],t["confirm"],t["seed_block"])
+        except ValueError as exc:
+            if not str(exc).startswith("Undefined payment concentration:"): raise
+            r=dict(candidate=t["candidate"],id=t["id"],confirmation=t["confirm"],error=str(exc),development_pass=False,scientific_certification=False)
         assert r["id"]==t["id"]
         write(a.out,r)
     else:

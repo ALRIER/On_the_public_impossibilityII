@@ -23,7 +23,7 @@ jobs:
       - id: audit
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin 9f735eb7d2e98d2010419f7123f6fb55816500ab
+          git fetch --depth=1 origin 08dd76b72b80eee9b714a65f8379370829a0553b
           mkdir -p frozen results_public/N6_G6B_PILOT
           git show FETCH_HEAD:results_public/N6_G6_PARALLEL/state.json > frozen/state.json
           git show FETCH_HEAD:results_public/N6_G6_PARALLEL/SHA256SUMS.txt > frozen/SHA256SUMS.txt
@@ -52,7 +52,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 5
       matrix:
         slot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
@@ -104,8 +104,10 @@ jobs:
               f=pathlib.Path(f'receipts/{i}/result.json')
               if not f.exists():continue
               r=json.loads(f.read_text());assert r['id']==t['id']
+              if r.get('error'):
+                  rows.append(dict(slot=i,parent=t['parent_id'],arm=t['arm'],error=r['error'],development_pass=False));continue
               rows.append(dict(slot=i,parent=t['parent_id'],arm=t['arm'],gates=r['gates'],validation=r['validation'],rank=r['rank'],economic=r['economic']))
-          (p/'comparison.json').write_text(json.dumps(dict(complete=len(rows)==20,completed=len(rows),rows=rows),indent=2))
+          (p/'comparison.json').write_text(json.dumps(dict(complete=len(rows)==20,completed=len(rows),valid=sum('error' not in r for r in rows),invalid=sum('error' in r for r in rows),rows=rows),indent=2))
           PY
           git config user.name github-actions
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
