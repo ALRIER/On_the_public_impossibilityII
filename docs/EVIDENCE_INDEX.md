@@ -21,6 +21,10 @@ All 37 registered files in the source snapshot manifest were checked against the
 
 A successful workflow is not necessarily a successful economic experiment. Structural feasibility, operating viability and empirical compatibility are separate outcomes. Synthetic results do not certify the source model. Counts in the G5 manifest refer to the specified experiment and context; they are not interchangeable trajectory and policy counts.
 
+## Archived experiment references
+
+All six run-index commits listed in the G5d–G5h manifest were accessible on 2026-12-23. The 527 individual shard references are listed separately in that manifest; this check did not revalidate each shard or restore its bytes.
+
 ## Retrieval
 
 Use pinned commit hashes, not the current main branch, to retrieve historical evidence. Original compressed artifacts are also retained in the [public Releases](https://github.com/ALRIER/On_the_public_impossibilityII/releases). This index is a navigation aid, not a complete reproduction certificate. Restricted inputs and unlisted historical experiments require further evidence mapping.
