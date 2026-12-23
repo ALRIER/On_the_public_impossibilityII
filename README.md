@@ -1,25 +1,24 @@
-# Public Anonymous Compute Laboratory
+# Agent-based economic model — computational evidence
 
-This repository is the public, neutral execution layer. It is designed to
-run versioned public bundles without access to the private canonical
-repository, private credentials, semantic mappings, raw source data, or
-manuscript material.
+This repository provides public execution code and archived experimental evidence for the study of payment-network feasibility, technological production requirements, macroeconomic compatibility, and financial settlement.
 
-## Operating model
+## Repository guide
 
-1. The private repository exports a reviewed public bundle.
-2. This repository receives the bundle, its schema, and a manifest containing
-   hashes and neutral identifiers only.
-3. GitHub Actions runs the public runtime locally from this repository.
-4. Artifacts are downloaded and reconciled privately by hash; no reverse map is
-   ever committed here.
+| Resource | Description |
+| --- | --- |
+| [Experiment identifiers](docs/EXPERIMENTAL_IDENTIFICATION.md) | Scientific names and experiment IDs |
+| [Execution bundles](public_bundle/) | Versioned public numerical inputs |
+| [Runtime](runtime/) | Public task dispatcher and implementations |
+| [Source snapshot](source_test3/) | Model source and selected supporting inputs and results |
+| [Reports](reports/) | Diagnostic results |
+| [G1–G2e evidence](docs/N6_G1_TO_G2E_PERMANENT_EVIDENCE_AND_PAPER_TRACEABILITY.md) | Archived financial experiments |
+| [G5d–G5h evidence manifest](results_public/G5D_G5H_EVIDENCE_MANIFEST_20261216.json) | Pinned experiment commits and shard references |
+| [Workflows](.github/workflows/) | Historical execution and preservation procedures |
 
-The `compute-bridge-holdout-legacy.yml` workflow is retained only as an
-explicit transitional compatibility path for the current holdout attempt.
-New experiments must use
-`compute-bridge-public.yml`, which has no private-repository checkout or
-private secret dependency.
+## Access and reproduction
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
-[`docs/PUBLIC_RELEASE_CONTRACT.md`](docs/PUBLIC_RELEASE_CONTRACT.md), and
-[`public_bundle/README.md`](public_bundle/README.md).
+Experimental outputs are distributed across Git commits, archival branches, and [Releases](https://github.com/ALRIER/On_the_public_impossibilityII/releases). Use the recorded commit and input revision for each experiment rather than assuming that the main branch reproduces every historical run. Earlier public outputs are also preserved in the [historical compute repository](https://github.com/ALRIER/On_the_public_impossibility).
+
+Successful and unsuccessful experiments are retained. Structural feasibility alone does not establish economic viability.
+
+Public bundles use neutral identifiers where required by the experimental design. Private credentials and decoding registries are not part of the public reproduction package. Some legacy or hybrid workflows require restricted inputs; their presence does not establish independent public executability. See the [architecture](docs/ARCHITECTURE.md) and [release contract](docs/PUBLIC_RELEASE_CONTRACT.md).
