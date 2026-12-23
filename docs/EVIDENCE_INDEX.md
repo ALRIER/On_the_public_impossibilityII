@@ -13,6 +13,10 @@ The [experiment dictionary](EXPERIMENTAL_IDENTIFICATION.md) defines scientific i
 | G6 | [Frozen state](https://github.com/ALRIER/On_the_public_impossibilityII/tree/08dd76b72b80eee9b714a65f8379370829a0553b) | Historical optimization state |
 | G6b | [Pilot comparison](https://github.com/ALRIER/On_the_public_impossibilityII/blob/240d0ea9933e37bfeea2cc27d55321f06e767997/results_public/N6_G6B_PILOT/comparison.json) | Targeted empirical recalibration |
 
+## Source snapshot integrity
+
+All 37 registered files in the source snapshot manifest were checked against the public Git tree on 2026-12-23. All 37 Git blob hashes matched. This verifies registered file identity, not independent execution or completeness of all historical inputs.
+
 ## Interpretation
 
 A successful workflow is not necessarily a successful economic experiment. Structural feasibility, operating viability and empirical compatibility are separate outcomes. Synthetic results do not certify the source model. Counts in the G5 manifest refer to the specified experiment and context; they are not interchangeable trajectory and policy counts.
