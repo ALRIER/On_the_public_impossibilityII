@@ -28,3 +28,10 @@ All six run-index commits listed in the G5d–G5h manifest were accessible on 20
 ## Retrieval
 
 Use pinned commit hashes, not the current main branch, to retrieve historical evidence. Original compressed artifacts are also retained in the [public Releases](https://github.com/ALRIER/On_the_public_impossibilityII/releases). This index is a navigation aid, not a complete reproduction certificate. Restricted inputs and unlisted historical experiments require further evidence mapping.
+
+## Additional original-byte staging archives
+
+- [N5 multi-seed staging](https://github.com/ALRIER/On_the_public_impossibilityII/tree/ecf0dc1eb6a381e13159c615b9f924feb1a3418e).
+- [N6 December 9 staging](https://github.com/ALRIER/On_the_public_impossibilityII/tree/4e5218407f6ab07c374e0e700dbff6c8aa93870f).
+
+Both branch heads were verified on 2026-12-23. Byte restoration was not performed.
