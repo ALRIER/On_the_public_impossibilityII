@@ -6,6 +6,7 @@ This repository provides public execution code and archived experimental evidenc
 
 | Resource | Description |
 | --- | --- |
+| [Scientific evidence index](docs/EVIDENCE_INDEX.md) | Archived results and pinned versions |
 | [Experiment identifiers](docs/EXPERIMENTAL_IDENTIFICATION.md) | Scientific names and experiment IDs |
 | [Execution bundles](public_bundle/) | Versioned public numerical inputs |
 | [Runtime](runtime/) | Public task dispatcher and implementations |
