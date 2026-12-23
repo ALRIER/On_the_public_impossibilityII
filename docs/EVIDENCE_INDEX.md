@@ -8,7 +8,7 @@ The [experiment dictionary](EXPERIMENTAL_IDENTIFICATION.md) defines scientific i
 | International positioning and diagnostics | [Public bundles](../public_bundle/), [runtime](../runtime/) | Neutral public inputs and execution adapters |
 | Bilateral clearing | [N5 reports](../reports/n5/) | Diagnostic evidence |
 | G1–G2e | [Pinned archive](https://github.com/ALRIER/On_the_public_impossibilityII/tree/2a8331f9e2ddc7d554eb90898d97088da6334297/evidence/N6_2026_12_09_public_experiment_archive) | Synthetic engineering experiments, not full-model certification |
-| G2f–G2k | [Scientific reports](./) | Diagnostic and optimization results, including failures |
+| G2f–G2k | [G2f](N6_G2F_ORTHOGONAL_1944_RUN_VERIFIED_FINDINGS.md), [G2g–G2h](N6_G2G_G2H_JOINT_OPTIMIZATION_AND_240_MONTHS_FINAL_VERDICT.md), [G2i](N6_G2I_20261210_EXHAUSTIVE_PUBLIC_JOINT_PRICE_WAGE_HOUSEHOLD_FINANCE.md), [G2j](N6_G2J_20261210_FULL_JOINT_WATERFALL_2592_AND_222_LONGRUN_RESULTS.md), [G2k](N6_G2K_20261210_EXANTE_FINANCING_DATED_LOANS_FINAL_RESULTS.md) | Diagnostic and optimization results, including failures |
 | G5d–G5h | [Evidence manifest](../results_public/G5D_G5H_EVIDENCE_MANIFEST_20261216.json) | Pinned run commits and 527 shard references, including failed attempts |
 | G6 | [Frozen state](https://github.com/ALRIER/On_the_public_impossibilityII/tree/08dd76b72b80eee9b714a65f8379370829a0553b) | Historical optimization state |
 | G6b | [Pilot comparison](https://github.com/ALRIER/On_the_public_impossibilityII/blob/240d0ea9933e37bfeea2cc27d55321f06e767997/results_public/N6_G6B_PILOT/comparison.json) | Targeted empirical recalibration |
