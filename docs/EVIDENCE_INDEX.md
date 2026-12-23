@@ -1,0 +1,22 @@
+# Public experimental evidence
+
+The [experiment dictionary](EXPERIMENTAL_IDENTIFICATION.md) defines scientific identifiers. Historical identifiers and commits remain unchanged.
+
+| Evidence | Public source | Scope |
+| --- | --- | --- |
+| Structural network feasibility and source model | [Source snapshot manifest](../source_test3/SNAPSHOT_MANIFEST.json) | Selected code, processed inputs and results |
+| International positioning and diagnostics | [Public bundles](../public_bundle/), [runtime](../runtime/) | Neutral public inputs and execution adapters |
+| Bilateral clearing | [N5 reports](../reports/n5/) | Diagnostic evidence |
+| G1–G2e | [Pinned archive](https://github.com/ALRIER/On_the_public_impossibilityII/tree/2a8331f9e2ddc7d554eb90898d97088da6334297/evidence/N6_2026_12_09_public_experiment_archive) | Synthetic engineering experiments, not full-model certification |
+| G2f–G2k | [Scientific reports](./) | Diagnostic and optimization results, including failures |
+| G5d–G5h | [Evidence manifest](../results_public/G5D_G5H_EVIDENCE_MANIFEST_20261216.json) | Pinned run commits and 527 shard references, including failed attempts |
+| G6 | [Frozen state](https://github.com/ALRIER/On_the_public_impossibilityII/tree/08dd76b72b80eee9b714a65f8379370829a0553b) | Historical optimization state |
+| G6b | [Pilot comparison](https://github.com/ALRIER/On_the_public_impossibilityII/blob/240d0ea9933e37bfeea2cc27d55321f06e767997/results_public/N6_G6B_PILOT/comparison.json) | Targeted empirical recalibration |
+
+## Interpretation
+
+A successful workflow is not necessarily a successful economic experiment. Structural feasibility, operating viability and empirical compatibility are separate outcomes. Synthetic results do not certify the source model. Counts in the G5 manifest refer to the specified experiment and context; they are not interchangeable trajectory and policy counts.
+
+## Retrieval
+
+Use pinned commit hashes, not the current main branch, to retrieve historical evidence. Original compressed artifacts are also retained in the [public Releases](https://github.com/ALRIER/On_the_public_impossibilityII/releases). This index is a navigation aid, not a complete reproduction certificate. Restricted inputs and unlisted historical experiments require further evidence mapping.
