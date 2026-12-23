@@ -14,7 +14,7 @@ This repository provides public execution code and archived experimental evidenc
 | [Reports](reports/) | Diagnostic results |
 | [G1–G2e evidence](docs/N6_G1_TO_G2E_PERMANENT_EVIDENCE_AND_PAPER_TRACEABILITY.md) | Archived financial experiments |
 | [G5d–G5h evidence manifest](results_public/G5D_G5H_EVIDENCE_MANIFEST_20261216.json) | Pinned experiment commits and shard references |
-| [Workflows](.github/workflows/) | Historical execution and preservation procedures |
+| [Workflow catalog](docs/WORKFLOW_CATALOG.md) | Historical execution and preservation procedures |
 
 ## Access and reproduction
 
